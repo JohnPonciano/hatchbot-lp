@@ -277,6 +277,7 @@ h3 { font-size: 1rem; font-weight: 600; }
 .os-tabs button { padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; }
 .os-tabs button:hover { color: var(--text); background: var(--hover); }
 .os-tabs button[aria-selected="true"] { background: #fff; color: #000; }
+.os-tabs button[aria-pressed="true"] { background: #fff; color: #000; }
 .os-panel { padding: 28px; }
 .install-steps { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
 .install-steps li { position: relative; padding-left: 46px; counter-increment: passo; }
@@ -319,3 +320,49 @@ code { padding: 1px 6px; border-radius: 6px; background: var(--raised); border: 
 h1, h2 { text-wrap: balance; }
 .hero-head h1 { max-width: 15ch; }
 @media (max-width: 520px) { .nav-inner .primary { padding: 9px 14px; font-size: .8rem; } }
+
+/* Planos: IA inclusa × no-chains */
+#precos .only-nc { display: none; }
+#precos[data-mode="nc"] .only-nc { display: revert; }
+#precos[data-mode="nc"] .only-ia { display: none; }
+.launch-note { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+.launch-note b { color: var(--text); font-weight: 600; }
+.billing-toggle { margin-bottom: 28px; }
+.nc-intro { max-width: 680px; margin: 0 auto 28px; text-align: center; color: #d4d4d4; font-size: .95rem; line-height: 1.6; }
+.nc-intro .muted { margin-top: 8px; font-size: .88rem; }
+.plans.four .price-from { min-height: 1.2em; margin-top: 16px; color: var(--muted); font-size: .76rem; font-weight: 500; }
+.plans.four .price { margin-top: 2px; }
+.plan .estimate { margin: -10px 0 18px; padding: 10px 12px; border-radius: 12px; background: #ffffff08; color: #bdbdbd !important; font-size: .78rem !important; line-height: 1.45; }
+.nc-notes { display: grid; gap: 4px; margin-top: 18px; color: var(--muted); font-size: .82rem; text-align: center; }
+.credits { margin-top: 40px; padding: 28px; }
+.credits > p { max-width: 70ch; }
+.table-scroll { overflow-x: auto; margin-top: 18px; }
+.price-table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+.price-table th, .price-table td { padding: 11px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.price-table thead th { border-top: 0; color: var(--muted); font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.price-table tbody th { font-weight: 600; white-space: nowrap; }
+.price-table td { color: #d4d4d4; }
+.price-table.compact { margin: 14px 0 4px; }
+.price-table.compact th { white-space: normal; font-weight: 500; color: #d4d4d4; padding-left: 0; }
+.price-table.compact td { text-align: right; white-space: nowrap; color: var(--text); font-weight: 600; padding-right: 0; }
+.credit-rules { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .87rem; line-height: 1.5; }
+.credit-rules li { padding-left: 18px; position: relative; }
+.credit-rules li::before { content: "•"; position: absolute; left: 4px; color: var(--faint); }
+.credit-rules b { color: var(--text); font-weight: 600; }
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.extras-head { grid-column: 1 / -1; }
+.extras-head h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+.extras .card { padding: 26px; }
+.extras .card p b { color: var(--text); font-weight: 600; }
+.fine-print { max-width: 80ch; margin: 32px auto 0; color: var(--faint); font-size: .76rem; line-height: 1.6; text-align: center; }
+@media (max-width: 720px) { .extras { grid-template-columns: 1fr; } .credits { padding: 22px 18px; } }
+.plans.four .plan > .muted { min-height: 2.9em; }
+.plans.four .price-extra { min-height: 1.3em; margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+.plans.four .plan ul { margin-top: 16px; }
+#precos[data-mode="nc"] .extras { grid-template-columns: minmax(0, 560px); }
+@media (max-width: 620px) { .plans.four .plan > .muted { min-height: 0; } }
+@media (max-width: 620px) {
+  .price-table:not(.compact) th:nth-child(2), .price-table:not(.compact) td:nth-child(2) { display: none; }
+  .price-table:not(.compact) th, .price-table:not(.compact) td { padding: 10px 8px; }
+  .billing-toggle button { padding: 8px 12px; font-size: .8rem; }
+}

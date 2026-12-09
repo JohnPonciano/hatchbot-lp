@@ -4,14 +4,29 @@ const WHATSAPP_NUMBER = '5511988661865' // DDI + DDD + número, só dígitos
 const WHATSAPP_TEXT = 'Oi! Quero conhecer o ZaiZai para a minha empresa.'
 const WHATSAPP_PLAN_TEXT = plan => `Oi! Tenho interesse no plano ${plan} do ZaiZai.`
 
-if (WHATSAPP_NUMBER) {
+function linkWhatsApp() {
+  if (!WHATSAPP_NUMBER) return
+  const noChains = document.getElementById('precos')?.dataset.mode === 'nc'
   document.querySelectorAll('[data-cta]').forEach(link => {
-    const text = link.dataset.plan ? WHATSAPP_PLAN_TEXT(link.dataset.plan) : WHATSAPP_TEXT
+    const plan = link.dataset.plan && (noChains ? `${link.dataset.plan} no-chains` : link.dataset.plan)
+    const text = plan ? WHATSAPP_PLAN_TEXT(plan) : WHATSAPP_TEXT
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
     link.target = '_blank'
     link.rel = 'noopener'
   })
 }
+linkWhatsApp()
+
+/* Planos: alterna entre "Com IA inclusa" e "No-chains" */
+const pricing = document.getElementById('precos')
+document.querySelectorAll('.billing-toggle button').forEach(button => {
+  button.addEventListener('click', () => {
+    pricing.dataset.mode = button.dataset.mode
+    document.querySelectorAll('.billing-toggle button').forEach(other =>
+      other.setAttribute('aria-pressed', String(other === button)))
+    linkWhatsApp()
+  })
+})
 document.getElementById('ano').textContent = new Date().getFullYear()
 
 /* Bonequinhos: os mesmos formatos e olhinhos dos bots do app.

@@ -75,7 +75,8 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px;
   color: var(--muted); border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; font-weight: 500;
 }
-.data-label span { display: block; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+.data-label span { display: block; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 #4ade8088; } 70%, 100% { box-shadow: 0 0 0 6px #4ade8000; } }
 .data-label.small { font-size: .68rem; padding: 3px 9px; margin-left: auto; }
 .kicker {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; margin-bottom: 18px;
@@ -133,14 +134,33 @@ h3 { font-size: 1rem; font-weight: 600; }
 
 /* Bonequinhos */
 .creature { display: block; flex-shrink: 0; overflow: visible; cursor: pointer; }
-.creature .lean { transition: transform .35s ease-out; }
-.creature .look { transition: transform .14s ease-out; }
-.creature-eyes { animation: blink-eyes 5s infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes blink-eyes { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-.bounce { animation: bounce 2.6s ease-in-out infinite; }
-.bounce.d1 { animation-delay: -.9s; }
-.bounce.d2 { animation-delay: -1.7s; }
-@keyframes bounce { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-3deg); } }
+.creature .bob { transform-origin: 50px 96px; animation: breathe var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite; }
+.creature .lean { transform-origin: 50px 88px; }
+.creature-eyes { transform-box: fill-box; }
+.creature-eyes { transform-origin: center; }
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-3px) scale(.975, 1.03); }
+}
+/* Os maiores dão pulinhos de verdade, com sombra no chão */
+.creature.bounce .bob { animation-name: hop; animation-timing-function: linear; }
+@keyframes hop {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  12% { transform: translateY(0) scale(1.07, .93); animation-timing-function: ease-out; }
+  45% { transform: translateY(-13px) scale(.97, 1.04); animation-timing-function: ease-in-out; }
+  58% { transform: translateY(-14px) scale(1, 1); animation-timing-function: ease-in; }
+  80% { transform: translateY(0) scale(1.08, .92); animation-timing-function: ease-out; }
+  90% { transform: translateY(0) scale(.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.creature .shadow { fill: #fff; opacity: .1; transform-box: fill-box; transform-origin: center; animation: hop-shadow var(--dur, 2.5s) linear var(--delay, 0s) infinite; }
+@keyframes hop-shadow {
+  0%, 12%, 80%, 100% { transform: scaleX(1); opacity: .12; }
+  45%, 58% { transform: scaleX(.7); opacity: .05; }
+}
+.team-card { transition: border-color .2s, background .2s, transform .3s cubic-bezier(.2, .8, .3, 1.4); }
+.team-card:hover { border-color: var(--line-strong); background: var(--raised); transform: translateY(-3px); }
+.egg-card:hover .egg-mini { animation-duration: .9s; }
 .egg-mini { width: 62px; height: 80px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 34% 26%, #fff9, transparent 24%), #efe8da; animation: wobble 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
 .egg-mini.big { width: 74px; height: 94px; margin: 0 auto 28px; }
 @keyframes wobble { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-5deg); } 76% { transform: rotate(5deg); } 84% { transform: rotate(-3deg); } 92% { transform: rotate(2deg); } }
@@ -224,7 +244,7 @@ h3 { font-size: 1rem; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bounce, .egg-mini, .creature-eyes { animation: none; }
+  .creature .bob, .creature .shadow, .egg-mini, .data-label span { animation: none; }
 }
 
 /* Logo: o Tito, em branco */
@@ -260,3 +280,12 @@ code { padding: 1px 6px; border-radius: 6px; background: var(--raised); border: 
   .install-steps li { padding-left: 40px; }
 }
 .install-steps h3 .status { margin-left: 6px; vertical-align: 2px; font-size: .68rem; }
+
+/* Entrada suave conforme a página rola (só com JS e sem movimento reduzido) */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.reveal.in { opacity: 1; transform: none; }
+.team-card.reveal.in:hover { transform: translateY(-3px); transition-delay: 0s; }
+/* As mensagens da janela do app chegam uma de cada vez */
+.app-window.reveal .thread > * { opacity: 0; transform: translateY(10px) scale(.98); transform-origin: left bottom; transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .3, 1.2); }
+.app-window.reveal.in .thread > * { opacity: 1; transform: none; transition-delay: calc(.35s + var(--i, 0) * 260ms); }
+.app-window .bubble.user { transform-origin: right bottom; }

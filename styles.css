@@ -96,13 +96,7 @@ h3 { font-size: 1rem; font-weight: 600; }
 .prompt { padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: #d4d4d4; font-size: .82rem; font-weight: 500; }
 
 /* Telas do produto */
-.product {
-  max-width: 1040px;
-  padding: clamp(16px, 3.2vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: var(--surface);
-}
+.product { max-width: 1040px; }
 .product-head { margin-bottom: 24px; }
 .product-head h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); }
 .product-head p { margin-top: 8px; color: #aaa; font-size: .92rem; }
@@ -128,7 +122,14 @@ h3 { font-size: 1rem; font-weight: 600; }
   box-shadow: inset 2px 0 #4ade80;
 }
 .product-panels { display: grid; gap: 16px; min-width: 0; }
-.product-panel { border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; background: #101010; }
+.product-panel {
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff12, #ffffff04);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 60px #0006;
+}
 .product-panel figure { margin: 0; }
 .product-panel picture, .product-panel img { display: block; width: 100%; }
 .product-panel img { height: auto; background: #191919; }

@@ -17,16 +17,6 @@ function linkWhatsApp() {
 }
 linkWhatsApp()
 
-/* Planos: alterna entre "Com IA inclusa" e "No-chains" */
-const pricing = document.getElementById('precos')
-document.querySelectorAll('.billing-toggle button').forEach(button => {
-  button.addEventListener('click', () => {
-    pricing.dataset.mode = button.dataset.mode
-    document.querySelectorAll('.billing-toggle button').forEach(other =>
-      other.setAttribute('aria-pressed', String(other === button)))
-    linkWhatsApp()
-  })
-})
 document.getElementById('ano').textContent = new Date().getFullYear()
 
 /* Bonequinhos: os mesmos formatos e olhinhos dos bots do app.

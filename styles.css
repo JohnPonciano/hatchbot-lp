@@ -366,3 +366,18 @@ h1, h2 { text-wrap: balance; }
   .price-table:not(.compact) th, .price-table:not(.compact) td { padding: 10px 8px; }
   .billing-toggle button { padding: 8px 12px; font-size: .8rem; }
 }
+
+/* Planos em 3 colunas (montados por planos.js) */
+.plans.three { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.plans.three .plan { padding: 28px; }
+.plans.three .plan-for { margin-top: 4px; color: var(--muted); font-size: .86rem; }
+.plans.three .price-from { min-height: 1.2em; margin-top: 18px; color: var(--muted); font-size: .76rem; font-weight: 500; }
+.plans.three .price { margin: 2px 0 0; font-size: 2.3rem !important; white-space: nowrap; }
+.plans.three .price-extra { min-height: 1.3em; margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+.plans.three .plan ul { margin: 18px 0 26px; align-content: start; }
+.plans.three .plan li { display: flex; gap: 10px; line-height: 1.45; }
+.plans.three .plan li::before { margin: 0; flex-shrink: 0; }
+@media (max-width: 900px) { .plans.three { grid-template-columns: minmax(0, 520px); justify-content: center; } }
+.soon { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: #2a2008; color: #fbbf24; font-size: .68rem; font-weight: 600; vertical-align: 1px; white-space: nowrap; }
+.providers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.providers li { padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: #d4d4d4; font-size: .8rem; font-weight: 500; }

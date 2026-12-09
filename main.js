@@ -138,10 +138,10 @@ function tick(now) {
       eyeY = dy / distance * 6 * reach
       const pull = .3 + .7 * Math.max(0, 1 - distance / (box.width * 4 + 260))
       const side = Math.max(-1, Math.min(1, dx / 160))
-      lean = side * 8 * pull
-      shift = side * 3 * pull
+      lean = reduce.matches ? 0 : side * 8 * pull
+      shift = reduce.matches ? 0 : side * 3 * pull
       if (distance < box.width * .7) zoom = 1.18
-    } else {
+    } else if (!reduce.matches) {
       // Sem mouse: olha em volta de vez em quando.
       if (now >= c.wander.next) {
         const center = Math.random() < .3
@@ -162,10 +162,10 @@ function tick(now) {
     c.look.style.transform = `translate(${c.eye.x.toFixed(2)}px, ${c.eye.y.toFixed(2)}px) scale(${c.zoom.toFixed(3)})`
     c.lean.style.transform = `translateX(${c.body.x.toFixed(2)}px) rotate(${c.body.r.toFixed(2)}deg)`
   }
-  if (anyVisible && !reduce.matches && !document.hidden) frame = requestAnimationFrame(tick)
+  if (anyVisible && !document.hidden) frame = requestAnimationFrame(tick)
 }
 function start() {
-  if (!frame && !reduce.matches && !document.hidden) {
+  if (!frame && !document.hidden) {
     last = 0
     frame = requestAnimationFrame(tick)
   }
@@ -189,10 +189,7 @@ addEventListener('pointermove', event => {
 }, { passive: true })
 document.documentElement.addEventListener('pointerleave', () => { pointer.active = false })
 document.addEventListener('visibilitychange', start)
-reduce.addEventListener?.('change', () => {
-  if (reduce.matches) creatures.forEach(c => { c.look.style.transform = ''; c.lean.style.transform = '' })
-  else start()
-})
+reduce.addEventListener?.('change', start)
 
 /* Entrada suave dos blocos conforme a página rola */
 if (!reduce.matches && 'IntersectionObserver' in window) {

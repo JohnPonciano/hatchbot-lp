@@ -245,7 +245,10 @@ h3 { font-size: 1rem; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .creature .bob, .creature .shadow, .egg-mini, .data-label span { animation: none; }
+  /* Com movimento reduzido: sem pulinhos nem entradas, só uma respiração bem leve */
+  .creature .bob, .creature.bounce .bob { animation-name: breathe; animation-timing-function: ease-in-out; }
+  .creature .shadow { animation: none; }
+  .egg-mini, .data-label span { animation: none; }
 }
 
 /* Logo: o Tito, em branco */

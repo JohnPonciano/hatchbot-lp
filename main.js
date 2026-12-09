@@ -212,7 +212,6 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
 
 /* Abas das telas do produto e da instalação */
 const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase()
-const desktopProduct = window.matchMedia('(min-width: 901px)')
 
 document.querySelectorAll('[data-tabs]').forEach(group => {
   const list = group.querySelector('[role="tablist"]')
@@ -228,22 +227,13 @@ document.querySelectorAll('[data-tabs]').forEach(group => {
     })
   }
 
-  if (list.classList.contains('product-tabs')) {
-    const updateOrientation = () => list.setAttribute('aria-orientation', desktopProduct.matches ? 'vertical' : 'horizontal')
-    updateOrientation()
-    desktopProduct.addEventListener('change', updateOrientation)
-  }
-
   list.addEventListener('keydown', event => {
     const index = tabs.indexOf(event.target)
     if (index < 0) return
 
-    const vertical = list.getAttribute('aria-orientation') === 'vertical'
-    const nextKey = vertical ? 'ArrowDown' : 'ArrowRight'
-    const previousKey = vertical ? 'ArrowUp' : 'ArrowLeft'
     let next
-    if (event.key === nextKey) next = tabs[(index + 1) % tabs.length]
-    else if (event.key === previousKey) next = tabs[(index - 1 + tabs.length) % tabs.length]
+    if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length]
+    else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length]
     else if (event.key === 'Home') next = tabs[0]
     else if (event.key === 'End') next = tabs[tabs.length - 1]
     else return

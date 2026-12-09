@@ -97,11 +97,20 @@ h3 { font-size: 1rem; font-weight: 600; }
 
 /* Telas do produto */
 .product { max-width: 1040px; }
-.product-head { margin-bottom: 24px; }
+.product-head { margin-bottom: 24px; text-align: center; }
 .product-head h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); }
 .product-head p { margin-top: 8px; color: #aaa; font-size: .92rem; }
 .product-showcase { display: grid; gap: 14px; align-items: start; min-width: 0; }
-.product-tabs:not([hidden]) { display: grid; gap: 6px; }
+.product-tabs:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 570px);
+  justify-self: center;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+}
 .product-tabs button {
   padding: 11px 14px;
   border: 1px solid transparent;
@@ -111,7 +120,7 @@ h3 { font-size: 1rem; font-weight: 600; }
   font: inherit;
   font-size: .875rem;
   font-weight: 600;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
 .product-tabs button:hover { background: var(--raised); color: var(--text); }
@@ -119,7 +128,7 @@ h3 { font-size: 1rem; font-weight: 600; }
   border-color: var(--line-strong);
   background: var(--raised);
   color: var(--text);
-  box-shadow: inset 2px 0 #4ade80;
+  box-shadow: inset 0 -2px #4ade80;
 }
 .product-panels { display: grid; gap: 16px; min-width: 0; }
 .product-panel {
@@ -142,15 +151,8 @@ h3 { font-size: 1rem; font-weight: 600; }
 .product-panel strong { display: block; color: var(--text); margin-bottom: 3px; }
 .product-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
 
-@media (min-width: 901px) {
-  .product-showcase { grid-template-columns: 185px minmax(0, 1fr); gap: 24px; }
-  .product-tabs[hidden] + .product-panels { grid-column: 1 / -1; }
-}
-@media (max-width: 900px) {
-  .product-tabs:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 600px) {
-  .product-tabs button { min-height: 48px; padding: 7px 4px; border-color: var(--line); font-size: .78rem; text-align: center; }
+  .product-tabs button { min-height: 48px; padding: 7px 4px; font-size: .78rem; }
 }
 
 /* Bonequinhos */

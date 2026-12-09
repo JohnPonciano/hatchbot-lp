@@ -40,6 +40,7 @@
         <a class="nav-link" href="#seguranca">Segurança</a>
         <a class="nav-link" href="#precos">Planos</a>
         <a class="nav-link" href="#duvidas">Dúvidas</a>
+        <a class="nav-link" href="https://zaizai.xunseen.com/">Entrar</a>
       </nav>
       <a class="primary" href="#piloto" data-cta>Agendar demonstração</a>
     </div>
@@ -56,7 +57,7 @@
         <div class="actions">
           <a class="primary large" href="#piloto" data-cta>Agendar demonstração</a>
           <a class="secondary large" href="#produto">Ver o produto em ação</a>
-          <a class="secondary large" href="#instalar">Instalar o ZaiZai</a>
+          <a class="secondary large" href="https://zaizai.xunseen.com/">Acessar o ZaiZai</a>
         </div>
         <ul class="prompts" aria-label="Destaques">
           <li class="prompt">Agentes que colaboram</li>
@@ -201,61 +202,6 @@
       </div>
     </section>
 
-    <!-- Instalar -->
-    <section class="section" id="instalar">
-      <div class="wrap narrow" data-tabs>
-        <div class="section-head center">
-          <p class="kicker">Instalação local</p>
-          <h2>Teste no seu computador ou servidor.</h2>
-          <p class="lead">O ZaiZai roda inteiro na sua máquina com o Docker. O instalador confere tudo, cria as senhas e abre o app no navegador. Se quiser, ele também instala uma IA local para nenhuma mensagem sair do seu computador.</p>
-        </div>
-
-        <div class="os-tabs" role="tablist" aria-label="Sistema operacional">
-          <button role="tab" id="tab-windows" aria-controls="painel-windows" aria-selected="true">Windows</button>
-          <button role="tab" id="tab-mac" aria-controls="painel-mac" aria-selected="false" tabindex="-1">macOS</button>
-          <button role="tab" id="tab-linux" aria-controls="painel-linux" aria-selected="false" tabindex="-1">Linux</button>
-        </div>
-
-        <div class="os-panel card" role="tabpanel" id="painel-windows" aria-labelledby="tab-windows">
-          <ol class="install-steps">
-            <li><h3>Instale o Docker Desktop</h3><p>Baixe em <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">docker.com</a>, instale e abra o app uma vez. Se você pular este passo, o instalador do ZaiZai oferece instalar para você.</p></li>
-            <li><h3>Baixe o ZaiZai <span class="status pending">beta</span></h3><p>Na release escolhida, baixe <b>Source code (zip)</b> em <b>Assets</b> e extraia o arquivo em <code>Documentos</code>.</p><a class="secondary" href="https://github.com/JohnPonciano/hatchbot/releases">Download da release</a></li>
-            <li><h3>Rode o instalador</h3><p>Na pasta extraída, dê dois cliques em <code>instalar.cmd</code> e responda às perguntas. No fim, o ZaiZai abre sozinho no navegador.</p></li>
-            <li><h3>Nos próximos dias</h3><p>Para abrir de novo, dê dois cliques em <code>iniciar-dot.cmd</code>.</p></li>
-          </ol>
-        </div>
-
-        <div class="os-panel card" role="tabpanel" id="painel-mac" aria-labelledby="tab-mac" hidden>
-          <ol class="install-steps">
-            <li><h3>Instale o Docker Desktop</h3><p>Baixe em <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">docker.com</a> (Apple Silicon ou Intel), instale e abra o app uma vez.</p></li>
-            <li><h3>Baixe e instale</h3><p>Abra o Terminal e cole:</p>
-              <div class="code"><pre><code>git clone https://github.com/JohnPonciano/hatchbot.git zaizai
-cd zaizai && ./instalar.sh</code></pre><button class="copy" type="button">Copiar</button></div>
-            </li>
-            <li><h3>Responda às perguntas</h3><p>Escolha <b>Só nesta máquina</b>. No fim, o ZaiZai abre em <code>http://127.0.0.1:8077</code>.</p></li>
-          </ol>
-        </div>
-
-        <div class="os-panel card" role="tabpanel" id="painel-linux" aria-labelledby="tab-linux" hidden>
-          <ol class="install-steps">
-            <li><h3>Baixe e instale</h3><p>No terminal, cole o comando abaixo. Se o Docker não estiver instalado, o instalador oferece instalar.</p>
-              <div class="code"><pre><code>git clone https://github.com/JohnPonciano/hatchbot.git zaizai
-cd zaizai && ./instalar.sh</code></pre><button class="copy" type="button">Copiar</button></div>
-            </li>
-            <li><h3>Responda às perguntas</h3><p>Escolha <b>Só nesta máquina</b> para usar no seu computador, ou <b>Servidor</b> para publicar com o seu domínio e HTTPS automático.</p></li>
-            <li><h3>Pronto</h3><p>O ZaiZai abre em <code>http://127.0.0.1:8077</code>, ou no seu domínio, se escolheu Servidor.</p></li>
-          </ol>
-        </div>
-
-        <ul class="install-notes">
-          <li><b>ZaiZai com Docker:</b> reserve 4 GB de RAM livres para o app.</li>
-          <li><b>IA local com Ollama:</b> 16 GB de RAM total é um ponto de partida para rodar o ZaiZai com o Qwen 2.5 7B, modelo padrão do instalador. Modelos maiores, contextos longos e uso simultâneo podem exigir mais memória. Sem GPU, as respostas podem demorar mais.</li>
-          <li><b>IA local:</b> responda <b>sim</b> quando o instalador perguntar e escolha <b>Ollama</b> em Integrações dentro do app.</li>
-          <li><b>Atualizar:</b> rode o instalador de novo. Ele mantém a sua configuração.</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Planos (os cards vêm de planos.js) -->
     <section class="section" id="precos" data-mode="ia">
       <div class="wrap">
@@ -376,7 +322,7 @@ cd zaizai && ./instalar.sh</code></pre><button class="copy" type="button">Copiar
     </div>
   </footer>
 
-  <script src="planos.js?v=1"></script>
+  <script src="planos.js?v=2"></script>
   <script src="main.js?v=8"></script>
 </body>
 </html>

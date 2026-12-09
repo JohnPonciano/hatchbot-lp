@@ -9,7 +9,7 @@
 const PLANOS = {
   // Endereço do cadastro no app. Os botões "Começar" levam a
   // <cadastro>?plano=personal&versao=ia. Vazio: abrem o WhatsApp citando o plano.
-  cadastro: '',
+  cadastro: 'https://zaizai.xunseen.com/',
   // Link de "Falar com vendas" (formulário, agenda etc.). Vazio: abre o WhatsApp.
   vendas: '',
 

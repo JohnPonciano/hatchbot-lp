@@ -1,7 +1,7 @@
 // Configure aqui o contato do piloto. Com o número preenchido, todos os botões
 // de chamada abrem uma conversa no WhatsApp com a mensagem abaixo.
 const WHATSAPP_NUMBER = '' // ex.: '5511999999999' (DDI + DDD + número, só dígitos)
-const WHATSAPP_TEXT = 'Oi! Quero participar do piloto do ZaiZai.'
+const WHATSAPP_TEXT = 'Oi! Quero montar minha equipe no ZaiZai.'
 
 if (WHATSAPP_NUMBER) {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`
@@ -92,3 +92,40 @@ addEventListener('pointermove', event => {
 }, { passive: true })
 document.documentElement.addEventListener('pointerleave', () => { pointer.active = false; schedule() })
 addEventListener('scroll', schedule, { passive: true })
+
+/* Abas de instalação por sistema operacional */
+const tabs = [...document.querySelectorAll('.os-tabs [role="tab"]')]
+function selectTab(tab) {
+  for (const other of tabs) {
+    const active = other === tab
+    other.setAttribute('aria-selected', String(active))
+    other.tabIndex = active ? 0 : -1
+    document.getElementById(other.getAttribute('aria-controls')).hidden = !active
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab))
+  tab.addEventListener('keydown', event => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    const next = tabs[(index + step + tabs.length) % tabs.length]
+    selectTab(next)
+    next.focus()
+  })
+})
+const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase()
+if (platform.includes('mac')) selectTab(document.getElementById('tab-mac'))
+else if (platform.includes('linux')) selectTab(document.getElementById('tab-linux'))
+
+document.querySelectorAll('.copy').forEach(button => {
+  button.addEventListener('click', async () => {
+    const text = button.parentElement.querySelector('code').textContent
+    try {
+      await navigator.clipboard.writeText(text)
+      button.textContent = 'Copiado'
+    } catch {
+      button.textContent = 'Selecione e copie'
+    }
+    setTimeout(() => { button.textContent = 'Copiar' }, 2000)
+  })
+})

@@ -226,3 +226,7 @@ h3 { font-size: 1rem; font-weight: 600; }
   html { scroll-behavior: auto; }
   .bounce, .egg-mini, .creature-eyes { animation: none; }
 }
+
+/* Logo: o Tito, em branco */
+.logo { flex: 0 0 auto; }
+.logo-hero { margin-bottom: 4px; }

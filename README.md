@@ -1,4 +1,4 @@
-# Hatchbot · Landing page
+# ZaiZai · Landing page
 
 Site estático (HTML + CSS, sem build). Abra `index.html` no navegador para ver.
 

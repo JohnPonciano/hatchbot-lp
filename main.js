@@ -194,7 +194,7 @@ reduce.addEventListener?.('change', start)
 
 /* Entrada suave dos blocos conforme a página rola */
 if (!reduce.matches && 'IntersectionObserver' in window) {
-  const items = document.querySelectorAll('.hero-head > *, .app-window, .section-head, .section .split > div:first-child, .card, .list-item, .team-card, .faq details, .cta .wrap > *')
+  const items = document.querySelectorAll('.hero-head > *, .section-head, .section .split > div:first-child, .card, .list-item, .team-card, .faq details, .cta .wrap > *')
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
@@ -208,32 +208,56 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
     item.classList.add('reveal')
     reveal.observe(item)
   })
-  document.querySelectorAll('.thread > *').forEach((el, i) => el.style.setProperty('--i', i))
 }
 
-/* Abas de instalação por sistema operacional */
-const tabs = [...document.querySelectorAll('.os-tabs [role="tab"]')]
-function selectTab(tab) {
-  for (const other of tabs) {
-    const active = other === tab
-    other.setAttribute('aria-selected', String(active))
-    other.tabIndex = active ? 0 : -1
-    document.getElementById(other.getAttribute('aria-controls')).hidden = !active
+/* Abas das telas do produto e da instalação */
+const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase()
+const desktopProduct = window.matchMedia('(min-width: 901px)')
+
+document.querySelectorAll('[data-tabs]').forEach(group => {
+  const list = group.querySelector('[role="tablist"]')
+  const tabs = [...list.querySelectorAll('[role="tab"]')]
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')))
+
+  function selectTab(selected) {
+    tabs.forEach((tab, index) => {
+      const active = tab === selected
+      tab.setAttribute('aria-selected', String(active))
+      tab.tabIndex = active ? 0 : -1
+      panels[index].hidden = !active
+    })
   }
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(tab))
-  tab.addEventListener('keydown', event => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-    if (!step) return
-    const next = tabs[(index + step + tabs.length) % tabs.length]
+
+  if (list.classList.contains('product-tabs')) {
+    const updateOrientation = () => list.setAttribute('aria-orientation', desktopProduct.matches ? 'vertical' : 'horizontal')
+    updateOrientation()
+    desktopProduct.addEventListener('change', updateOrientation)
+  }
+
+  list.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target)
+    if (index < 0) return
+
+    const vertical = list.getAttribute('aria-orientation') === 'vertical'
+    const nextKey = vertical ? 'ArrowDown' : 'ArrowRight'
+    const previousKey = vertical ? 'ArrowUp' : 'ArrowLeft'
+    let next
+    if (event.key === nextKey) next = tabs[(index + 1) % tabs.length]
+    else if (event.key === previousKey) next = tabs[(index - 1 + tabs.length) % tabs.length]
+    else if (event.key === 'Home') next = tabs[0]
+    else if (event.key === 'End') next = tabs[tabs.length - 1]
+    else return
+
+    event.preventDefault()
     selectTab(next)
     next.focus()
   })
+
+  tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab)))
+  const osTab = platform.includes('mac') ? 'tab-mac' : platform.includes('linux') ? 'tab-linux' : 'tab-windows'
+  selectTab(tabs.find(tab => tab.id === osTab) ?? tabs.find(tab => tab.getAttribute('aria-selected') === 'true'))
+  list.hidden = false
 })
-const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase()
-if (platform.includes('mac')) selectTab(document.getElementById('tab-mac'))
-else if (platform.includes('linux')) selectTab(document.getElementById('tab-linux'))
 
 document.querySelectorAll('.copy').forEach(button => {
   button.addEventListener('click', async () => {

@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://zaizai-lp.xunseen.com/og.png?v=2">
   <link rel="canonical" href="https://zaizai-lp.xunseen.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -55,7 +55,7 @@
         <p class="lead">Crie agentes com função, instruções e memória próprias. Eles pesquisam, analisam e acompanham processos, colaboram entre si e só executam com a aprovação do seu time.</p>
         <div class="actions">
           <a class="primary large" href="#piloto" data-cta>Agendar demonstração</a>
-          <a class="secondary large" href="#precos">Ver planos</a>
+          <a class="secondary large" href="#produto">Ver o produto em ação</a>
         </div>
         <ul class="prompts" aria-label="Destaques">
           <li class="prompt">Agentes que colaboram</li>
@@ -64,36 +64,59 @@
         </ul>
       </div>
 
-      <!-- Janela do app -->
-      <div class="wrap">
-        <div class="app-window" role="img" aria-label="Exemplo do app: três agentes respondem juntos a um pedido e propõem uma tarefa para aprovação">
-          <aside class="rail">
-            <div class="rail-brand"><svg class="logo" data-creature="flower" data-color="#ffffff" width="24" height="24"></svg>ZaiZai</div>
-            <p class="rail-label">Agentes</p>
-            <div class="rail-bot active"><svg data-creature="round" data-color="#4fb8a4" width="26" height="26"></svg><span>Lia<small>Pesquisa</small></span></div>
-            <div class="rail-bot"><svg data-creature="flower" data-color="#8b5cf6" width="26" height="26"></svg><span>Tito<small>Análise</small></span></div>
-            <div class="rail-bot"><svg data-creature="bean" data-color="#f97316" width="26" height="26"></svg><span>Bia<small>Acompanhamento</small></span></div>
-          </aside>
-          <div class="stage">
-            <div class="stage-top">Lia, Tito e Bia <span class="data-label small"><span></span>3 agentes respondendo</span></div>
-            <div class="thread">
-              <p class="day">hoje</p>
-              <div class="bubble user">Vejam 3 fornecedores de embalagem, comparem preço e prazo e me ajudem a decidir.</div>
-              <p class="who"><svg data-creature="round" data-color="#4fb8a4" width="18" height="18"></svg>Lia</p>
-              <div class="bubble">Abri os sites no meu navegador e separei 3 opções com preço por mil unidades e prazo de entrega.</div>
-              <p class="who"><svg data-creature="flower" data-color="#8b5cf6" width="18" height="18"></svg>Tito</p>
-              <div class="bubble">Com base no que a Lia trouxe: a <b>opção B</b> sai 12% mais barata, mas entrega em 15 dias. Se o prazo importa, vá de A.</div>
-              <p class="who"><svg data-creature="bean" data-color="#f97316" width="18" height="18"></svg>Bia</p>
-              <div class="proposal">
-                <p class="proposal-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2.5"/></svg> Proposta de tarefa</p>
-                <p class="proposal-text">Sexta às 9h, checar de novo os preços e te avisar se algum baixou.</p>
-                <div class="proposal-actions"><span class="primary tiny">Confirmar</span><span class="secondary tiny">Ajustar</span><span class="text-button tiny">Cancelar</span></div>
-              </div>
+      <section class="wrap product" id="produto" aria-labelledby="produto-titulo" data-tabs>
+        <div class="product-head">
+          <h2 id="produto-titulo">ZaiZai em ação</h2>
+          <p>Veja como os agentes ajudam com atendimento, agenda e CRM.</p>
+        </div>
+        <div class="product-showcase">
+          <div class="product-tabs" role="tablist" aria-label="Telas do ZaiZai" hidden>
+            <button type="button" role="tab" id="tab-colaborar" aria-controls="painel-colaborar" aria-selected="true">Colaborar no chat</button>
+            <button type="button" role="tab" id="tab-aprovar" aria-controls="painel-aprovar" aria-selected="false" tabindex="-1">Aprovar tarefas</button>
+            <button type="button" role="tab" id="tab-criar" aria-controls="painel-criar" aria-selected="false" tabindex="-1">Criar um agente</button>
+            <button type="button" role="tab" id="tab-conectar" aria-controls="painel-conectar" aria-selected="false" tabindex="-1">Conectar apps</button>
+          </div>
+          <div class="product-panels">
+            <div class="product-panel" role="tabpanel" id="painel-colaborar" aria-labelledby="tab-colaborar" tabindex="0">
+              <figure>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="telas/colaborar-mobile.webp" width="480" height="620">
+                  <img src="telas/colaborar.webp" width="1120" height="700" alt="Na conversa com Lia, a pessoa menciona @Bia para cuidar das remarcações. Bia responde na mesma conversa.">
+                </picture>
+                <figcaption><strong>Chame o agente certo na mesma conversa.</strong> Peça à Lia para separar as remarcações e use @Bia para chamar a agente de agenda.</figcaption>
+              </figure>
             </div>
-            <div class="composer"><span class="composer-plus">+</span><span class="composer-text">Peça algo para os agentes</span><span class="send">↑</span></div>
+            <div class="product-panel" role="tabpanel" id="painel-aprovar" aria-labelledby="tab-aprovar" tabindex="0">
+              <figure>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="telas/aprovar-mobile.webp" width="480" height="620">
+                  <img src="telas/aprovar.webp" width="1120" height="700" loading="lazy" alt="Proposta no chat para rechecar leads do CRM, com horário e opções para agendar ou editar antes.">
+                </picture>
+                <figcaption><strong>Decida o que entra na agenda.</strong> Revise a proposta de checagem do CRM e ajuste o horário antes de confirmar.</figcaption>
+              </figure>
+            </div>
+            <div class="product-panel" role="tabpanel" id="painel-criar" aria-labelledby="tab-criar" tabindex="0">
+              <figure>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="telas/criar-mobile.webp" width="519" height="785">
+                  <img src="telas/criar.webp" width="1360" height="850" loading="lazy" alt="Etapa de criação da Lia com opções de função e campo para descrever o trabalho em linguagem natural.">
+                </picture>
+                <figcaption><strong>Descreva o trabalho com as suas palavras.</strong> Comece com uma função pronta e personalize as instruções do agente para a sua equipe.</figcaption>
+              </figure>
+            </div>
+            <div class="product-panel" role="tabpanel" id="painel-conectar" aria-labelledby="tab-conectar" tabindex="0">
+              <figure>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="telas/conectar-mobile.webp" width="519" height="468">
+                  <img src="telas/conectar.webp" width="1120" height="700" loading="lazy" alt="Tela Conecte Lia aos seus apps, com opções para WhatsApp, Instagram, LinkedIn, Google e outros sites.">
+                </picture>
+                <figcaption><strong>Use os apps da sua rotina.</strong> Cada agente tem seu próprio navegador, com logins separados dos demais.</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
-      </div>
+        <div class="product-actions"><a class="secondary" href="#piloto" data-cta>Agendar demonstração</a></div>
+      </section>
     </section>
 
     <!-- Problema -->
@@ -192,7 +215,7 @@
 
     <!-- Instalar -->
     <section class="section" id="instalar">
-      <div class="wrap narrow">
+      <div class="wrap narrow" data-tabs>
         <div class="section-head center">
           <p class="kicker">Instalação local</p>
           <h2>Teste no seu computador ou servidor.</h2>
@@ -346,6 +369,6 @@ cd zaizai && ./instalar.sh</code></pre><button class="copy" type="button">Copiar
     </div>
   </footer>
 
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>

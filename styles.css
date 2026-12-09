@@ -230,3 +230,32 @@ h3 { font-size: 1rem; font-weight: 600; }
 /* Logo: o Tito, em branco */
 .logo { flex: 0 0 auto; }
 .logo-hero { margin-bottom: 4px; }
+
+/* Instalar */
+.os-tabs { display: flex; justify-content: center; gap: 4px; width: fit-content; margin: 0 auto 16px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 999px; }
+.os-tabs button { padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; }
+.os-tabs button:hover { color: var(--text); background: var(--hover); }
+.os-tabs button[aria-selected="true"] { background: #fff; color: #000; }
+.os-panel { padding: 28px; }
+.install-steps { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.install-steps li { position: relative; padding-left: 46px; counter-increment: passo; }
+.install-steps li::before { content: counter(passo); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--raised); border: 1px solid var(--line-strong); font-size: .8rem; font-weight: 700; }
+.install-steps h3 { font-size: .95rem; }
+.install-steps p { margin-top: 4px; }
+.install-steps a:not(.secondary) { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.install-steps .secondary { margin-top: 12px; }
+code { padding: 1px 6px; border-radius: 6px; background: var(--raised); border: 1px solid var(--line); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .82em; color: #e5e5e5; }
+.code { position: relative; margin-top: 12px; }
+.code pre { margin: 0; padding: 16px 90px 16px 16px; overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 14px; background: #000; }
+.code pre code { padding: 0; border: 0; background: none; font-size: .82rem; line-height: 1.7; }
+.copy { position: absolute; top: 10px; right: 10px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--raised); color: var(--text); font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
+.copy:hover { background: var(--hover); }
+.install-notes { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .86rem; }
+.install-notes b { color: var(--text); font-weight: 600; }
+.who { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #cfcfcf; font-size: .74rem; font-weight: 500; }
+.install-steps li { min-width: 0; }
+.os-panel[hidden] { display: none; }
+@media (max-width: 520px) {
+  .os-panel { padding: 20px 16px; }
+  .install-steps li { padding-left: 40px; }
+}

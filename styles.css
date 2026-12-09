@@ -259,3 +259,4 @@ code { padding: 1px 6px; border-radius: 6px; background: var(--raised); border: 
   .os-panel { padding: 20px 16px; }
   .install-steps li { padding-left: 40px; }
 }
+.install-steps h3 .status { margin-left: 6px; vertical-align: 2px; font-size: .68rem; }

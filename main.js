@@ -1,12 +1,13 @@
-// Configure aqui o contato do piloto. Com o número preenchido, todos os botões
-// de chamada abrem uma conversa no WhatsApp com a mensagem abaixo.
-const WHATSAPP_NUMBER = '5511988661865' // ex.: '5511999999999' (DDI + DDD + número, só dígitos)
-const WHATSAPP_TEXT = 'Oi! Quero montar minha equipe no ZaiZai.'
+// Configure aqui o contato. Com o número preenchido, todos os botões de chamada
+// abrem uma conversa no WhatsApp; os botões dos planos já citam o plano escolhido.
+const WHATSAPP_NUMBER = '5511988661865' // DDI + DDD + número, só dígitos
+const WHATSAPP_TEXT = 'Oi! Quero conhecer o ZaiZai para a minha empresa.'
+const WHATSAPP_PLAN_TEXT = plan => `Oi! Tenho interesse no plano ${plan} do ZaiZai.`
 
 if (WHATSAPP_NUMBER) {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`
   document.querySelectorAll('[data-cta]').forEach(link => {
-    link.href = url
+    const text = link.dataset.plan ? WHATSAPP_PLAN_TEXT(link.dataset.plan) : WHATSAPP_TEXT
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
     link.target = '_blank'
     link.rel = 'noopener'
   })

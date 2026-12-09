@@ -1,6 +1,6 @@
 // Configure aqui o contato do piloto. Com o número preenchido, todos os botões
 // de chamada abrem uma conversa no WhatsApp com a mensagem abaixo.
-const WHATSAPP_NUMBER = '' // ex.: '5511999999999' (DDI + DDD + número, só dígitos)
+const WHATSAPP_NUMBER = '5511988661865' // ex.: '5511999999999' (DDI + DDD + número, só dígitos)
 const WHATSAPP_TEXT = 'Oi! Quero montar minha equipe no ZaiZai.'
 
 if (WHATSAPP_NUMBER) {

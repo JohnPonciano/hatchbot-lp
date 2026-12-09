@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hatchbot · Sua secretária com IA no WhatsApp</title>
-  <meta name="description" content="O Hatchbot lê suas conversas do WhatsApp, sugere respostas, marca e remarca horários e lembra seus clientes. Você revisa e aprova antes de qualquer envio. Feito para quem trabalha sozinho.">
+  <title>ZaiZai · Sua secretária no WhatsApp</title>
+  <meta name="description" content="O ZaiZai lê suas conversas do WhatsApp, escreve as respostas, marca e remarca horários e lembra seus clientes. Você aprova antes de qualquer envio. Feito para quem atende sozinho.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Hatchbot · Sua secretária com IA no WhatsApp">
+  <meta property="og:title" content="ZaiZai · Sua secretária no WhatsApp">
   <meta property="og:description" content="Responde, agenda e lembra seus clientes no WhatsApp. Você aprova antes de enviar.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -18,50 +18,64 @@
 
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="logo" href="#" aria-label="Hatchbot, início">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-6.2 0-11 7.4-11 14.2C5 24 9.9 29 16 29s11-5 11-11.8C27 10.4 22.2 3 16 3Z" fill="currentColor"/><path d="M8.5 16.5l3.2-2.4 3 2.6 3-2.6 3 2.6 3-2.4" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Hatchbot
+      <a class="brand" href="#" aria-label="ZaiZai, início">
+        <span class="mark" aria-hidden="true"><svg class="sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg></span>
+        <span><strong>ZaiZai</strong><small>Sua equipe de bots</small></span>
       </a>
       <nav aria-label="Seções">
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#precos">Preços</a>
-        <a href="#duvidas">Dúvidas</a>
+        <a class="nav-link" href="#como-funciona">Como funciona</a>
+        <a class="nav-link" href="#recursos">Recursos</a>
+        <a class="nav-link" href="#precos">Preços</a>
+        <a class="nav-link" href="#duvidas">Dúvidas</a>
       </nav>
-      <a class="btn btn-small" href="#piloto" data-cta>Quero testar</a>
+      <a class="primary" href="#piloto" data-cta>Quero testar</a>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- Hero -->
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Para quem atende sozinho</p>
-          <h1>Sua secretária no WhatsApp. <span class="soft">Sem salário, sem folga, sem esquecer ninguém.</span></h1>
-          <p class="lead">O Hatchbot lê suas conversas, escreve as respostas, marca e remarca horários e lembra seus clientes na véspera. <strong>Nada é enviado sem o seu OK.</strong></p>
-          <div class="hero-actions">
-            <a class="btn" href="#piloto" data-cta>Quero entrar no piloto</a>
-            <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
-          </div>
-          <ul class="hero-points" aria-label="Destaques">
-            <li>Conecta escaneando o QR Code</li>
-            <li>Usa o seu número de sempre</li>
-            <li>Em português, feito no Brasil</li>
-          </ul>
+      <div class="wrap hero-head">
+        <span class="mark mark-hero" aria-hidden="true"><svg class="sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg></span>
+        <p class="data-label"><span></span>Para quem atende sozinho</p>
+        <h1>Sua secretária no WhatsApp.</h1>
+        <p class="lead">O ZaiZai lê suas conversas, escreve as respostas, marca e remarca horários e lembra seus clientes na véspera. Nada é enviado sem o seu OK.</p>
+        <div class="actions">
+          <a class="primary large" href="#piloto" data-cta>Quero entrar no piloto</a>
+          <a class="secondary large" href="#como-funciona">Ver como funciona</a>
         </div>
+        <ul class="prompts" aria-label="Destaques">
+          <li class="prompt">Conecta pelo QR Code</li>
+          <li class="prompt">Usa o seu número de sempre</li>
+          <li class="prompt">Feito no Brasil, em português</li>
+        </ul>
+      </div>
 
-        <div class="phone" role="img" aria-label="Exemplo: o Hatchbot resume as conversas do dia e sugere uma resposta para aprovação">
-          <div class="phone-top"><span class="avatar">H</span><div><strong>Hatchbot</strong><small>online</small></div></div>
-          <div class="chat">
-            <div class="msg bot">Bom dia! Você tem <b>6 conversas novas</b>:<br>3 querem marcar, 2 querem remarcar e 1 pergunta o valor.</div>
-            <div class="msg bot">
-              A <b>Marina</b> pediu para remarcar quinta às 14h. Você tem sexta às 10h ou às 15h livres. Posso responder assim?
-              <div class="draft">“Oi, Marina! Consigo te encaixar sexta às 10h ou às 15h. Qual fica melhor?”</div>
-              <div class="approve"><span class="chip chip-ok">Enviar</span><span class="chip">Editar</span><span class="chip">Ignorar</span></div>
+      <!-- Janela do app -->
+      <div class="wrap">
+        <div class="app-window" role="img" aria-label="Exemplo do app: o ZaiZai resume as conversas do dia e pede aprovação antes de responder uma cliente">
+          <aside class="rail">
+            <div class="rail-brand"><span class="mark mark-sm" aria-hidden="true"><svg class="sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span>ZaiZai</div>
+            <p class="rail-label">Sua equipe</p>
+            <div class="rail-bot active"><svg data-creature="round" data-color="#4fb8a4" width="26" height="26"></svg><span>Lia<small>Atendimento</small></span></div>
+            <div class="rail-bot"><svg data-creature="flower" data-color="#8b5cf6" width="26" height="26"></svg><span>Tito<small>Agenda</small></span></div>
+            <div class="rail-bot"><svg data-creature="bean" data-color="#f97316" width="26" height="26"></svg><span>Bia<small>Lembretes</small></span></div>
+          </aside>
+          <div class="stage">
+            <div class="stage-top"><svg data-creature="round" data-color="#4fb8a4" width="22" height="22"></svg> Lia <span class="data-label small"><span></span>WhatsApp conectado</span></div>
+            <div class="thread">
+              <p class="day">hoje</p>
+              <div class="bubble">Bom dia! Você tem <b>6 conversas novas</b>: 3 querem marcar, 2 querem remarcar e 1 pergunta o valor.</div>
+              <div class="bubble">A Marina pediu para remarcar quinta às 14h. Você tem sexta às 10h ou às 15h livres. Posso responder assim?</div>
+              <div class="proposal">
+                <p class="proposal-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> Mensagem para Marina</p>
+                <p class="proposal-text">“Oi, Marina! Consigo te encaixar sexta às 10h ou às 15h. Qual fica melhor pra você?”</p>
+                <div class="proposal-actions"><span class="primary tiny">Enviar</span><span class="secondary tiny">Editar</span><span class="text-button tiny">Ignorar</span></div>
+              </div>
+              <div class="bubble user">Pode enviar. E confirma os de amanhã.</div>
+              <div class="bubble"><span class="confirmed">✓ Enviado</span> Vou preparar a confirmação dos 7 horários de amanhã para você revisar.</div>
             </div>
-            <div class="msg me">Pode enviar. E confirma os de amanhã.</div>
-            <div class="msg bot">Feito ✓ Vou mandar a confirmação para os 7 horários de amanhã. Quer revisar a mensagem antes?</div>
+            <div class="composer"><span class="composer-plus">+</span><span class="composer-text">Pergunte ou peça algo para a Lia</span><span class="send">↑</span></div>
           </div>
         </div>
       </div>
@@ -70,99 +84,80 @@
     <!-- Problema -->
     <section class="section">
       <div class="wrap narrow center">
-        <p class="eyebrow">O problema</p>
+        <p class="kicker">O problema</p>
         <h2>Enquanto você trabalha, o WhatsApp não para.</h2>
-        <p class="lead">Você está atendendo, e o celular vibrando. Quando sobra um tempo, já são 40 mensagens. Alguém desistiu porque ninguém respondeu, alguém faltou porque ninguém lembrou, e a agenda virou um quebra-cabeça de remarcações.</p>
+        <p class="lead">Você está atendendo e o celular vibrando. Quando sobra um tempo, já são 40 mensagens. Alguém desistiu porque ninguém respondeu, alguém faltou porque ninguém lembrou, e a agenda virou um quebra-cabeça de remarcações.</p>
       </div>
-      <div class="wrap pains">
-        <div class="pain"><span class="num">01</span><h3>Cliente sem resposta</h3><p>Quem pergunta o preço e espera horas fecha com quem respondeu primeiro.</p></div>
-        <div class="pain"><span class="num">02</span><h3>Falta sem aviso</h3><p>Horário vazio é dinheiro que não volta. E lembrar todo mundo, um por um, toma tempo.</p></div>
-        <div class="pain"><span class="num">03</span><h3>Agenda bagunçada</h3><p>Remarcação no meio do atendimento, conversa perdida, horário marcado duas vezes.</p></div>
-      </div>
+      <ul class="wrap narrow item-list">
+        <li class="list-item"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></span><div><h3>Cliente sem resposta</h3><p>Quem pergunta o preço e espera horas fecha com quem respondeu primeiro.</p></div><span class="status failed">perdido</span></li>
+        <li class="list-item"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h3>Falta sem aviso</h3><p>Horário vazio é dinheiro que não volta. E lembrar todo mundo, um por um, toma tempo.</p></div><span class="status pending">vazio</span></li>
+        <li class="list-item"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><div><h3>Agenda bagunçada</h3><p>Remarcação no meio do atendimento, conversa perdida, horário marcado duas vezes.</p></div><span class="status">confuso</span></li>
+      </ul>
     </section>
 
     <!-- Como funciona -->
-    <section class="section alt" id="como-funciona">
+    <section class="section" id="como-funciona">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Como funciona</p>
+        <div class="section-head center">
+          <p class="kicker">Como funciona</p>
           <h2>Ele faz o trabalho chato. Você dá a palavra final.</h2>
         </div>
         <ol class="steps">
-          <li>
-            <span class="step-n">1</span>
-            <h3>Conecte o seu WhatsApp</h3>
-            <p>Escaneie o QR Code, como no WhatsApp Web. O número continua seu e funcionando no celular.</p>
-          </li>
-          <li>
-            <span class="step-n">2</span>
-            <h3>Ele lê e organiza</h3>
-            <p>O Hatchbot separa o que é agendamento, remarcação ou dúvida, e escreve uma resposta no seu jeito de falar.</p>
-          </li>
-          <li>
-            <span class="step-n">3</span>
-            <h3>Você aprova com um toque</h3>
-            <p>Enviar, editar ou ignorar. Mensagem só sai depois do seu OK, e só para quem você mandou.</p>
-          </li>
+          <li class="card"><span class="step-n">1</span><h3>Conecte o seu WhatsApp</h3><p>Escaneie o QR Code, como no WhatsApp Web. O número continua seu e funcionando no celular.</p></li>
+          <li class="card"><span class="step-n">2</span><h3>Ele lê e organiza</h3><p>Separa o que é agendamento, remarcação ou dúvida, e escreve a resposta no seu jeito de falar.</p></li>
+          <li class="card"><span class="step-n">3</span><h3>Você aprova com um toque</h3><p>Enviar, editar ou ignorar. A mensagem só sai depois do seu OK, e só para quem você mandou.</p></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Equipe -->
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Sua equipe de bots</p>
+          <h2>Choque quantos ajudantes precisar.</h2>
+          <p class="lead">Cada bot nasce de um ovo, com nome, cor, jeito de falar e uma função. Um atende, outro cuida da agenda, outro lembra os clientes. Eles trabalham juntos e você conversa com cada um.</p>
+        </div>
+        <div class="team" aria-label="Exemplos de bots">
+          <div class="team-card"><svg data-creature="round" data-color="#4fb8a4" width="84" height="84" class="bounce"></svg><strong>Lia</strong><small>Atendimento</small></div>
+          <div class="team-card"><svg data-creature="flower" data-color="#8b5cf6" width="84" height="84" class="bounce d1"></svg><strong>Tito</strong><small>Agenda</small></div>
+          <div class="team-card"><svg data-creature="bean" data-color="#f97316" width="84" height="84" class="bounce d2"></svg><strong>Bia</strong><small>Lembretes</small></div>
+          <div class="team-card egg-card"><div class="egg-mini" aria-hidden="true"></div><strong>Novo bot</strong><small>Quase chocando…</small></div>
+        </div>
       </div>
     </section>
 
     <!-- Recursos -->
     <section class="section" id="recursos">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Recursos</p>
+        <div class="section-head center">
+          <p class="kicker">Recursos</p>
           <h2>Tudo o que uma boa secretária faria.</h2>
         </div>
         <div class="features">
-          <article class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>
-            <h3>Respostas prontas para aprovar</h3>
-            <p>Preço, endereço, horários, formas de pagamento: ele responde com as informações que você cadastrou.</p>
-          </article>
-          <article class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-            <h3>Agenda e remarcações</h3>
-            <p>Encontra horários livres, propõe opções ao cliente e atualiza a agenda quando você confirma.</p>
-          </article>
-          <article class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 20a2 2 0 0 0 4 0"/></svg>
-            <h3>Lembrete na véspera</h3>
-            <p>Confirmação automática para os horários do dia seguinte, com você revisando o texto antes.</p>
-          </article>
-          <article class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
-            <h3>Resumo do dia</h3>
-            <p>Abra o app e veja em segundos: quem quer marcar, quem remarcou e o que está esperando você.</p>
-          </article>
-          <article class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg>
-            <h3>Uma equipe de assistentes</h3>
-            <p>Crie bots com funções diferentes, como atendimento, agenda e cobrança, e coloque todos para trabalhar juntos.</p>
-          </article>
-          <article class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/></svg>
-            <h3>Navegador próprio</h3>
-            <p>Cada bot tem um navegador com abas, para acessar os sistemas que você já usa, com os seus logins.</p>
-          </article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></span><h3>Respostas para aprovar</h3><p>Preço, endereço, horários e formas de pagamento, com as informações que você cadastrou.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>Agenda e remarcações</h3><p>Encontra horários livres, propõe opções ao cliente e atualiza a agenda quando você confirma.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 20a2 2 0 0 0 4 0"/></svg></span><h3>Lembrete na véspera</h3><p>Confirmação dos horários do dia seguinte, com você revisando o texto antes.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><h3>Resumo do dia</h3><p>Abra o app e veja em segundos quem quer marcar, quem remarcou e o que está esperando você.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.5 2.5"/><circle cx="12" cy="12" r="8.5"/></svg></span><h3>Tarefas agendadas</h3><p>Peça “me avisa às 18h quem não confirmou” e o ZaiZai cuida disso, mesmo com o app fechado.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/></svg></span><h3>Navegador com abas</h3><p>Cada bot tem o seu navegador, para acessar os sistemas que você já usa, com os seus logins.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- Controle e privacidade -->
-    <section class="section alt">
+    <!-- Controle -->
+    <section class="section">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">Controle e privacidade</p>
+          <p class="kicker">Controle e privacidade</p>
           <h2>Uma IA que pede licença.</h2>
-          <p class="lead">Não é um robô disparando mensagens para a sua lista de contatos. O Hatchbot só fala com quem você pediu, e sempre depois da sua aprovação.</p>
+          <p class="lead">Não é um robô disparando mensagens para a sua lista de contatos. O ZaiZai só fala com quem você pediu, e sempre depois da sua aprovação.</p>
         </div>
-        <ul class="checks">
-          <li><b>Você aprova cada envio.</b> Toda mensagem passa por você antes de sair.</li>
-          <li><b>Seus dados ficam com você.</b> Conversas privadas por usuário, chaves de API criptografadas e nenhum dado usado para treinar IA.</li>
-          <li><b>IA 100% local, se preferir.</b> Rode o Hatchbot no seu computador, com a IA na sua máquina: nenhuma mensagem sai dela.</li>
-          <li><b>Nada de diagnóstico ou conselho profissional.</b> Assuntos sensíveis são sempre passados para você.</li>
+        <ul class="item-list">
+          <li class="list-item"><span class="item-icon ok">✓</span><div><h3>Você aprova cada envio</h3><p>Toda mensagem passa por você antes de sair.</p></div></li>
+          <li class="list-item"><span class="item-icon ok">✓</span><div><h3>Seus dados ficam com você</h3><p>Conversas privadas por usuário, chaves criptografadas e nada usado para treinar IA.</p></div></li>
+          <li class="list-item"><span class="item-icon ok">✓</span><div><h3>IA 100% local, se preferir</h3><p>Rode o ZaiZai no seu computador, com a IA na sua máquina. Nenhuma mensagem sai dela.</p></div></li>
+          <li class="list-item"><span class="item-icon ok">✓</span><div><h3>Sem diagnóstico nem conselho profissional</h3><p>Assuntos sensíveis são sempre passados para você.</p></div></li>
         </ul>
       </div>
     </section>
@@ -170,29 +165,29 @@
     <!-- Para quem -->
     <section class="section">
       <div class="wrap center">
-        <p class="eyebrow">Para quem é</p>
+        <p class="kicker">Para quem é</p>
         <h2>Feito para quem vive de agenda.</h2>
-        <ul class="tags" aria-label="Exemplos de profissionais">
-          <li>Psicólogos</li><li>Dentistas</li><li>Fisioterapeutas</li><li>Nutricionistas</li>
-          <li>Médicos</li><li>Salões e barbearias</li><li>Personal trainers</li><li>Estética</li>
-          <li>Advogados</li><li>Professores particulares</li><li>Pet shops</li><li>Prestadores de serviço</li>
+        <ul class="prompts wide" aria-label="Exemplos de profissionais">
+          <li class="prompt">Psicólogos</li><li class="prompt">Dentistas</li><li class="prompt">Fisioterapeutas</li><li class="prompt">Nutricionistas</li>
+          <li class="prompt">Médicos</li><li class="prompt">Salões e barbearias</li><li class="prompt">Personal trainers</li><li class="prompt">Estética</li>
+          <li class="prompt">Advogados</li><li class="prompt">Professores particulares</li><li class="prompt">Pet shops</li><li class="prompt">Prestadores de serviço</li>
         </ul>
       </div>
     </section>
 
     <!-- Preços -->
-    <section class="section alt" id="precos">
+    <section class="section" id="precos">
       <div class="wrap">
         <div class="section-head center">
-          <p class="eyebrow">Preços</p>
+          <p class="kicker">Preços</p>
           <h2>Menos que uma diária de secretária.</h2>
           <p class="lead">Mensalidade fixa, sem surpresa. Um atendimento é uma conversa com um cliente ao longo do dia, não importa quantas mensagens tenha.</p>
         </div>
         <div class="plans">
-          <article class="plan">
+          <article class="card plan">
             <h3>Essencial</h3>
-            <p class="price"><span>R$</span>149<small>/mês</small></p>
-            <p class="plan-sub">Para quem está começando a organizar o WhatsApp.</p>
+            <p class="price">R$ 149<small>/mês</small></p>
+            <p class="muted">Para quem está começando a organizar o WhatsApp.</p>
             <ul>
               <li>Até 300 atendimentos por mês</li>
               <li>1 número de WhatsApp</li>
@@ -200,33 +195,33 @@
               <li>Agenda e remarcações</li>
               <li>Lembrete na véspera</li>
             </ul>
-            <a class="btn btn-ghost" href="#piloto" data-cta>Quero testar</a>
+            <a class="secondary" href="#piloto" data-cta>Quero testar</a>
           </article>
-          <article class="plan featured">
-            <p class="badge">Mais escolhido</p>
+          <article class="card plan featured">
+            <span class="status badge">Mais escolhido</span>
             <h3>Profissional</h3>
-            <p class="price"><span>R$</span>249<small>/mês</small></p>
-            <p class="plan-sub">Para agendas cheias e quem quer a equipe completa.</p>
+            <p class="price">R$ 249<small>/mês</small></p>
+            <p class="muted">Para agendas cheias e quem quer a equipe completa.</p>
             <ul>
               <li>Até 800 atendimentos por mês</li>
               <li>Tudo do Essencial</li>
               <li>Resumo diário</li>
-              <li>Equipe de assistentes</li>
-              <li>Navegador com abas para os seus sistemas</li>
+              <li>Equipe de bots</li>
+              <li>Navegador com abas</li>
             </ul>
-            <a class="btn" href="#piloto" data-cta>Quero testar</a>
+            <a class="primary" href="#piloto" data-cta>Quero testar</a>
           </article>
-          <article class="plan">
+          <article class="card plan">
             <h3>Na sua máquina</h3>
             <p class="price price-text">Sob consulta</p>
-            <p class="plan-sub">Para quem precisa de privacidade máxima.</p>
+            <p class="muted">Para quem precisa de privacidade máxima.</p>
             <ul>
               <li>Instalação no seu computador ou servidor</li>
               <li>IA local, sem enviar dados para fora</li>
               <li>Ou use a sua própria chave de IA</li>
-              <li>Suporte na instalação</li>
+              <li>Ajuda na instalação</li>
             </ul>
-            <a class="btn btn-ghost" href="#piloto" data-cta>Falar com a gente</a>
+            <a class="secondary" href="#piloto" data-cta>Falar com a gente</a>
           </article>
         </div>
         <p class="note center">Precisa de mais? Pacotes extras de 100 atendimentos por R$ 39.</p>
@@ -237,34 +232,16 @@
     <section class="section" id="duvidas">
       <div class="wrap narrow">
         <div class="section-head center">
-          <p class="eyebrow">Dúvidas</p>
+          <p class="kicker">Dúvidas</p>
           <h2>Perguntas frequentes</h2>
         </div>
         <div class="faq">
-          <details>
-            <summary>Preciso trocar de número ou de WhatsApp?</summary>
-            <p>Não. Você conecta o número que já usa escaneando um QR Code, do mesmo jeito que no WhatsApp Web. Ele continua funcionando normalmente no seu celular.</p>
-          </details>
-          <details>
-            <summary>A IA vai mandar mensagem sozinha para os meus clientes?</summary>
-            <p>Não. O Hatchbot escreve a resposta e mostra para você. A mensagem só é enviada depois que você aprova, e só para as pessoas que você pediu. Ele não faz disparos em massa.</p>
-          </details>
-          <details>
-            <summary>E se a IA não souber responder?</summary>
-            <p>Ela avisa você em vez de inventar. Perguntas fora do que você cadastrou, ou assuntos sensíveis, ficam marcados para você responder.</p>
-          </details>
-          <details>
-            <summary>Meus dados e os dos meus clientes ficam seguros?</summary>
-            <p>As conversas são privadas por usuário, as chaves de acesso ficam criptografadas e os provedores de IA que usamos não treinam modelos com os seus dados. Se preferir, o Hatchbot roda inteiro no seu computador, com IA local.</p>
-          </details>
-          <details>
-            <summary>Preciso entender de tecnologia?</summary>
-            <p>Não. Na versão em nuvem, é só conectar o WhatsApp e começar. Na versão local, um instalador faz tudo com poucos cliques, e a gente ajuda na primeira vez.</p>
-          </details>
-          <details>
-            <summary>Tem fidelidade?</summary>
-            <p>Não. Você pode cancelar quando quiser.</p>
-          </details>
+          <details><summary>Preciso trocar de número ou de WhatsApp?</summary><p>Não. Você conecta o número que já usa escaneando um QR Code, do mesmo jeito que no WhatsApp Web. Ele continua funcionando normalmente no seu celular.</p></details>
+          <details><summary>A IA vai mandar mensagem sozinha para os meus clientes?</summary><p>Não. O ZaiZai escreve a resposta e mostra para você. A mensagem só é enviada depois que você aprova, e só para as pessoas que você pediu. Ele não faz disparos em massa.</p></details>
+          <details><summary>E se a IA não souber responder?</summary><p>Ela avisa você em vez de inventar. Perguntas fora do que você cadastrou, ou assuntos sensíveis, ficam marcados para você responder.</p></details>
+          <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>As conversas são privadas por usuário, as chaves de acesso ficam criptografadas e os provedores de IA que usamos não treinam modelos com os seus dados. Se preferir, o ZaiZai roda inteiro no seu computador, com IA local.</p></details>
+          <details><summary>Preciso entender de tecnologia?</summary><p>Não. Na nuvem, é só conectar o WhatsApp e começar. Na sua máquina, um instalador faz tudo em poucos cliques, e a gente ajuda na primeira vez.</p></details>
+          <details><summary>Tem fidelidade?</summary><p>Não. Você pode cancelar quando quiser.</p></details>
         </div>
       </div>
     </section>
@@ -272,9 +249,10 @@
     <!-- CTA final -->
     <section class="section cta" id="piloto">
       <div class="wrap narrow center">
-        <h2>Pare de responder WhatsApp no meio do atendimento.</h2>
-        <p class="lead">Estamos abrindo vagas para o piloto. Fale com a gente e teste o Hatchbot no seu dia a dia.</p>
-        <a class="btn btn-large" href="#piloto" data-cta>Quero entrar no piloto</a>
+        <div class="egg-mini big" aria-hidden="true"></div>
+        <h2>Choque a sua secretária.</h2>
+        <p class="lead">Estamos abrindo vagas para o piloto. Fale com a gente e teste o ZaiZai no seu dia a dia.</p>
+        <a class="primary large" href="#piloto" data-cta>Quero entrar no piloto</a>
         <p class="note">Sem fidelidade. Sem cartão para começar.</p>
       </div>
     </section>
@@ -282,26 +260,11 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span class="logo logo-small">Hatchbot</span>
-      <p>© <span id="ano">2026</span> Hatchbot. WhatsApp é uma marca da Meta Platforms, Inc. O Hatchbot não é afiliado à Meta.</p>
+      <span class="brand small"><span class="mark mark-sm" aria-hidden="true"><svg class="sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span>ZaiZai</span>
+      <p>© <span id="ano">2026</span> ZaiZai. WhatsApp é uma marca da Meta Platforms, Inc. O ZaiZai não é afiliado à Meta.</p>
     </div>
   </footer>
 
-  <script>
-    // Configure aqui o contato do piloto. Com o número preenchido, todos os botões
-    // de chamada abrem uma conversa no WhatsApp com a mensagem abaixo.
-    const WHATSAPP_NUMBER = '' // ex.: '5511999999999' (DDI + DDD + número, só dígitos)
-    const WHATSAPP_TEXT = 'Oi! Quero participar do piloto do Hatchbot.'
-
-    if (WHATSAPP_NUMBER) {
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`
-      document.querySelectorAll('[data-cta]').forEach(link => {
-        link.href = url
-        link.target = '_blank'
-        link.rel = 'noopener'
-      })
-    }
-    document.getElementById('ano').textContent = new Date().getFullYear()
-  </script>
+  <script src="main.js"></script>
 </body>
 </html>

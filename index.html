@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://zaizai-lp.xunseen.com/og.png?v=2">
   <link rel="canonical" href="https://zaizai-lp.xunseen.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -68,50 +68,37 @@
       <section class="wrap product" id="produto" aria-labelledby="produto-titulo" data-tabs>
         <div class="product-head">
           <h2 id="produto-titulo">ZaiZai em ação</h2>
-          <p>Veja como os agentes ajudam com atendimento, agenda e CRM.</p>
+          <p>Veja como os agentes usam seus apps, colaboram no chat e navegam na web.</p>
         </div>
         <div class="product-showcase">
           <div class="product-tabs" role="tablist" aria-label="Telas do ZaiZai" hidden>
-            <button type="button" role="tab" id="tab-colaborar" aria-controls="painel-colaborar" aria-selected="true">Colaborar no chat</button>
-            <button type="button" role="tab" id="tab-aprovar" aria-controls="painel-aprovar" aria-selected="false" tabindex="-1">Aprovar tarefas</button>
-            <button type="button" role="tab" id="tab-criar" aria-controls="painel-criar" aria-selected="false" tabindex="-1">Criar um agente</button>
-            <button type="button" role="tab" id="tab-conectar" aria-controls="painel-conectar" aria-selected="false" tabindex="-1">Conectar apps</button>
+            <button type="button" role="tab" id="tab-conectar" aria-controls="painel-conectar" aria-selected="true">Conectar apps</button>
+            <button type="button" role="tab" id="tab-colaborar" aria-controls="painel-colaborar" aria-selected="false" tabindex="-1">Colaborar no chat</button>
+            <button type="button" role="tab" id="tab-navegador" aria-controls="painel-navegador" aria-selected="false" tabindex="-1">Navegue com seu agente</button>
           </div>
           <div class="product-panels">
-            <div class="product-panel" role="tabpanel" id="painel-colaborar" aria-labelledby="tab-colaborar" tabindex="0">
-              <figure>
-                <picture>
-                  <source media="(max-width: 600px)" srcset="telas/colaborar-mobile.webp" width="480" height="620">
-                  <img src="telas/colaborar.webp" width="1120" height="700" alt="Na conversa com Lia, a pessoa menciona @Bia para cuidar das remarcações. Bia responde na mesma conversa.">
-                </picture>
-                <figcaption><strong>Chame o agente certo na mesma conversa.</strong> Peça à Lia para separar as remarcações e use @Bia para chamar a agente de agenda.</figcaption>
-              </figure>
-            </div>
-            <div class="product-panel" role="tabpanel" id="painel-aprovar" aria-labelledby="tab-aprovar" tabindex="0">
-              <figure>
-                <picture>
-                  <source media="(max-width: 600px)" srcset="telas/aprovar-mobile.webp" width="480" height="620">
-                  <img src="telas/aprovar.webp" width="1120" height="700" loading="lazy" alt="Proposta no chat para rechecar leads do CRM, com horário e opções para agendar ou editar antes.">
-                </picture>
-                <figcaption><strong>Decida o que entra na agenda.</strong> Revise a proposta de checagem do CRM e ajuste o horário antes de confirmar.</figcaption>
-              </figure>
-            </div>
-            <div class="product-panel" role="tabpanel" id="painel-criar" aria-labelledby="tab-criar" tabindex="0">
-              <figure>
-                <picture>
-                  <source media="(max-width: 600px)" srcset="telas/criar-mobile.webp" width="519" height="785">
-                  <img src="telas/criar.webp" width="1360" height="850" loading="lazy" alt="Etapa de criação da Lia com opções de função e campo para descrever o trabalho em linguagem natural.">
-                </picture>
-                <figcaption><strong>Descreva o trabalho com as suas palavras.</strong> Comece com uma função pronta e personalize as instruções do agente para a sua equipe.</figcaption>
-              </figure>
-            </div>
             <div class="product-panel" role="tabpanel" id="painel-conectar" aria-labelledby="tab-conectar" tabindex="0">
               <figure>
                 <picture>
                   <source media="(max-width: 600px)" srcset="telas/conectar-mobile.webp" width="519" height="468">
-                  <img src="telas/conectar.webp" width="1120" height="700" loading="lazy" alt="Tela Conecte Lia aos seus apps, com opções para WhatsApp, Instagram, LinkedIn, Google e outros sites.">
+                  <img src="telas/conectar.webp" width="1120" height="700" alt="Tela Conecte Lia aos seus apps, com opções para WhatsApp, Instagram, LinkedIn, Google e outros sites.">
                 </picture>
-                <figcaption><strong>Use os apps da sua rotina.</strong> Cada agente tem seu próprio navegador, com logins separados dos demais.</figcaption>
+                <figcaption><strong>Use os apps da sua rotina.</strong> Escolha quais apps o agente vai usar, como WhatsApp, LinkedIn e Google.</figcaption>
+              </figure>
+            </div>
+            <div class="product-panel" role="tabpanel" id="painel-colaborar" aria-labelledby="tab-colaborar" tabindex="0">
+              <figure>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="telas/colaborar-mobile.webp" width="480" height="620">
+                  <img src="telas/colaborar.webp" width="1120" height="700" loading="lazy" alt="Na conversa com Lia, a pessoa menciona @Bia para cuidar das remarcações. Bia responde na mesma conversa.">
+                </picture>
+                <figcaption><strong>Chame o agente certo na mesma conversa.</strong> Peça à Lia para separar as remarcações e use @Bia para chamar a agente de agenda.</figcaption>
+              </figure>
+            </div>
+            <div class="product-panel" role="tabpanel" id="painel-navegador" aria-labelledby="tab-navegador" tabindex="0">
+              <figure>
+                <img src="telas/navegador.webp" width="2732" height="1640" loading="lazy" alt="WhatsApp Web aberto no navegador de Lia, com o perfil exclusivo do agente e atalhos para outros apps.">
+                <figcaption><strong>WhatsApp Web no navegador da Lia.</strong> Cada agente usa um perfil próprio, com abas e logins separados.</figcaption>
               </figure>
             </div>
           </div>

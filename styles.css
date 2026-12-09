@@ -147,11 +147,10 @@ h3 { font-size: 1rem; font-weight: 600; }
   .product-tabs[hidden] + .product-panels { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
-  .product-tabs:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .product-tabs:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .product-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-tabs button { min-height: 44px; border-color: var(--line); }
+  .product-tabs button { min-height: 48px; padding: 7px 4px; border-color: var(--line); font-size: .78rem; text-align: center; }
 }
 
 /* Bonequinhos */

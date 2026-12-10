@@ -429,3 +429,41 @@ body { overflow-x: clip; }
   .float { width: 44px; height: 44px; }
   .f1 { left: -20px; top: 34%; } .f2 { right: -14px; }
 }
+
+/* ============ Explosão de ZaiZaibots na primeira dobra ============ */
+.burst { position: absolute; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; }
+.bi { position: absolute; will-change: transform; }
+.bp { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.bi svg { pointer-events: auto; filter: drop-shadow(0 16px 24px #000a); }
+.bi.far svg { filter: blur(1.2px) brightness(.8); opacity: .75; }
+
+.hero-egg { position: relative; width: 62px; height: 80px; margin-bottom: 6px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-egg .egg-mini { position: absolute; inset: 0; width: 100%; height: 100%; animation: wobble 2.4s ease-in-out infinite, egg-in .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.hero-egg::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; border: 2px solid #fff; opacity: 0; pointer-events: none; }
+.hero-egg .shell-l, .hero-egg .shell-r { position: absolute; inset: 0; opacity: 0; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 34% 26%, #fff9, transparent 24%), #efe8da; pointer-events: none; }
+.hero-egg .shell-l { clip-path: polygon(0 0, 100% 0, 100% 44%, 84% 52%, 68% 42%, 50% 54%, 32% 42%, 16% 52%, 0 44%); }
+.hero-egg .shell-r { clip-path: polygon(0 44%, 16% 52%, 32% 42%, 50% 54%, 68% 42%, 84% 52%, 100% 44%, 100% 100%, 0 100%); }
+.hero-egg:hover .egg-mini { animation-duration: .8s, .6s; }
+
+.hero-egg.hatch .egg-mini { animation: shake .36s linear, gone 0s .36s forwards; }
+.hero-egg.hatch .shell-l { animation: cap-off 1.1s .36s cubic-bezier(.2, .7, .3, 1) both; }
+.hero-egg.hatch .shell-r { animation: base-out 1.4s .36s ease-out both; }
+.hero-egg.hatch::after { animation: ring .9s .38s ease-out; }
+.hero-egg.gulp .egg-mini { animation: gulp .42s ease-in; }
+.hero-egg:not(.hatch) .egg-mini { animation: wobble 2.4s ease-in-out infinite, egg-in .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg) scale(1.03); } 40% { transform: rotate(9deg) scale(1.06); } 60% { transform: rotate(-7deg) scale(1.09); } 80% { transform: rotate(6deg) scale(1.12); } }
+@keyframes gone { to { opacity: 0; } }
+@keyframes cap-off { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(-46px, -110px) rotate(-120deg); } }
+@keyframes base-out { 0% { opacity: 1; transform: none; } 50% { opacity: 1; transform: translateY(4px) scale(1.02, .96); } 100% { opacity: 0; transform: translateY(16px) scale(.9); } }
+@keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(60); border-width: .2px; } }
+@keyframes egg-in { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+@keyframes gulp { 0% { transform: scale(1); } 70% { transform: scale(1.25, 1.18); } 100% { transform: scale(1); } }
+
+@media (max-width: 640px) {
+  .burst { z-index: 0 !important; height: 100svh; min-height: 560px; }
+  .hero-egg { width: 50px; height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-egg .egg-mini, .hero-egg:not(.hatch) .egg-mini { animation: none; }
+}

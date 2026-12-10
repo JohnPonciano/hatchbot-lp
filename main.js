@@ -29,8 +29,10 @@ const SHAPES = {
   ).join('') + '<circle cx="50" cy="50" r="28"/>',
   bean: '<rect x="6" y="27" width="88" height="48" rx="24" transform="rotate(-10 50 50)"/>',
   square: '<rect x="15" y="15" width="70" height="70" rx="17" transform="rotate(-12 50 50)"/>',
+  star: '<path d="M50 4 C57 31 69 43 96 50 C69 57 57 69 50 96 C43 69 31 57 4 50 C31 43 43 31 50 4 Z" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>',
+  clover: '<circle cx="35" cy="37" r="23"/><circle cx="65" cy="35" r="23"/><circle cx="64" cy="64" r="23"/><circle cx="35" cy="64" r="22"/>',
 }
-const EYES = { round: [44, 34], flower: [44, 38], bean: [46, 38], square: [44, 36] }
+const EYES = { round: [44, 34], flower: [44, 38], bean: [46, 38], square: [44, 36], star: [44, 40], clover: [44, 38] }
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 const creatures = []
 const random = (min, max) => min + Math.random() * (max - min)
@@ -199,7 +201,7 @@ reduce.addEventListener?.('change', start)
 
 /* Entrada suave dos blocos conforme a página rola */
 if (!reduce.matches && 'IntersectionObserver' in window) {
-  const items = document.querySelectorAll('.hero-head > *, .section-head, .section .split > div:first-child, .card, .list-item, .team-card, .faq details, .cta .wrap > *')
+  const items = document.querySelectorAll('.hero-head > *, .hero-stage, .marquee, .section-head, .section .split > div:first-child, .step-row > *, .shot, .card, .list-item, .faq details, .cta .wrap > *')
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
@@ -208,61 +210,22 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
     }
   }, { rootMargin: '0px 0px -8% 0px' })
   items.forEach(item => {
-    const siblings = [...item.parentElement.children].filter(el => el.matches?.('.card, .list-item, .team-card, details') || item.closest('.hero-head, .cta'))
+    const siblings = [...item.parentElement.children].filter(el => el.matches?.('.card, .list-item, details') || item.closest('.hero-head, .cta'))
     item.style.setProperty('--i', Math.max(0, siblings.indexOf(item)))
     item.classList.add('reveal')
     reveal.observe(item)
   })
 }
 
-/* Abas das telas do produto e da instalação */
-const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase()
-
-document.querySelectorAll('[data-tabs]').forEach(group => {
-  const list = group.querySelector('[role="tablist"]')
-  const tabs = [...list.querySelectorAll('[role="tab"]')]
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')))
-
-  function selectTab(selected) {
-    tabs.forEach((tab, index) => {
-      const active = tab === selected
-      tab.setAttribute('aria-selected', String(active))
-      tab.tabIndex = active ? 0 : -1
-      panels[index].hidden = !active
-    })
+/* A janela do app no topo começa inclinada e se endireita conforme a página rola */
+const tilt = document.querySelector('.hero-window')
+if (tilt && !reduce.matches) {
+  let ticking = false
+  const update = () => {
+    ticking = false
+    const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * .55)))
+    tilt.style.setProperty('--tilt', (1 - progress).toFixed(3))
   }
-
-  list.addEventListener('keydown', event => {
-    const index = tabs.indexOf(event.target)
-    if (index < 0) return
-
-    let next
-    if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length]
-    else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length]
-    else if (event.key === 'Home') next = tabs[0]
-    else if (event.key === 'End') next = tabs[tabs.length - 1]
-    else return
-
-    event.preventDefault()
-    selectTab(next)
-    next.focus()
-  })
-
-  tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab)))
-  const osTab = platform.includes('mac') ? 'tab-mac' : platform.includes('linux') ? 'tab-linux' : 'tab-windows'
-  selectTab(tabs.find(tab => tab.id === osTab) ?? tabs.find(tab => tab.getAttribute('aria-selected') === 'true'))
-  list.hidden = false
-})
-
-document.querySelectorAll('.copy').forEach(button => {
-  button.addEventListener('click', async () => {
-    const text = button.parentElement.querySelector('code').textContent
-    try {
-      await navigator.clipboard.writeText(text)
-      button.textContent = 'Copiado'
-    } catch {
-      button.textContent = 'Selecione e copie'
-    }
-    setTimeout(() => { button.textContent = 'Copiar' }, 2000)
-  })
-})
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true })
+  update()
+}

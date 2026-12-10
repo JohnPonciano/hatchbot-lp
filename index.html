@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://zaizai-lp.xunseen.com/og.png?v=2">
   <link rel="canonical" href="https://zaizai-lp.xunseen.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -36,76 +36,62 @@
       </a>
       <nav aria-label="Seções">
         <a class="nav-link" href="#como-funciona">Como funciona</a>
+        <a class="nav-link" href="#time">Equipe</a>
         <a class="nav-link" href="#recursos">Recursos</a>
         <a class="nav-link" href="#seguranca">Segurança</a>
         <a class="nav-link" href="#precos">Planos</a>
         <a class="nav-link" href="#duvidas">Dúvidas</a>
         <a class="nav-link" href="https://zaizai.xunseen.com/">Entrar</a>
       </nav>
-      <a class="primary" href="#piloto" data-cta>Agendar demonstração</a>
+      <a class="primary" href="https://zaizai.xunseen.com/">Começar</a>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- Hero -->
     <section class="hero">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wrap hero-head">
-        <svg class="logo logo-hero bounce" data-creature="flower" data-color="#ffffff" width="64" height="64"></svg>
-        <p class="data-label"><span></span>Plataforma de agentes de IA</p>
-        <h1>Agentes de IA que trabalham pela sua empresa.</h1>
-        <p class="lead">Crie agentes com função, instruções e memória próprias. Eles pesquisam, analisam e acompanham processos, colaboram entre si e só executam com a aprovação do seu time.</p>
+        <p class="data-label"><span></span>Já disponível · Plataforma de agentes de IA</p>
+        <h1>Agentes de IA que <em>trabalham</em> pela sua empresa.</h1>
+        <p class="lead">Choque um agente em um minuto, dê a ele um trabalho e os apps da sua rotina. Ele atende, agenda, pesquisa e acompanha, chama os colegas quando precisa e só executa com o seu OK.</p>
         <div class="actions">
-          <a class="primary large" href="#piloto" data-cta>Agendar demonstração</a>
-          <a class="secondary large" href="#produto">Ver o produto em ação</a>
-          <a class="secondary large" href="https://zaizai.xunseen.com/">Acessar o ZaiZai</a>
+          <a class="primary large" href="https://zaizai.xunseen.com/">Começar agora <span aria-hidden="true">→</span></a>
+          <a class="secondary large" href="#piloto" data-cta>Agendar demonstração</a>
         </div>
         <ul class="prompts" aria-label="Destaques">
           <li class="prompt">Agentes que colaboram</li>
           <li class="prompt">Aprovação antes de executar</li>
-          <li class="prompt">Nuvem ou on-premise</li>
+          <li class="prompt">Nuvem ou no seu servidor</li>
         </ul>
       </div>
 
-      <section class="wrap product" id="produto" aria-labelledby="produto-titulo" data-tabs>
-        <div class="product-head">
-          <h2 id="produto-titulo">ZaiZai em ação</h2>
-          <p>Veja como os agentes usam seus apps, colaboram no chat e navegam na web.</p>
+      <div class="wrap hero-stage" id="produto">
+        <svg class="float f1 bounce" data-creature="flower" data-color="#4ade80" width="92" height="92"></svg>
+        <svg class="float f2 bounce" data-creature="clover" data-color="#ec4899" width="78" height="78"></svg>
+        <svg class="float f3 bounce" data-creature="star" data-color="#8b5cf6" width="70" height="70"></svg>
+        <svg class="float f4 bounce" data-creature="bean" data-color="#facc15" width="84" height="84"></svg>
+        <div class="toast t1" aria-hidden="true"><svg data-creature="clover" data-color="#ec4899" width="22" height="22"></svg><span><b>Bia</b> reservou 14h30 para a Dona Marta</span></div>
+        <div class="toast t2" aria-hidden="true"><svg data-creature="square" data-color="#3b82f6" width="22" height="22"></svg><span><b>Téo</b> · 3 follow-ups prontos para aprovar</span></div>
+        <figure class="hero-window">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>zaizai.xunseen.com</span></div>
+          <picture>
+            <source media="(max-width: 640px)" srcset="telas/chat-mobile.webp" width="780" height="1328">
+            <img src="telas/chat.webp" width="1920" height="1200" alt="ZaiZai aberto na conversa com a Lia. Ela lista quem ficou sem resposta no WhatsApp, envia as respostas aprovadas e a Bia, chamada com @, reserva um horário na mesma conversa.">
+          </picture>
+        </figure>
+      </div>
+
+      <div class="marquee" aria-label="Seus agentes usam">
+        <div class="marquee-track">
+          <ul aria-hidden="false">
+            <li>WhatsApp</li><li>Instagram</li><li>LinkedIn</li><li>Google</li><li>Facebook</li><li>X</li><li>TikTok</li><li>Qualquer site</li><li>OpenAI</li><li>Gemini</li><li>Claude</li><li>Grok</li><li>Ollama</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>WhatsApp</li><li>Instagram</li><li>LinkedIn</li><li>Google</li><li>Facebook</li><li>X</li><li>TikTok</li><li>Qualquer site</li><li>OpenAI</li><li>Gemini</li><li>Claude</li><li>Grok</li><li>Ollama</li>
+          </ul>
         </div>
-        <div class="product-showcase">
-          <div class="product-tabs" role="tablist" aria-label="Telas do ZaiZai" hidden>
-            <button type="button" role="tab" id="tab-conectar" aria-controls="painel-conectar" aria-selected="true">Conectar apps</button>
-            <button type="button" role="tab" id="tab-colaborar" aria-controls="painel-colaborar" aria-selected="false" tabindex="-1">Colaborar no chat</button>
-            <button type="button" role="tab" id="tab-navegador" aria-controls="painel-navegador" aria-selected="false" tabindex="-1">Navegue com seu agente</button>
-          </div>
-          <div class="product-panels">
-            <div class="product-panel" role="tabpanel" id="painel-conectar" aria-labelledby="tab-conectar" tabindex="0">
-              <figure>
-                <picture>
-                  <source media="(max-width: 600px)" srcset="telas/conectar-mobile.webp" width="519" height="468">
-                  <img src="telas/conectar.webp" width="1120" height="700" alt="Tela Conecte Lia aos seus apps, com opções para WhatsApp, Instagram, LinkedIn, Google e outros sites.">
-                </picture>
-                <figcaption><strong>Use os apps da sua rotina.</strong> Escolha quais apps o agente vai usar, como WhatsApp, LinkedIn e Google.</figcaption>
-              </figure>
-            </div>
-            <div class="product-panel" role="tabpanel" id="painel-colaborar" aria-labelledby="tab-colaborar" tabindex="0">
-              <figure>
-                <picture>
-                  <source media="(max-width: 600px)" srcset="telas/colaborar-mobile.webp" width="480" height="620">
-                  <img src="telas/colaborar.webp" width="1120" height="700" loading="lazy" alt="Na conversa com Lia, a pessoa menciona @Bia para cuidar das remarcações. Bia responde na mesma conversa.">
-                </picture>
-                <figcaption><strong>Chame o agente certo na mesma conversa.</strong> Peça à Lia para separar as remarcações e use @Bia para chamar a agente de agenda.</figcaption>
-              </figure>
-            </div>
-            <div class="product-panel" role="tabpanel" id="painel-navegador" aria-labelledby="tab-navegador" tabindex="0">
-              <figure>
-                <img src="telas/navegador.webp" width="2732" height="1640" loading="lazy" alt="WhatsApp Web aberto no navegador de Lia, com o perfil exclusivo do agente e atalhos para outros apps.">
-                <figcaption><strong>WhatsApp Web no navegador da Lia.</strong> Cada agente usa um perfil próprio, com abas e logins separados.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-        <div class="product-actions"><a class="secondary" href="#piloto" data-cta>Agendar demonstração</a></div>
-      </section>
+      </div>
     </section>
 
     <!-- Problema -->
@@ -113,12 +99,12 @@
       <div class="wrap narrow center">
         <p class="kicker">O problema</p>
         <h2>Um chatbot responde. Sua empresa precisa de quem execute.</h2>
-        <p class="lead">Ferramentas de chat ajudam uma pessoa por vez, esquecem o contexto quando a aba fecha e não acompanham nada. Pesquisar, comparar e monitorar continua espalhado pelo time, sem processo e sem controle.</p>
+        <p class="lead">Ferramentas de chat ajudam uma pessoa por vez, esquecem o contexto quando a aba fecha e não acompanham nada. Responder, agendar, pesquisar e cobrar continua espalhado pelo time, sem processo e sem controle.</p>
       </div>
-      <ul class="wrap narrow item-list">
-        <li class="list-item"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><div><h3>Pesquisas que travam o time</h3><p>Horas comparando fornecedores, preços e concorrentes, sem um processo que se repita.</p></div><span class="status pending">parado</span></li>
-        <li class="list-item"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 20a2 2 0 0 0 4 0"/></svg></span><div><h3>Acompanhamentos que escapam</h3><p>Um preço que mudou, um retorno de cliente que não veio, um prazo que passou sem ninguém ver.</p></div><span class="status failed">esquecido</span></li>
-        <li class="list-item"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></span><div><h3>IA solta, sem governança</h3><p>Cada pessoa usa uma ferramenta diferente, com dados da empresa e sem registro de quem fez o quê.</p></div><span class="status">sem controle</span></li>
+      <ul class="wrap problems">
+        <li class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></span><h3>Clientes esperando</h3><p>Mensagens sem resposta no WhatsApp e no Instagram enquanto o time está ocupado.</p><span class="status pending">sem resposta</span></li>
+        <li class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 20a2 2 0 0 0 4 0"/></svg></span><h3>Acompanhamentos que escapam</h3><p>O orçamento que ninguém cobrou, o lead que esfriou, o horário que não foi confirmado.</p><span class="status failed">esquecido</span></li>
+        <li class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>IA solta, sem governança</h3><p>Cada pessoa usa uma ferramenta diferente, com dados da empresa e sem registro de quem fez o quê.</p><span class="status">sem controle</span></li>
       </ul>
     </section>
 
@@ -127,29 +113,55 @@
       <div class="wrap">
         <div class="section-head center">
           <p class="kicker">Como funciona</p>
-          <h2>Crie os agentes. Coloque para trabalhar. Aprove.</h2>
+          <h2>Cada agente nasce de um ovo.<br><span class="dim">E em um minuto já está trabalhando.</span></h2>
         </div>
-        <ol class="steps">
-          <li class="card"><span class="step-n">1</span><h3>Crie agentes especializados</h3><p>Defina nome, função, instruções e tom. Comece do zero ou peça ao ZaiZai para sugerir um especialista para cada área.</p></li>
-          <li class="card"><span class="step-n">2</span><h3>Coloque os agentes para colaborar</h3><p>Vários agentes trabalham na mesma conversa, e cada um usa o que os outros encontraram, como um time de verdade.</p></li>
-          <li class="card"><span class="step-n">3</span><h3>Seu time aprova antes</h3><p>Quando um agente quer executar uma tarefa, ele propõe e espera. Nada roda sem confirmação, e tudo fica registrado.</p></li>
-        </ol>
+
+        <div class="step-row" style="--glow: #4fb8a4">
+          <div class="step-text">
+            <span class="step-n">01</span>
+            <h3>Diga qual é o trabalho</h3>
+            <p>Mensagens, agenda, vendas, pesquisa, análise ou do seu jeito. Escolha um ponto de partida e ajuste as instruções como se explicasse para alguém novo no time.</p>
+          </div>
+          <figure class="shot"><img src="telas/chocar.webp" width="1410" height="1110" loading="lazy" alt="Tela Qual o trabalho de Rafa, com opções Mensagens, Agenda, Vendas, Pesquisa, Análise, Acompanhamento e Do meu jeito, ao lado de um ovo."></figure>
+        </div>
+
+        <div class="step-row flip" style="--glow: #f97316">
+          <div class="step-text">
+            <span class="step-n">02</span>
+            <h3>Choque e dê uma cara</h3>
+            <p>O ovo racha e o agente nasce. Escolha formato e cor para reconhecer cada um de longe na lista e nas conversas.</p>
+          </div>
+          <figure class="shot"><img src="telas/cara.webp" width="1410" height="770" loading="lazy" alt="Tela Dê uma cara para Rafa, com seis formatos e oito cores para escolher. Rafa aparece como uma flor laranja."></figure>
+        </div>
+
+        <div class="step-row" style="--glow: #3b82f6">
+          <div class="step-text">
+            <span class="step-n">03</span>
+            <h3>Conecte os apps da rotina</h3>
+            <p>Cada agente tem um computador só dele. Entre uma vez no WhatsApp, Instagram, LinkedIn ou Google e os logins ficam ali, separados de você e dos outros agentes.</p>
+          </div>
+          <figure class="shot"><img src="telas/conectar.webp" width="1410" height="860" loading="lazy" alt="Tela Conecte Rafa aos seus apps, com WhatsApp, Instagram, LinkedIn, X, Facebook, TikTok, Google e outro site."></figure>
+        </div>
       </div>
     </section>
 
-    <!-- Equipe -->
-    <section class="section">
-      <div class="wrap split">
+    <!-- Time -->
+    <section class="section" id="time">
+      <div class="wrap split team-split">
         <div>
-          <p class="kicker">Agentes com função</p>
-          <h2>Cada agente nasce de um ovo.</h2>
-          <p class="lead">E vem com um papel claro: um pesquisa e traz os dados, outro analisa e resume, outro acompanha e propõe o próximo passo. Monte agentes para compras, vendas, marketing, atendimento e o que mais a sua empresa precisar.</p>
+          <p class="kicker">Trabalho em equipe</p>
+          <h2>Um time que conversa entre si.</h2>
+          <p class="lead">Peça à Lia quem ficou sem resposta e, na mesma conversa, chame a <b>@Bia</b> para encaixar o horário. Cada agente usa o que os outros encontraram e assina o que escreveu.</p>
+          <ul class="checks">
+            <li>Respostas rascunhadas, enviadas só com o seu OK</li>
+            <li>Chame qualquer agente com @ no meio da conversa</li>
+            <li>No computador ou no celular, de onde estiver</li>
+          </ul>
         </div>
-        <div class="team" aria-label="Exemplos de agentes">
-          <div class="team-card"><svg data-creature="round" data-color="#4fb8a4" width="84" height="84" class="bounce"></svg><strong>Lia</strong><small>Pesquisa</small></div>
-          <div class="team-card"><svg data-creature="flower" data-color="#8b5cf6" width="84" height="84" class="bounce"></svg><strong>Tito</strong><small>Análise</small></div>
-          <div class="team-card"><svg data-creature="bean" data-color="#f97316" width="84" height="84" class="bounce"></svg><strong>Bia</strong><small>Acompanhamento</small></div>
-          <div class="team-card egg-card"><div class="egg-mini" aria-hidden="true"></div><strong>Novo agente</strong><small>Quase chocando…</small></div>
+        <div class="phone-wrap">
+          <div class="phone"><img src="telas/chat-mobile.webp" width="780" height="1328" loading="lazy" alt="Conversa com a Lia no celular: a pessoa chama @Bia e a Bia reserva 14h30 para a Dona Marta."></div>
+          <svg class="float f5 bounce" data-creature="flower" data-color="#4ade80" width="74" height="74"></svg>
+          <svg class="float f6 bounce" data-creature="clover" data-color="#ec4899" width="60" height="60"></svg>
         </div>
       </div>
     </section>
@@ -161,13 +173,19 @@
           <p class="kicker">Recursos</p>
           <h2>Mais que um chatbot. Uma plataforma de agentes.</h2>
         </div>
-        <div class="features">
-          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg></span><h3>Agentes colaborativos</h3><p>Vários agentes respondem na mesma rodada, cada um com o seu papel, e cada resposta fica com o nome de quem escreveu.</p></article>
-          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2.5"/></svg></span><h3>Tarefas agendadas</h3><p>Peça “me avisa sexta às 9h se o preço mudou” e a checagem roda no horário, mesmo com o app fechado.</p></article>
-          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 20a2 2 0 0 0 4 0"/></svg></span><h3>Avisos quando importa</h3><p>Se a checagem encontrar algo, o time recebe um aviso. Se estiver tudo certo, ela não incomoda.</p></article>
-          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/></svg></span><h3>Navegador próprio por agente</h3><p>Cada agente tem um navegador com abas e os seus próprios logins (Google, Instagram, LinkedIn e outros), separado dos demais.</p></article>
-          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><h3>Memória e contexto</h3><p>Os agentes retomam o que já foi encontrado na conversa, sem ninguém precisar explicar tudo de novo.</p></article>
-          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 7v5c0 4.5 3.2 7.6 7.5 8.5 4.3-.9 7.5-4 7.5-8.5V7L12 3.5Z"/></svg></span><h3>Modelos à sua escolha</h3><p>OpenAI, Gemini, Claude ou Grok, ou modelos rodando na infraestrutura da sua própria empresa.</p></article>
+        <div class="bento">
+          <article class="card tile wide">
+            <div class="tile-text"><h3>Um computador para cada agente</h3><p>Navegador próprio, com abas e logins separados. Acompanhe ao vivo o agente no WhatsApp Web ou em qualquer site.</p></div>
+            <img src="telas/navegador.webp" width="1920" height="1153" loading="lazy" alt="WhatsApp Web aberto no navegador da Lia, com o perfil exclusivo do agente e atalhos para outros apps.">
+          </article>
+          <article class="card tile tall">
+            <div class="tile-text"><h3>Uso e créditos sob controle</h3><p>Veja quanto cada nível gasta, defina limites por dia e por pessoa e ligue o modo econômico.</p></div>
+            <img src="telas/uso.webp" width="1225" height="780" loading="lazy" alt="Tela Uso e limites com os créditos do mês, os limites de hoje e da semana e quanto cada nível gasta.">
+          </article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2.5"/></svg></span><h3>Tarefas e rotinas</h3><p>“Me avisa sexta às 9h se o preço mudou.” A checagem roda no horário, mesmo com o app fechado.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Vigias</h3><p>Os agentes ficam de olho nas fontes e te chamam no chat e no celular quando algo é urgente, com um rascunho de resposta.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><h3>Memória e contexto</h3><p>Os agentes retomam o que já foi encontrado, sem ninguém precisar explicar tudo de novo.</p></article>
+          <article class="card"><span class="item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg></span><h3>Modelos à sua escolha</h3><p>IA inclusa no plano ou a sua própria chave: OpenAI, Gemini, Claude, Grok, Ollama ou LM Studio.</p></article>
         </div>
       </div>
     </section>
@@ -306,11 +324,21 @@
 
     <!-- CTA final -->
     <section class="section cta" id="piloto">
+      <div class="aurora soft" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap narrow center">
-        <div class="egg-mini big" aria-hidden="true"></div>
+        <div class="cta-crew" aria-hidden="true">
+          <svg class="bounce" data-creature="flower" data-color="#4ade80" width="64" height="64"></svg>
+          <svg class="bounce" data-creature="clover" data-color="#ec4899" width="56" height="56"></svg>
+          <div class="egg-mini big"></div>
+          <svg class="bounce" data-creature="square" data-color="#3b82f6" width="56" height="56"></svg>
+          <svg class="bounce" data-creature="star" data-color="#8b5cf6" width="60" height="60"></svg>
+        </div>
         <h2>Coloque o primeiro agente para trabalhar.</h2>
-        <p class="lead">Estamos abrindo vagas para empresas no lançamento. Fale com a gente e veja o ZaiZai funcionando com os processos do seu time.</p>
-        <a class="primary large" href="#piloto" data-cta>Agendar demonstração</a>
+        <p class="lead">Crie sua conta e choque o primeiro agente agora, ou fale com a gente e veja o ZaiZai funcionando com os processos do seu time.</p>
+        <div class="actions">
+          <a class="primary large" href="https://zaizai.xunseen.com/">Começar agora <span aria-hidden="true">→</span></a>
+          <a class="secondary large" href="#piloto" data-cta>Falar no WhatsApp</a>
+        </div>
       </div>
     </section>
   </main>
@@ -323,6 +351,6 @@
   </footer>
 
   <script src="planos.js?v=2"></script>
-  <script src="main.js?v=8"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>

@@ -37,6 +37,26 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 const creatures = []
 const random = (min, max) => min + Math.random() * (max - min)
 
+/* Explosão do topo: um bando de ZaiZaibots sai de dentro do ovo e voa para as bordas da tela */
+const burstLayer = document.querySelector('.burst')
+const BURST_COLORS = ['#4ade80', '#ec4899', '#3b82f6', '#8b5cf6', '#f97316', '#facc15', '#4fb8a4', '#e7e5e4']
+const BURST_SHAPES = ['flower', 'clover', 'star', 'round', 'square', 'bean']
+const burstBots = []
+if (burstLayer) {
+  const count = matchMedia('(max-width: 640px)').matches ? 8 : 18
+  for (let i = 0; i < count; i++) {
+    const item = document.createElement('div')
+    item.className = 'bi'
+    const depth = .45 + ((i * 37) % 11) / 20 // 0,45 a 0,95: quanto mais perto, maior e mais rápido
+    item.style.setProperty('--depth', depth.toFixed(2))
+    const size = Math.round((count === 8 ? 30 : 46) + depth * (count === 8 ? 36 : 78))
+    item.innerHTML = `<div class="bp"><svg data-creature="${BURST_SHAPES[i % BURST_SHAPES.length]}" data-color="${BURST_COLORS[(i * 3) % BURST_COLORS.length]}" width="${size}" height="${size}"></svg></div>`
+    if (depth < .6) item.classList.add('far')
+    burstLayer.append(item)
+    burstBots.push({ item, depth, size })
+  }
+}
+
 document.querySelectorAll('svg[data-creature]').forEach(svg => {
   const shape = svg.dataset.creature in SHAPES ? svg.dataset.creature : 'round'
   const [x, y] = EYES[shape]
@@ -228,4 +248,87 @@ if (tilt && !reduce.matches) {
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }, { passive: true })
   update()
+}
+
+/* Explosão: posições pelas bordas, voo com rodopio e o mouse empurrando de leve */
+if (burstLayer) {
+  const egg = document.querySelector('.hero-egg')
+  const placeAll = () => {
+    const n = burstBots.length
+    burstBots.forEach((bot, i) => {
+      const left = i % 2 === 0
+      const row = Math.floor(i / 2) / Math.ceil(n / 2) // 0 a 1, de cima para baixo
+      const narrow = innerWidth < 700 // no celular eles ficam mais para fora, espiando da borda
+      const x = narrow ? (left ? random(-14, 2) : random(86, 102)) : left ? random(-6, 17) : random(83, 106)
+      const y = 4 + row * 88 + random(-4, 4)
+      bot.x = x; bot.y = y
+      bot.item.style.left = `${x}%`
+      bot.item.style.top = `${y}%`
+    })
+  }
+
+  function explode() {
+    const layer = burstLayer.getBoundingClientRect()
+    const e = (egg && egg.offsetParent ? egg : burstLayer).getBoundingClientRect()
+    const ox = e.left + e.width / 2 - layer.left
+    const oy = e.top + e.height / 2 - layer.top
+    if (egg) {
+      egg.classList.remove('hatch'); void egg.offsetWidth; egg.classList.add('hatch')
+      clearTimeout(egg.back); egg.back = setTimeout(() => egg.classList.remove('hatch'), 2600)
+    }
+    burstBots.forEach((bot, i) => {
+      const tx = layer.width * bot.x / 100 + bot.size / 2
+      const ty = layer.height * bot.y / 100 + bot.size / 2
+      const dx = ox - tx, dy = oy - ty
+      const spin = Math.random() < .5 ? -360 : 360 // dá uma volta inteira no ar
+      const lift = random(60, 160) // sobe um pouco antes de cair no lugar, como um arco
+      bot.item.animate([
+        { transform: `translate(${dx}px, ${dy}px) scale(.1) rotate(0deg)`, opacity: 0 },
+        { transform: `translate(${dx * .45}px, ${dy * .45 - lift}px) scale(1.15) rotate(${spin * .7}deg)`, opacity: 1, offset: .45 },
+        { transform: `translate(${-dx * .06}px, ${-dy * .06}px) scale(.95) rotate(${spin * .98}deg)`, offset: .8 },
+        { transform: `translate(0, 0) scale(1) rotate(${spin}deg)`, opacity: 1 },
+      ], { duration: 1100 + bot.depth * 500, delay: 380 + i * 28, easing: 'cubic-bezier(.2,.75,.3,1)', fill: 'backwards' })
+      bot.item.style.rotate = `${random(-14, 14).toFixed(1)}deg` // e para de pé, meio torto
+    })
+  }
+
+  placeAll()
+  if (reduce.matches) {
+    burstLayer.classList.add('still')
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(explode))
+    egg?.addEventListener('click', () => {
+      // Recolhe todos para dentro do ovo e explode de novo em lugares novos
+      const layer = burstLayer.getBoundingClientRect()
+      const e = egg.getBoundingClientRect()
+      const anims = burstBots.map(bot => {
+        const r = bot.item.getBoundingClientRect()
+        return bot.item.animate([
+          { transform: 'translate(0, 0) scale(1)' },
+          { transform: `translate(${e.left + e.width / 2 - r.left - r.width / 2}px, ${e.top + e.height / 2 - r.top - r.height / 2}px) scale(.1)`, opacity: 0 },
+        ], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' })
+      })
+      egg.classList.add('gulp')
+      Promise.all(anims.map(a => a.finished)).then(() => {
+        anims.forEach(a => a.cancel())
+        egg.classList.remove('gulp')
+        placeAll()
+        explode()
+        void layer
+      })
+    })
+
+    // Os bots fogem um pouquinho do mouse e acompanham o movimento com profundidade
+    let mx = 0, my = 0, raf = 0
+    addEventListener('pointermove', ev => {
+      mx = ev.clientX / innerWidth - .5
+      my = ev.clientY / innerHeight - .5
+      if (!raf) raf = requestAnimationFrame(() => {
+        raf = 0
+        burstBots.forEach(bot => {
+          bot.item.firstElementChild.style.transform = `translate(${(-mx * 46 * bot.depth).toFixed(1)}px, ${(-my * 30 * bot.depth).toFixed(1)}px)`
+        })
+      })
+    }, { passive: true })
+  }
 }

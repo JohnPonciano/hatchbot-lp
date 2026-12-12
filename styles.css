@@ -431,7 +431,7 @@ body { overflow-x: clip; }
 }
 
 /* ============ Explosão de ZaiZaibots na primeira dobra ============ */
-.burst { position: absolute; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; }
+.burst { position: absolute; overflow-x: clip; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; }
 .bi { position: absolute; will-change: transform; }
 .bp { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .bi svg { pointer-events: auto; filter: drop-shadow(0 16px 24px #000a); }

@@ -293,35 +293,38 @@ if (burstLayer) {
     Promise.all(flights).then(() => egg?.classList.replace('hatch', 'hatched'))
   }
 
+  egg?.addEventListener('click', () => {
+    if (!egg.classList.contains('hatched')) return
+    if (reduce.matches) {
+      placeAll()
+      egg.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 300 })
+      return
+    }
+    egg.classList.remove('hatched')
+    // Recolhe todos para dentro do ovo e explode de novo em lugares novos
+    const e = egg.getBoundingClientRect()
+    const anims = burstBots.map(bot => {
+      const r = bot.item.getBoundingClientRect()
+      return bot.item.animate([
+        { transform: 'translate(0, 0) scale(1)' },
+        { transform: `translate(${e.left + e.width / 2 - r.left - r.width / 2}px, ${e.top + e.height / 2 - r.top - r.height / 2}px) scale(.1)`, opacity: 0 },
+      ], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' })
+    })
+    egg.classList.add('gulp')
+    Promise.all(anims.map(a => a.finished)).then(() => {
+      anims.forEach(a => a.cancel())
+      egg.classList.remove('gulp')
+      placeAll()
+      explode()
+    })
+  })
+
   placeAll()
   if (reduce.matches) {
     burstLayer.classList.add('still')
     egg?.classList.add('hatched')
   } else {
     requestAnimationFrame(() => requestAnimationFrame(explode))
-    egg?.addEventListener('click', () => {
-      if (!egg.classList.contains('hatched')) return
-      egg.classList.remove('hatched')
-      // Recolhe todos para dentro do ovo e explode de novo em lugares novos
-      const layer = burstLayer.getBoundingClientRect()
-      const e = egg.getBoundingClientRect()
-      const anims = burstBots.map(bot => {
-        const r = bot.item.getBoundingClientRect()
-        return bot.item.animate([
-          { transform: 'translate(0, 0) scale(1)' },
-          { transform: `translate(${e.left + e.width / 2 - r.left - r.width / 2}px, ${e.top + e.height / 2 - r.top - r.height / 2}px) scale(.1)`, opacity: 0 },
-        ], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' })
-      })
-      egg.classList.add('gulp')
-      Promise.all(anims.map(a => a.finished)).then(() => {
-        anims.forEach(a => a.cancel())
-        egg.classList.remove('gulp')
-        placeAll()
-        explode()
-        void layer
-      })
-    })
-
     // Os bots fogem um pouquinho do mouse e acompanham o movimento com profundidade
     let mx = 0, my = 0, raf = 0
     addEventListener('pointermove', ev => {

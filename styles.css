@@ -302,7 +302,7 @@ body { overflow-x: clip; }
 .aurora.soft i { opacity: .14; }
 @keyframes drift { to { transform: translate(6%, 8%) scale(1.12); } }
 
-.hero { position: relative; padding: 84px 0 0; background: none; isolation: isolate; }
+.hero { position: relative; overflow-x: clip; padding: 84px 0 0; background: none; isolation: isolate; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 55% at 50% 20%, #000 30%, transparent 75%); }
 .hero > * { position: relative; z-index: 1; }
 .hero-head { margin-bottom: 64px; }
@@ -431,7 +431,7 @@ body { overflow-x: clip; }
 }
 
 /* ============ Explosão de ZaiZaibots na primeira dobra ============ */
-.burst { position: absolute; overflow-x: clip; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; }
+.burst { position: absolute; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; }
 .bi { position: absolute; will-change: transform; }
 .bp { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .bi svg { pointer-events: auto; filter: drop-shadow(0 16px 24px #000a); }
@@ -466,4 +466,15 @@ body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-egg .egg-mini, .hero-egg:not(.hatch) .egg-mini { animation: none; }
+}
+
+.hero-egg .hatched-logo, .hero-egg.hatched .egg-mini { display: none; }
+.hero-egg.hatched .hatched-logo { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-egg.hatched .hatched-logo {
+    animation: egg-in .45s cubic-bezier(.3, 1.6, .5, 1), logo-float 3s .45s ease-in-out infinite;
+  }
+}
+@keyframes logo-float {
+  50% { transform: translateY(-6px) rotate(8deg); }
 }

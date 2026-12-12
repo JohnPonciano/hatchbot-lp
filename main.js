@@ -274,30 +274,34 @@ if (burstLayer) {
     const oy = e.top + e.height / 2 - layer.top
     if (egg) {
       egg.classList.remove('hatch'); void egg.offsetWidth; egg.classList.add('hatch')
-      clearTimeout(egg.back); egg.back = setTimeout(() => egg.classList.remove('hatch'), 2600)
     }
-    burstBots.forEach((bot, i) => {
+    const flights = burstBots.map((bot, i) => {
       const tx = layer.width * bot.x / 100 + bot.size / 2
       const ty = layer.height * bot.y / 100 + bot.size / 2
       const dx = ox - tx, dy = oy - ty
       const spin = Math.random() < .5 ? -360 : 360 // dá uma volta inteira no ar
       const lift = random(60, 160) // sobe um pouco antes de cair no lugar, como um arco
-      bot.item.animate([
+      const flight = bot.item.animate([
         { transform: `translate(${dx}px, ${dy}px) scale(.1) rotate(0deg)`, opacity: 0 },
         { transform: `translate(${dx * .45}px, ${dy * .45 - lift}px) scale(1.15) rotate(${spin * .7}deg)`, opacity: 1, offset: .45 },
         { transform: `translate(${-dx * .06}px, ${-dy * .06}px) scale(.95) rotate(${spin * .98}deg)`, offset: .8 },
         { transform: `translate(0, 0) scale(1) rotate(${spin}deg)`, opacity: 1 },
       ], { duration: 1100 + bot.depth * 500, delay: 380 + i * 28, easing: 'cubic-bezier(.2,.75,.3,1)', fill: 'backwards' })
       bot.item.style.rotate = `${random(-14, 14).toFixed(1)}deg` // e para de pé, meio torto
+      return flight.finished
     })
+    Promise.all(flights).then(() => egg?.classList.replace('hatch', 'hatched'))
   }
 
   placeAll()
   if (reduce.matches) {
     burstLayer.classList.add('still')
+    egg?.classList.add('hatched')
   } else {
     requestAnimationFrame(() => requestAnimationFrame(explode))
     egg?.addEventListener('click', () => {
+      if (!egg.classList.contains('hatched')) return
+      egg.classList.remove('hatched')
       // Recolhe todos para dentro do ovo e explode de novo em lugares novos
       const layer = burstLayer.getBoundingClientRect()
       const e = egg.getBoundingClientRect()

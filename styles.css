@@ -489,3 +489,8 @@ body { overflow-x: clip; }
   48% { transform: translateY(-6px) rotate(9deg); }
   65%, 100% { transform: none; }
 }
+
+/* Com movimento reduzido, só o clique inicia a animação, sem repetição. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-egg.hatch .hatched-logo { animation: hatch-pop .9s .38s ease-out backwards; }
+}

@@ -221,7 +221,7 @@ reduce.addEventListener?.('change', start)
 
 /* Entrada suave dos blocos conforme a página rola */
 if (!reduce.matches && 'IntersectionObserver' in window) {
-  const items = document.querySelectorAll('.hero-head > *, .hero-stage, .marquee, .section-head, .section .split > div:first-child, .step-row > *, .shot, .card, .list-item, .faq details, .cta .wrap > *')
+  const items = document.querySelectorAll('.hero-head > :not(.hero-egg), .hero-stage, .marquee, .section-head, .section .split > div:first-child, .step-row > *, .shot, .card, .list-item, .faq details, .cta .wrap > *')
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
@@ -295,11 +295,6 @@ if (burstLayer) {
 
   egg?.addEventListener('click', () => {
     if (!egg.classList.contains('hatched')) return
-    if (reduce.matches) {
-      placeAll()
-      egg.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 300 })
-      return
-    }
     egg.classList.remove('hatched')
     // Recolhe todos para dentro do ovo e explode de novo em lugares novos
     const e = egg.getBoundingClientRect()
@@ -321,7 +316,6 @@ if (burstLayer) {
 
   placeAll()
   if (reduce.matches) {
-    burstLayer.classList.add('still')
     egg?.classList.add('hatched')
   } else {
     requestAnimationFrame(() => requestAnimationFrame(explode))

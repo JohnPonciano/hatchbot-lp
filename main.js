@@ -333,3 +333,31 @@ if (burstLayer) {
     }, { passive: true })
   }
 }
+
+// Meça a intenção na landing page. O cadastro só pode ser confirmado pelo app.
+const pricing = document.getElementById('precos')
+if (pricing && 'IntersectionObserver' in window) {
+  const pricingView = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    pricingView.disconnect()
+    window.gtag?.('event', 'view_pricing', { plan_mode: pricing.dataset.mode })
+  })
+  pricingView.observe(pricing.querySelector('#plan-cards'))
+}
+
+// Delegação mantém o rastreio quando a troca de versão recria os cartões.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-start], a[data-cta], a[data-plan-id]')
+  if (!link) return
+  const params = {
+    cta_location: link.closest('header') ? 'header' : link.closest('section')?.id || 'hero'
+  }
+  if (link.dataset.planId) {
+    params.plan_id = link.dataset.planId
+    params.plan_mode = pricing.dataset.mode
+    window.gtag?.('event', 'select_plan', params)
+  }
+  if (link.hasAttribute('data-start')) window.gtag?.('event', 'click_start', params)
+  if (link.hasAttribute('data-demo')) window.gtag?.('event', 'click_demo', params)
+  if (link.hostname === 'wa.me') window.gtag?.('event', 'click_whatsapp', params)
+})

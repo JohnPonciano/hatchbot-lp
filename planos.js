@@ -101,8 +101,8 @@ const PLANOS = {
     // Sem link configurado, o botão vira chamada no WhatsApp (main.js preenche o endereço
     // e acrescenta "no-chains" ao nome do plano quando essa versão está selecionada).
     return href
-      ? `<a class="${style}" href="${escape(href)}">${escape(texto)}</a>`
-      : `<a class="${style}" href="#piloto" data-cta data-plan="${escape(plan.nome)}">${escape(texto)}</a>`
+      ? `<a class="${style}" data-plan-id="${escape(plan.id)}" href="${escape(href)}">${escape(texto)}</a>`
+      : `<a class="${style}" data-plan-id="${escape(plan.id)}" href="#piloto" data-cta data-plan="${escape(plan.nome)}">${escape(texto)}</a>`
   }
 
   function render(mode) {

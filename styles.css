@@ -494,3 +494,17 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .hero-egg.hatch .hatched-logo { animation: hatch-pop .9s .38s ease-out backwards; }
 }
+
+.legal-links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: .875rem; color: #bbb; }
+.legal-links a:hover, .legal header a:hover { color: white; text-decoration: underline; }
+.legal { max-width: 780px; margin: auto; padding: 0 22px; }
+.legal header, .legal header a { display: flex; align-items: center; gap: 10px; }
+.legal header { justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.legal header a:first-child { font-size: 1.25rem; font-weight: 700; }
+.legal main { padding: clamp(36px, 7vw, 76px) 0; }
+.legal time { color: #62dda2; font-size: .85rem; }
+.legal h1 { font-size: clamp(2.15rem, 7vw, 3.6rem); margin: 16px 0 22px; }
+.legal h2 { font-size: 1.35rem; margin: 40px 0 12px; }
+.legal p { color: #c3c3c3; line-height: 1.75; margin: 12px 0; }
+.legal main a { color: #82dfbb; text-decoration: underline; text-underline-offset: 3px; }
+.legal footer { border-top: 1px solid var(--line); padding: 28px 0; }

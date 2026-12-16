@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZaiZai · Kit de mídia</title>
+  <meta name="description" content="Logo, mascotes, cores, tipografia, tom de voz e posts prontos do ZaiZai.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=12">
+  <style>
+    .kit-hero { position: relative; padding: 96px 0 72px; overflow: hidden; isolation: isolate; }
+    .kit-hero h1 { max-width: 14ch; font-size: clamp(2.6rem, 6vw, 4.4rem); }
+    .kit-hero .lead { margin-inline: 0; }
+    .kit-hero .actions { justify-content: flex-start; margin-top: 28px; }
+    .kit-crew { position: absolute; right: 4%; top: 50%; z-index: 1; display: grid; grid-template-columns: repeat(3, 96px); gap: 18px; transform: translateY(-50%) rotate(-6deg); }
+    .kit-crew img { width: 96px; height: 96px; filter: drop-shadow(0 14px 20px #000a); }
+    .kit-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+    .kit-nav a { padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: #c9c9c9; font-size: .82rem; font-weight: 500; }
+    .kit-nav a:hover { background: var(--hover); }
+    .kit-section { padding: 80px 0; border-top: 1px solid var(--line); }
+    .kit-section > .wrap > h2 { margin-bottom: 10px; }
+    .kit-section > .wrap > .lead { margin: 0 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .asset { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .asset .view { display: grid; place-items: center; min-height: 200px; border-radius: 14px; background: #111; overflow: hidden; }
+    .asset .view.light { background: #f4f4f4; }
+    .asset .view.check { background: repeating-conic-gradient(#161616 0 25%, #1d1d1d 0 50%) 0 0 / 22px 22px; }
+    .asset .view img { display: block; max-width: 100%; height: auto; }
+    .asset h3 { font-size: .95rem; }
+    .asset p { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+    .dl { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dl a { padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 999px; color: #d4d4d4; font-size: .76rem; font-weight: 600; }
+    .dl a:hover { background: var(--hover); }
+    .swatch { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .swatch i { display: block; height: 92px; }
+    .swatch div { padding: 12px 14px; }
+    .swatch b { display: block; font-size: .88rem; }
+    .swatch code { margin-top: 4px; display: inline-block; }
+    .swatch small { display: block; margin-top: 6px; color: var(--muted); font-size: .76rem; }
+    .type-sample { padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .type-sample .big { font-family: "Inter Display", Inter, sans-serif; font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; }
+    .type-sample p { color: var(--muted); margin-top: 14px; }
+    .rules { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .rules li { position: relative; padding-left: 34px; color: #d4d4d4; font-size: .92rem; line-height: 1.5; }
+    .rules li::before { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; font-size: .72rem; font-weight: 700; }
+    .rules.yes li::before { content: "✓"; background: #0b2414; color: #4ade80; }
+    .rules.no li::before { content: "✕"; background: #2a0d12; color: #ff8a98; }
+    .say { padding: 24px; }
+    .say h3 { margin-bottom: 16px; }
+    .copy-box { position: relative; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: #d4d4d4; font-size: .92rem; line-height: 1.6; }
+    .copy-box b { display: block; margin-bottom: 6px; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .feed .asset .view { min-height: 0; aspect-ratio: 4 / 5; }
+    .feed .asset .view img { width: 100%; height: 100%; object-fit: cover; }
+    .rail { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+    .rail .asset { flex: 0 0 300px; scroll-snap-align: start; }
+    .rail .asset .view { min-height: 0; aspect-ratio: 4 / 5; }
+    .rail .asset .view img { width: 100%; }
+    .stories .asset .view { aspect-ratio: 9 / 16; }
+    .stories .asset .view img { width: 100%; }
+    .highlights { display: flex; flex-wrap: wrap; gap: 26px; }
+    .highlights figure { display: grid; justify-items: center; gap: 10px; margin: 0; }
+    .highlights img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 2px solid #333; }
+    .highlights figcaption { color: #d4d4d4; font-size: .82rem; }
+    .highlights a { color: inherit; }
+    .ig { display: grid; grid-template-columns: 120px 1fr; gap: 26px; align-items: center; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+    .ig img { width: 120px; height: 120px; border-radius: 50%; }
+    .ig strong { font-size: 1.05rem; }
+    .ig p { color: #d4d4d4; font-size: .92rem; line-height: 1.5; margin-top: 6px; white-space: pre-line; }
+    .ig a { color: #8ab4ff; font-size: .88rem; }
+    @media (max-width: 900px) {
+      .grid-3, .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kit-crew { display: none; }
+    }
+    @media (max-width: 560px) {
+      .grid-2, .grid-3, .feed { grid-template-columns: 1fr; }
+      .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ig { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../" aria-label="ZaiZai, voltar ao site">
+        <img src="marca/simbolo-branco.svg" width="36" height="36" alt="">
+        <span><strong>ZaiZai</strong><small>Kit de mídia</small></span>
+      </a>
+      <a class="primary" href="zaizai-kit-de-midia.zip" download style="margin-left:auto">Baixar tudo (.zip)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="kit-hero">
+      <div class="aurora soft" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap" style="position:relative;z-index:1">
+        <p class="kicker">Kit de mídia</p>
+        <h1>Tudo para falar do ZaiZai.</h1>
+        <p class="lead">Logo, mascotes, cores, tipografia, tom de voz e os primeiros posts prontos para o Instagram. Baixe o que precisar.</p>
+        <div class="actions">
+          <a class="primary large" href="zaizai-kit-de-midia.zip" download>Baixar o kit completo</a>
+          <a class="secondary large" href="#instagram">Ver os posts</a>
+        </div>
+        <nav class="kit-nav" aria-label="Seções do kit">
+          <a href="#sobre">Sobre</a><a href="#logo">Logo</a><a href="#mascotes">Mascotes</a><a href="#cores">Cores</a>
+          <a href="#tipografia">Tipografia</a><a href="#voz">Tom de voz</a><a href="#instagram">Instagram</a>
+        </nav>
+      </div>
+      <div class="kit-crew" aria-hidden="true">
+        <img src="marca/mascotes/lia.png" alt=""><img src="marca/mascotes/bia.png" alt=""><img src="marca/mascotes/teo.png" alt="">
+        <img src="marca/mascotes/nina.png" alt=""><img src="marca/mascotes/ovo.png" alt=""><img src="marca/mascotes/davi.png" alt="">
+      </div>
+    </section>
+
+    <section class="kit-section" id="sobre">
+      <div class="wrap">
+        <h2>Sobre o ZaiZai</h2>
+        <p class="lead">Textos prontos para apresentar o produto em bios, matérias e propostas.</p>
+        <div class="grid-2">
+          <div class="copy-box"><b>Em uma frase</b>O ZaiZai é uma plataforma de agentes de IA que trabalham pela sua empresa e só executam com o seu OK.</div>
+          <div class="copy-box"><b>Em um parágrafo</b>O ZaiZai é uma plataforma de agentes de IA para empresas. Cada agente nasce de um ovo, ganha um trabalho (mensagens, agenda, vendas, pesquisa, análise) e um computador só dele para usar o WhatsApp, o Instagram e outros apps. Os agentes conversam entre si, rascunham e propõem, e só executam depois da aprovação de alguém do time. O ZaiZai é um produto da Xunseen.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="logo">
+      <div class="wrap">
+        <h2>Logo</h2>
+        <p class="lead">O símbolo é a flor com olhinhos, o primeiro ZaiZaibot. Use em branco sobre fundo escuro ou em preto sobre fundo claro.</p>
+        <div class="grid-2">
+          <div class="asset"><div class="view check" style="min-height:220px"><img src="marca/logo-horizontal-branco.png" width="400" alt="Logo ZaiZai horizontal em branco"></div><h3>Horizontal, branco</h3><div class="dl"><a href="marca/logo-horizontal-branco.png" download>PNG</a></div></div>
+          <div class="asset"><div class="view light" style="min-height:220px"><img src="marca/logo-horizontal-preto.png" width="400" alt="Logo ZaiZai horizontal em preto"></div><h3>Horizontal, preto</h3><div class="dl"><a href="marca/logo-horizontal-preto.png" download>PNG</a></div></div>
+          <div class="asset"><div class="view"><img src="marca/simbolo-branco.svg" width="140" height="140" alt="Símbolo ZaiZai branco"></div><h3>Símbolo, branco</h3><div class="dl"><a href="marca/simbolo-branco.svg" download>SVG</a><a href="perfil/foto-perfil.png" download>PNG com fundo</a></div></div>
+          <div class="asset"><div class="view light"><img src="marca/simbolo-preto.svg" width="140" height="140" alt="Símbolo ZaiZai preto"></div><h3>Símbolo, preto</h3><div class="dl"><a href="marca/simbolo-preto.svg" download>SVG</a><a href="perfil/foto-perfil-alternativa.png" download>PNG com fundo</a></div></div>
+        </div>
+        <div class="grid-2" style="margin-top:28px">
+          <div class="card say"><h3>Faça</h3><ul class="rules yes"><li>Deixe um respiro em volta do logo de pelo menos a altura de um olhinho.</li><li>Use o símbolo sozinho em espaços pequenos, como ícone e foto de perfil.</li><li>Prefira o fundo preto. É a cara do app.</li></ul></div>
+          <div class="card say"><h3>Evite</h3><ul class="rules no"><li>Esticar, girar ou mudar a cor do logo (o símbolo do logo é sempre branco ou preto).</li><li>Colocar o logo sobre fotos com muito detalhe.</li><li>Escrever "Zai Zai", "Zaizai" ou "ZAIZAI". O nome é <b>ZaiZai</b>.</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="mascotes">
+      <div class="wrap">
+        <h2>Mascotes</h2>
+        <p class="lead">Os ZaiZaibots são os agentes. Cada um tem um formato e uma cor. Use à vontade nos posts: explodindo pelas bordas, espiando, em turma.</p>
+        <div class="grid-6">
+          <div class="asset"><div class="view check" style="min-height:130px"><img src="marca/mascotes/lia.png" width="96" alt="Lia, flor verde"></div><h3>Lia</h3><p>Mensagens</p><div class="dl"><a href="marca/mascotes/lia.png" download>PNG</a><a href="marca/mascotes/lia.svg" download>SVG</a></div></div>
+          <div class="asset"><div class="view check" style="min-height:130px"><img src="marca/mascotes/bia.png" width="96" alt="Bia, trevo rosa"></div><h3>Bia</h3><p>Agenda</p><div class="dl"><a href="marca/mascotes/bia.png" download>PNG</a><a href="marca/mascotes/bia.svg" download>SVG</a></div></div>
+          <div class="asset"><div class="view check" style="min-height:130px"><img src="marca/mascotes/teo.png" width="96" alt="Téo, quadrado azul"></div><h3>Téo</h3><p>Vendas</p><div class="dl"><a href="marca/mascotes/teo.png" download>PNG</a><a href="marca/mascotes/teo.svg" download>SVG</a></div></div>
+          <div class="asset"><div class="view check" style="min-height:130px"><img src="marca/mascotes/nina.png" width="96" alt="Nina, estrela violeta"></div><h3>Nina</h3><p>Pesquisa</p><div class="dl"><a href="marca/mascotes/nina.png" download>PNG</a><a href="marca/mascotes/nina.svg" download>SVG</a></div></div>
+          <div class="asset"><div class="view check" style="min-height:130px"><img src="marca/mascotes/davi.png" width="96" alt="Davi, feijão amarelo"></div><h3>Davi</h3><p>Análise</p><div class="dl"><a href="marca/mascotes/davi.png" download>PNG</a><a href="marca/mascotes/davi.svg" download>SVG</a></div></div>
+          <div class="asset"><div class="view check" style="min-height:130px"><img src="marca/mascotes/rafa.png" width="96" alt="Rafa, bolinha laranja"></div><h3>Rafa</h3><p>Acompanhamento</p><div class="dl"><a href="marca/mascotes/rafa.png" download>PNG</a><a href="marca/mascotes/rafa.svg" download>SVG</a></div></div>
+        </div>
+        <div class="asset" style="margin-top:12px;grid-template-columns:120px 1fr;align-items:center"><div class="view check" style="min-height:120px"><img src="marca/mascotes/ovo.png" width="80" alt="Ovo"></div><div><h3>O ovo</h3><p>Todo agente nasce de um ovo. Use para falar de começo, de criar o primeiro agente e de novidades.</p><div class="dl" style="margin-top:10px"><a href="marca/mascotes/ovo.png" download>PNG</a></div></div></div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="cores">
+      <div class="wrap">
+        <h2>Cores</h2>
+        <p class="lead">A base é preto, cinza e branco, igual ao app. As cores vêm dos mascotes e entram em pequenas doses: no brilho do fundo, num destaque, num bichinho.</p>
+        <div class="grid-6">
+          <div class="swatch"><i style="background:#000;border-bottom:1px solid #222"></i><div><b>Preto</b><code>#000000</code><small>Fundo</small></div></div>
+          <div class="swatch"><i style="background:#0d0d0d"></i><div><b>Grafite</b><code>#0D0D0D</code><small>Cartões</small></div></div>
+          <div class="swatch"><i style="background:#222"></i><div><b>Linha</b><code>#222222</code><small>Bordas</small></div></div>
+          <div class="swatch"><i style="background:#8b8b8b"></i><div><b>Cinza</b><code>#8B8B8B</code><small>Texto de apoio</small></div></div>
+          <div class="swatch"><i style="background:#ececec"></i><div><b>Gelo</b><code>#ECECEC</code><small>Texto</small></div></div>
+          <div class="swatch"><i style="background:#fff"></i><div><b>Branco</b><code>#FFFFFF</code><small>Botões, logo</small></div></div>
+        </div>
+        <div class="grid-6" style="margin-top:12px">
+          <div class="swatch"><i style="background:#4ade80"></i><div><b>Verde Lia</b><code>#4ADE80</code></div></div>
+          <div class="swatch"><i style="background:#ec4899"></i><div><b>Rosa Bia</b><code>#EC4899</code></div></div>
+          <div class="swatch"><i style="background:#3b82f6"></i><div><b>Azul Téo</b><code>#3B82F6</code></div></div>
+          <div class="swatch"><i style="background:#8b5cf6"></i><div><b>Violeta Nina</b><code>#8B5CF6</code></div></div>
+          <div class="swatch"><i style="background:#facc15"></i><div><b>Amarelo Davi</b><code>#FACC15</code></div></div>
+          <div class="swatch"><i style="background:#f97316"></i><div><b>Laranja Rafa</b><code>#F97316</code></div></div>
+        </div>
+        <div class="swatch" style="margin-top:12px"><i style="background:linear-gradient(100deg,#4ade80,#4fb8a4 35%,#3b82f6 65%,#8b5cf6)"></i><div><b>Degradê de destaque</b><code>#4ADE80 → #4FB8A4 → #3B82F6 → #8B5CF6</code><small>Só em uma palavra por título, como "trabalham" no site.</small></div></div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="tipografia">
+      <div class="wrap">
+        <h2>Tipografia</h2>
+        <p class="lead">Inter Display nos títulos, Inter no texto. As duas são gratuitas no Google Fonts.</p>
+        <div class="grid-2">
+          <div class="type-sample"><div class="big">Agentes que trabalham.</div><p>Títulos: Inter Display SemiBold (600), espaçamento entre letras de -4,5%, entrelinha bem justa.</p></div>
+          <div class="type-sample"><div style="font-size:1.15rem;line-height:1.6;color:#d4d4d4">Choque um agente em um minuto, dê a ele um trabalho e os apps da sua rotina.</div><p>Texto: Inter Regular (400) e Medium (500). Rótulos em caixa alta pequena, com espaçamento de 14%.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="voz">
+      <div class="wrap">
+        <h2>Tom de voz</h2>
+        <p class="lead">O ZaiZai fala como um colega de trabalho simpático e direto: claro, leve e sem jargão de tecnologia.</p>
+        <div class="grid-2">
+          <div class="card say"><h3>Assim</h3><ul class="rules yes"><li>"A Lia separa quem ficou sem resposta e deixa os rascunhos prontos."</li><li>Fale do trabalho que some: responder, confirmar, cobrar, pesquisar.</li><li>Chame os agentes pelo nome, como gente do time.</li><li>Lembre sempre que nada acontece sem o OK de alguém.</li></ul></div>
+          <div class="card say"><h3>Assim não</h3><ul class="rules no"><li>"Solução disruptiva de IA generativa de ponta a ponta."</li><li>Prometer que a IA substitui pessoas ou faz tudo sozinha.</li><li>Siglas e termos técnicos (LLM, prompt, API) em post para cliente.</li><li>Exagerar nos emojis: um ou dois por post bastam. 🥚</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="instagram">
+      <div class="wrap">
+        <h2>Instagram</h2>
+        <p class="lead">Perfil, destaques e as primeiras publicações. As legendas estão em <a href="legendas.md" style="text-decoration:underline">legendas.md</a>.</p>
+
+        <div class="ig">
+          <img src="previas/perfil-foto-perfil.jpg" alt="Foto de perfil: flor branca no fundo preto">
+          <div><strong>ZaiZai · Agentes de IA</strong>
+            <p>Agentes de IA que trabalham pela sua empresa 🥚
+Atendem, agendam e acompanham. Só com o seu OK.
+Choque o seu 👇</p>
+            <a href="https://zaizai.xunseen.com">zaizai.xunseen.com</a>
+          </div>
+        </div>
+
+        <h3 style="margin:36px 0 16px">Capas dos destaques</h3>
+        <div class="highlights">
+          <figure><a href="destaques/produto.png" download><img src="previas/destaques-produto.jpg" alt=""></a><figcaption>Produto</figcaption></figure>
+          <figure><a href="destaques/agentes.png" download><img src="previas/destaques-agentes.jpg" alt=""></a><figcaption>Agentes</figcaption></figure>
+          <figure><a href="destaques/planos.png" download><img src="previas/destaques-planos.jpg" alt=""></a><figcaption>Planos</figcaption></figure>
+          <figure><a href="destaques/dicas.png" download><img src="previas/destaques-dicas.jpg" alt=""></a><figcaption>Dicas</figcaption></figure>
+          <figure><a href="destaques/contato.png" download><img src="previas/destaques-contato.jpg" alt=""></a><figcaption>Contato</figcaption></figure>
+        </div>
+
+        <h3 style="margin:44px 0 6px">Carrossel de lançamento</h3>
+        <p class="muted" style="margin-bottom:16px;font-size:.9rem">6 cards, 1080 × 1350. Fixe no topo do perfil.</p>
+        <div class="rail">
+          <div class="asset"><div class="view"><img src="previas/posts-carrossel-lancamento-01-capa.jpg" alt="Capa: Sua empresa ganhou um time de agentes de IA."></div><div class="dl"><a href="posts/carrossel-lancamento/01-capa.png" download>1 · Capa</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-carrossel-lancamento-02-problema.jpg" alt="O problema: um chatbot responde, sua empresa precisa de quem execute."></div><div class="dl"><a href="posts/carrossel-lancamento/02-problema.png" download>2 · Problema</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-carrossel-lancamento-03-ovo.jpg" alt="Cada agente nasce de um ovo."></div><div class="dl"><a href="posts/carrossel-lancamento/03-ovo.png" download>3 · Ovo</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-carrossel-lancamento-04-time.jpg" alt="Um time que conversa entre si."></div><div class="dl"><a href="posts/carrossel-lancamento/04-time.png" download>4 · Time</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-carrossel-lancamento-05-aprovacao.jpg" alt="Nada acontece sem o seu OK."></div><div class="dl"><a href="posts/carrossel-lancamento/05-aprovacao.png" download>5 · Aprovação</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-carrossel-lancamento-06-cta.jpg" alt="Choque o seu primeiro agente."></div><div class="dl"><a href="posts/carrossel-lancamento/06-cta.png" download>6 · Chamada</a></div></div>
+        </div>
+
+        <h3 style="margin:44px 0 16px">Posts avulsos</h3>
+        <div class="feed">
+          <div class="asset"><div class="view"><img src="previas/posts-avulsos-conheca-a-turma.jpg" alt="Conheça a turma: um agente para cada trabalho."></div><h3>Conheça a turma</h3><div class="dl"><a href="posts/avulsos/conheca-a-turma.png" download>PNG</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-avulsos-frase-whatsapp.jpg" alt="Seu WhatsApp respondido. Com o seu OK."></div><h3>Seu WhatsApp respondido</h3><div class="dl"><a href="posts/avulsos/frase-whatsapp.png" download>PNG</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/posts-avulsos-computador-do-agente.jpg" alt="Um computador só para cada agente."></div><h3>Um computador para cada agente</h3><div class="dl"><a href="posts/avulsos/computador-do-agente.png" download>PNG</a></div></div>
+        </div>
+
+        <h3 style="margin:44px 0 16px">Stories</h3>
+        <div class="feed stories">
+          <div class="asset"><div class="view"><img src="previas/stories-01-novidade.jpg" alt="Story: novo por aqui."></div><h3>Novidade</h3><p>Com espaço para o adesivo de link.</p><div class="dl"><a href="stories/01-novidade.png" download>PNG</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/stories-02-enquete.jpg" alt="Story: quantas mensagens ficaram sem resposta hoje?"></div><h3>Enquete</h3><p>Com espaço para o adesivo de enquete.</p><div class="dl"><a href="stories/02-enquete.png" download>PNG</a></div></div>
+          <div class="asset"><div class="view"><img src="previas/stories-03-conheca-a-lia.jpg" alt="Story: conheça a Lia."></div><h3>Conheça a Lia</h3><p>Dá para repetir com cada agente.</p><div class="dl"><a href="stories/03-conheca-a-lia.png" download>PNG</a></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand small"><img src="marca/simbolo-branco.svg" width="24" height="24" alt="">ZaiZai</span>
+      <p>Kit de mídia · um produto Xunseen</p>
+    </div>
+  </footer>
+</body>
+</html>

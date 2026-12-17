@@ -99,8 +99,7 @@ h3 { font-size: 1rem; font-weight: 600; }
 .creature { display: block; flex-shrink: 0; overflow: visible; cursor: pointer; }
 .creature .bob { transform-origin: 50px 96px; animation: breathe var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite; }
 .creature .lean { transform-origin: 50px 88px; }
-.creature-eyes { transform-box: fill-box; }
-.creature-eyes { transform-origin: center; }
+.creature-eyes, .creature .look { transform-box: view-box; }
 @keyframes breathe {
   0%, 100% { transform: translateY(0) scale(1, 1); }
   50% { transform: translateY(-3px) scale(.975, 1.03); }
@@ -288,7 +287,7 @@ h1, h2 { text-wrap: balance; }
 
 /* ============ Redesenho: mais cor, telas reais do app e profundidade ============ */
 :root { --green: #4ade80; --pink: #ec4899; --blue: #3b82f6; --violet: #8b5cf6; --orange: #f97316; --gold: #facc15; }
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
 .nav { background: #000b; }
 .dim { color: #6f6f6f; }
 
@@ -431,7 +430,7 @@ body { overflow-x: clip; }
 }
 
 /* ============ Explosão de ZaiZaibots na primeira dobra ============ */
-.burst { position: absolute; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; }
+.burst { position: absolute; left: 0; right: 0; top: 0; height: min(100svh, 980px); min-height: 620px; z-index: 2 !important; pointer-events: none; overflow: clip; }
 .bi { position: absolute; will-change: transform; }
 .bp { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .bi svg { pointer-events: auto; filter: drop-shadow(0 16px 24px #000a); }

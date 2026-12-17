@@ -1,6 +1,6 @@
 # Fonte do kit de mídia
 
-- `marca.js`: formatos, cores e a turma de agentes (igual aos bots do app).
+- `marca.js`: cores e a turma de agentes. Os desenhos vêm de `../../bichos.js`, o mesmo arquivo que o site usa.
 - `gerar.js`: gera todas as imagens do kit em `midia/`.
 
 Para gerar de novo, na raiz do repositório:

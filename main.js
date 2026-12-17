@@ -22,25 +22,15 @@ document.getElementById('ano').textContent = new Date().getFullYear()
 /* Bonequinhos: os mesmos formatos e olhinhos dos bots do app.
    Cada um respira, pisca no seu ritmo, segue o mouse com os olhos e,
    quando o mouse some, fica olhando em volta. */
-const SHAPES = {
-  round: '<circle cx="50" cy="50" r="45"/>',
-  flower: [0, 60, 120, 180, 240, 300].map(a =>
-    `<circle r="21" cx="${50 + 24 * Math.cos(a * Math.PI / 180)}" cy="${50 + 24 * Math.sin(a * Math.PI / 180)}"/>`
-  ).join('') + '<circle cx="50" cy="50" r="28"/>',
-  bean: '<rect x="6" y="27" width="88" height="48" rx="24" transform="rotate(-10 50 50)"/>',
-  square: '<rect x="15" y="15" width="70" height="70" rx="17" transform="rotate(-12 50 50)"/>',
-  star: '<path d="M50 4 C57 31 69 43 96 50 C69 57 57 69 50 96 C43 69 31 57 4 50 C31 43 43 31 50 4 Z" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>',
-  clover: '<circle cx="35" cy="37" r="23"/><circle cx="65" cy="35" r="23"/><circle cx="64" cy="64" r="23"/><circle cx="35" cy="64" r="22"/>',
-}
-const EYES = { round: [44, 34], flower: [44, 38], bean: [46, 38], square: [44, 36], star: [44, 40], clover: [44, 38] }
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 const creatures = []
 const random = (min, max) => min + Math.random() * (max - min)
 
 /* Explosão do topo: um bando de ZaiZaibots sai de dentro do ovo e voa para as bordas da tela */
 const burstLayer = document.querySelector('.burst')
-const BURST_COLORS = ['#4ade80', '#ec4899', '#3b82f6', '#8b5cf6', '#f97316', '#facc15', '#4fb8a4', '#e7e5e4']
-const BURST_SHAPES = ['flower', 'clover', 'star', 'round', 'square', 'bean']
+// Cada agente tem a sua cor, então a cor vem junto com o formato
+const BURST_COLORS = { lia: '#4ade80', bia: '#ec4899', teo: '#3b82f6', nina: '#8b5cf6', davi: '#facc15', rafa: '#f97316' }
+const BURST_SHAPES = ['lia', 'bia', 'nina', 'rafa', 'teo', 'davi']
 const burstBots = []
 if (burstLayer) {
   const count = matchMedia('(max-width: 640px)').matches ? 8 : 18
@@ -50,7 +40,7 @@ if (burstLayer) {
     const depth = .45 + ((i * 37) % 11) / 20 // 0,45 a 0,95: quanto mais perto, maior e mais rápido
     item.style.setProperty('--depth', depth.toFixed(2))
     const size = Math.round((count === 8 ? 30 : 46) + depth * (count === 8 ? 36 : 78))
-    item.innerHTML = `<div class="bp"><svg data-creature="${BURST_SHAPES[i % BURST_SHAPES.length]}" data-color="${BURST_COLORS[(i * 3) % BURST_COLORS.length]}" width="${size}" height="${size}"></svg></div>`
+    item.innerHTML = `<div class="bp"><svg data-creature="${BURST_SHAPES[i % BURST_SHAPES.length]}" data-color="${BURST_COLORS[BURST_SHAPES[i % BURST_SHAPES.length]]}" width="${size}" height="${size}"></svg></div>`
     if (depth < .6) item.classList.add('far')
     burstLayer.append(item)
     burstBots.push({ item, depth, size })
@@ -58,8 +48,8 @@ if (burstLayer) {
 }
 
 document.querySelectorAll('svg[data-creature]').forEach(svg => {
-  const shape = svg.dataset.creature in SHAPES ? svg.dataset.creature : 'round'
-  const [x, y] = EYES[shape]
+  const mono = svg.hasAttribute('data-mono')
+  const p = ZaiBichos.partes(svg.dataset.creature, { mono, fundo: svg.dataset.fundo || '#000' })
   const hops = svg.classList.contains('bounce')
   svg.setAttribute('viewBox', '0 0 100 100')
   svg.setAttribute('aria-hidden', 'true')
@@ -70,16 +60,15 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
   svg.style.setProperty('--dur', `${duration.toFixed(2)}s`)
   svg.style.setProperty('--delay', `${(-Math.random() * duration).toFixed(2)}s`)
   svg.innerHTML = `
-    ${hops ? '<ellipse class="shadow" cx="50" cy="98" rx="30" ry="4"/>' : ''}
+    ${hops ? '<ellipse class="shadow" cx="50" cy="99" rx="30" ry="4"/>' : ''}
     <g class="bob">
       <g class="lean">
-        <g fill="currentColor">${SHAPES[shape]}</g>
-        <g class="look" style="transform-origin:${x + 7}px ${y + 8}px">
-          <g fill="#141414" class="creature-eyes">
-            <rect x="${x - 4}" y="${y}" width="7" height="17" rx="3.5" transform="rotate(-8 ${x} ${y + 8})"/>
-            <rect x="${x + 10}" y="${y - 1}" width="7" height="17" rx="3.5" transform="rotate(-8 ${x + 14} ${y + 8})"/>
-          </g>
+        ${p.corpo}
+        <g class="creature-eyes" style="transform-origin:50px ${p.olhoY}px">
+          ${p.olhos}
+          <g class="look" style="transform-origin:50px ${p.olhoY}px">${p.pupilas}</g>
         </g>
+        ${p.boca}${p.frente}${p.casca}
       </g>
     </g>`
   const creature = {
@@ -168,7 +157,7 @@ function tick(now) {
       const side = Math.max(-1, Math.min(1, dx / 160))
       lean = reduce.matches ? 0 : side * 8 * pull
       shift = reduce.matches ? 0 : side * 3 * pull
-      if (distance < box.width * .7) zoom = 1.18
+      if (distance < box.width * .7) zoom = 1.12
     } else if (!reduce.matches) {
       // Sem mouse: olha em volta de vez em quando.
       if (now >= c.wander.next) {
@@ -187,7 +176,8 @@ function tick(now) {
     spring(c.body, 'r', 'vr', lean, dt, 90, 9)
     spring(c.body, 'x', 'vx', shift, dt, 90, 11)
     c.zoom += (zoom - c.zoom) * Math.min(1, dt * 12)
-    c.look.style.transform = `translate(${c.eye.x.toFixed(2)}px, ${c.eye.y.toFixed(2)}px) scale(${c.zoom.toFixed(3)})`
+    // As pupilas andam dentro do branco do olho
+    c.look.style.transform = `translate(${(c.eye.x * .48).toFixed(2)}px, ${(c.eye.y * .5).toFixed(2)}px) scale(${c.zoom.toFixed(3)})`
     c.lean.style.transform = `translateX(${c.body.x.toFixed(2)}px) rotate(${c.body.r.toFixed(2)}deg)`
   }
   if (anyVisible && !document.hidden) frame = requestAnimationFrame(tick)

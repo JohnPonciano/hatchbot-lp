@@ -14,7 +14,7 @@ Rascunhos para ajustar. As imagens de cada post estão nas pastas `posts/` e `st
 
 **Link:** https://zaizai.xunseen.com
 
-**Foto de perfil:** `perfil/foto-perfil.png` (a flor branca no fundo preto). Para fundos claros, use `perfil/foto-perfil-alternativa.png`.
+**Foto de perfil:** `perfil/foto-perfil.png` (o ZaiZai branco saindo da casca, no fundo preto). Para fundos claros, use `perfil/foto-perfil-alternativa.png`.
 
 **Destaques:** Produto · Agentes · Planos · Dicas · Contato (capas em `destaques/`).
 

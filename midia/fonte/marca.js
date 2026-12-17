@@ -1,42 +1,26 @@
-// Marca do ZaiZai: formatos, cores e olhinhos iguais aos dos bots do app.
-const SHAPES = {
-  round: '<circle cx="50" cy="50" r="45"/>',
-  flower: [0, 60, 120, 180, 240, 300].map(a =>
-    `<circle r="21" cx="${(50 + 24 * Math.cos(a * Math.PI / 180)).toFixed(2)}" cy="${(50 + 24 * Math.sin(a * Math.PI / 180)).toFixed(2)}"/>`
-  ).join('') + '<circle cx="50" cy="50" r="28"/>',
-  bean: '<rect x="6" y="27" width="88" height="48" rx="24" transform="rotate(-10 50 50)"/>',
-  square: '<rect x="15" y="15" width="70" height="70" rx="17" transform="rotate(-12 50 50)"/>',
-  star: '<path d="M50 4 C57 31 69 43 96 50 C69 57 57 69 50 96 C43 69 31 57 4 50 C31 43 43 31 50 4 Z" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>',
-  clover: '<circle cx="35" cy="37" r="23"/><circle cx="65" cy="35" r="23"/><circle cx="64" cy="64" r="23"/><circle cx="35" cy="64" r="22"/>',
-}
-const EYES = { round: [44, 34], flower: [44, 38], bean: [46, 38], square: [44, 36], star: [44, 40], clover: [44, 38] }
+// Marca do ZaiZai: os mesmos bichinhos do site, desenhados em ../../bichos.js
+const Z = require('../../bichos.js')
 
 const COLORS = {
   verde: '#4ade80', rosa: '#ec4899', azul: '#3b82f6', violeta: '#8b5cf6',
   laranja: '#f97316', amarelo: '#facc15', turquesa: '#4fb8a4', perola: '#e7e5e4',
 }
 
-// A turma que aparece nos materiais
+// A turma que aparece nos materiais. Cada um saiu do ovo com um detalhe que conta o que faz.
 const TURMA = [
-  { nome: 'Lia', papel: 'Mensagens', forma: 'flower', cor: COLORS.verde },
-  { nome: 'Bia', papel: 'Agenda', forma: 'clover', cor: COLORS.rosa },
-  { nome: 'Téo', papel: 'Vendas', forma: 'square', cor: COLORS.azul },
-  { nome: 'Nina', papel: 'Pesquisa', forma: 'star', cor: COLORS.violeta },
-  { nome: 'Davi', papel: 'Análise', forma: 'bean', cor: COLORS.amarelo },
-  { nome: 'Rafa', papel: 'Acompanhamento', forma: 'round', cor: COLORS.laranja },
+  { nome: 'Lia', papel: 'Mensagens', forma: 'lia', cor: COLORS.verde, detalhe: 'balão de conversa' },
+  { nome: 'Bia', papel: 'Agenda', forma: 'bia', cor: COLORS.rosa, detalhe: 'sininhos de despertador' },
+  { nome: 'Téo', papel: 'Vendas', forma: 'teo', cor: COLORS.azul, detalhe: 'antena ligada' },
+  { nome: 'Nina', papel: 'Pesquisa', forma: 'nina', cor: COLORS.violeta, detalhe: 'lupa' },
+  { nome: 'Davi', papel: 'Análise', forma: 'davi', cor: COLORS.amarelo, detalhe: 'óculos' },
+  { nome: 'Rafa', papel: 'Acompanhamento', forma: 'rafa', cor: COLORS.laranja, detalhe: 'topete de foguinho' },
 ]
 
-// look: deslocamento dos olhos (-1 a 1) para o bichinho olhar para algum lado
-function bot(forma, cor, { size = 100, look = [0, 0], rotate = 0, eyes = '#141414', style = '' } = {}) {
-  const [x, y] = EYES[forma]
-  const [lx, ly] = look
-  return `<svg class="bot" width="${size}" height="${size}" viewBox="-6 -6 112 112" style="color:${cor};transform:rotate(${rotate}deg);${style}" xmlns="http://www.w3.org/2000/svg">
-  <g fill="${cor}">${SHAPES[forma]}</g>
-  <g fill="${eyes}" transform="translate(${lx * 5} ${ly * 4})">
-    <rect x="${x - 4}" y="${y}" width="7" height="17" rx="3.5" transform="rotate(-8 ${x} ${y + 8})"/>
-    <rect x="${x + 10}" y="${y - 1}" width="7" height="17" rx="3.5" transform="rotate(-8 ${x + 14} ${y + 8})"/>
-  </g>
-</svg>`
+// look: para onde o bichinho olha (-1 a 1). forma 'zai' + mono é o símbolo da marca.
+function bot(forma, cor, { size = 100, look = [0, 0], rotate = 0, mono = false, fundo = '#000', style = '' } = {}) {
+  return Z.svg(forma, cor, { size, mono, fundo, olhar: look })
+    .replace('viewBox="0 0 100 100"', 'viewBox="-6 -6 112 112"')
+    .replace('style="', `class="bot" style="transform:rotate(${rotate}deg);${style}`)
 }
 
 // Ovo (o ponto de partida de todo agente)
@@ -51,4 +35,4 @@ function ovo(size = 100, rachado = false) {
 </svg>`
 }
 
-module.exports = { SHAPES, EYES, COLORS, TURMA, bot, ovo }
+module.exports = { COLORS, TURMA, bot, ovo }

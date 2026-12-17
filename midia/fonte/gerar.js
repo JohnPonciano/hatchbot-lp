@@ -45,7 +45,7 @@ body { font-family: Inter, sans-serif; color: #ececec; -webkit-font-smoothing: a
 const blobs = (list) => list.map(([cor, x, y, s, o = .34]) =>
   `<div class="blob" style="background:${cor};left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${o}"></div>`).join('')
 
-const logo = (size = 40, cor = '#fff') => bot('flower', cor, { size })
+const logo = (size = 40, cor = '#fff') => bot('zai', cor, { size, mono: true, fundo: cor === '#000000' ? '#fff' : '#000' })
 
 const rodape = (pagina, total) => `<div class="foot"><span class="brand">${logo(40)}ZaiZai</span>${
   pagina ? `<span class="dots">${Array.from({ length: total }, (_, i) => `<b class="${i + 1 === pagina ? 'on' : ''}"></b>`).join('')}</span>` : `<span>${SITE}</span>`}</div>`
@@ -61,12 +61,12 @@ const P = {}
 P['perfil/foto-perfil'] = [1080, 1080, `
 <div class="c" style="width:1080px;height:1080px;display:grid;place-items:center">
   ${blobs([[COLORS.verde, 120, 160, 560, .5], [COLORS.violeta, 420, 380, 560, .45], [COLORS.rosa, 260, 520, 360, .3]])}
-  ${bot('flower', '#ffffff', { size: 640, look: [0, .2] })}
+  ${bot('zai', '#ffffff', { size: 640, mono: true, look: [0, .2] })}
 </div>`]
 
 P['perfil/foto-perfil-alternativa'] = [1080, 1080, `
 <div class="c" style="width:1080px;height:1080px;display:grid;place-items:center;background:#fff">
-  ${bot('flower', '#000000', { size: 640, eyes: '#ffffff', look: [0, .2] }).replace('class="bot"', 'class="bot flat"')}
+  ${bot('zai', '#000000', { size: 640, mono: true, fundo: '#fff', look: [0, .2] }).replace('class="bot"', 'class="bot flat"')}
 </div>`]
 
 // Capas dos destaques: bichinho no centro, área segura de círculo
@@ -264,11 +264,11 @@ P['stories/03-conheca-a-lia'] = [1080, 1920, `
 // ---- Logo e mascotes em PNG transparente ----
 P['marca/logo-horizontal-branco'] = [1600, 480, `
 <div class="c transp" style="width:1600px;height:480px;display:flex;align-items:center;gap:56px;padding:0 120px">
-  ${bot('flower', '#ffffff', { size: 300 }).replace('class="bot"', 'class="bot flat"')}<span class="display" style="font-size:220px;letter-spacing:-.05em;color:#fff">ZaiZai</span>
+  ${bot('zai', '#ffffff', { size: 300, mono: true }).replace('class="bot"', 'class="bot flat"')}<span class="display" style="font-size:220px;letter-spacing:-.05em;color:#fff">ZaiZai</span>
 </div>`]
 P['marca/logo-horizontal-preto'] = [1600, 480, `
 <div class="c transp" style="width:1600px;height:480px;display:flex;align-items:center;gap:56px;padding:0 120px">
-  ${bot('flower', '#000000', { size: 300, eyes: '#ffffff' }).replace('class="bot"', 'class="bot flat"')}<span class="display" style="font-size:220px;letter-spacing:-.05em;color:#000">ZaiZai</span>
+  ${bot('zai', '#000000', { size: 300, mono: true, fundo: '#fff' }).replace('class="bot"', 'class="bot flat"')}<span class="display" style="font-size:220px;letter-spacing:-.05em;color:#000">ZaiZai</span>
 </div>`]
 for (const b of TURMA) {
   P[`marca/mascotes/${b.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}`] = [1024, 1024, `
@@ -302,12 +302,14 @@ P['marca/mascotes/ovo'] = [1024, 1024, `<div class="c transp" style="width:1024p
   }
   // SVGs da marca (vetor, para impressão e para o site)
   const { bot: svgBot } = require('./marca')
-  const svg = (cor, olhos) => svgBot('flower', cor, { eyes: olhos }).replace(/ class="bot"| style="[^"]*"/g, '').replace('width="100" height="100"', 'width="512" height="512"')
+  // a cor vai como atributo color (o desenho usa currentColor)
+  const limpo = (s, cor) => s.replace(' class="bot"', '').replace(/ style="[^"]*"/, ` color="${cor}"`).replace('width="100" height="100"', 'width="512" height="512"')
+  const svg = (cor, fundo) => limpo(svgBot('zai', cor, { mono: true, fundo }), cor)
   fs.mkdirSync(path.join(SAIDA, 'marca'), { recursive: true })
-  fs.writeFileSync(path.join(SAIDA, 'marca', 'simbolo-branco.svg'), svg('#ffffff', '#141414'))
-  fs.writeFileSync(path.join(SAIDA, 'marca', 'simbolo-preto.svg'), svg('#000000', '#ffffff'))
+  fs.writeFileSync(path.join(SAIDA, 'marca', 'simbolo-branco.svg'), svg('#ffffff', '#000'))
+  fs.writeFileSync(path.join(SAIDA, 'marca', 'simbolo-preto.svg'), svg('#000000', '#fff'))
   for (const b of TURMA) fs.writeFileSync(path.join(SAIDA, 'marca', 'mascotes', b.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '.svg'),
-    svgBot(b.forma, b.cor).replace(/ class="bot"| style="[^"]*"/g, '').replace('width="100" height="100"', 'width="512" height="512"'))
+    limpo(svgBot(b.forma, b.cor), b.cor))
   await browser.close()
   fs.rmSync(tmp, { recursive: true, force: true })
 })()

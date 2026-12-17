@@ -6,14 +6,14 @@ const COLORS = {
   laranja: '#f97316', amarelo: '#facc15', turquesa: '#4fb8a4', perola: '#e7e5e4',
 }
 
-// A turma que aparece nos materiais. Cada um saiu do ovo com um detalhe que conta o que faz.
+// A turma que aparece nos materiais. Cada agente é um amuleto ou bichinho do folclore asiático que ganhou vida.
 const TURMA = [
-  { nome: 'Lia', papel: 'Mensagens', forma: 'lia', cor: COLORS.verde, detalhe: 'balão de conversa' },
-  { nome: 'Bia', papel: 'Agenda', forma: 'bia', cor: COLORS.rosa, detalhe: 'sininhos de despertador' },
-  { nome: 'Téo', papel: 'Vendas', forma: 'teo', cor: COLORS.azul, detalhe: 'antena ligada' },
-  { nome: 'Nina', papel: 'Pesquisa', forma: 'nina', cor: COLORS.violeta, detalhe: 'lupa' },
-  { nome: 'Davi', papel: 'Análise', forma: 'davi', cor: COLORS.amarelo, detalhe: 'óculos' },
-  { nome: 'Rafa', papel: 'Acompanhamento', forma: 'rafa', cor: COLORS.laranja, detalhe: 'topete de foguinho' },
+  { nome: 'Lia', papel: 'Mensagens', forma: 'lia', cor: COLORS.verde, detalhe: 'garça de origami, leva os recados no bico' },
+  { nome: 'Bia', papel: 'Agenda', forma: 'bia', cor: COLORS.rosa, detalhe: 'daruma, ganha o segundo olho quando a meta é cumprida' },
+  { nome: 'Téo', papel: 'Vendas', forma: 'teo', cor: COLORS.amarelo, detalhe: 'maneki-neko, chama clientes com a patinha' },
+  { nome: 'Nina', papel: 'Pesquisa', forma: 'nina', cor: COLORS.violeta, detalhe: 'kitsune, a raposa esperta que descobre tudo' },
+  { nome: 'Davi', papel: 'Análise', forma: 'davi', cor: COLORS.azul, detalhe: 'panda de óculos, lê planilha comendo bambu' },
+  { nome: 'Rafa', papel: 'Acompanhamento', forma: 'rafa', cor: COLORS.laranja, detalhe: 'carpa koi, nada contra a corrente até chegar lá' },
 ]
 
 // look: para onde o bichinho olha (-1 a 1). forma 'zai' + mono é o símbolo da marca.

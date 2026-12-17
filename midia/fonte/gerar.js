@@ -73,9 +73,9 @@ P['perfil/foto-perfil-alternativa'] = [1080, 1080, `
 const destaques = [
   ['produto', 'Produto', 'flower', COLORS.verde],
   ['agentes', 'Agentes', 'clover', COLORS.rosa],
-  ['planos', 'Planos', 'square', COLORS.azul],
+  ['planos', 'Planos', 'square', COLORS.amarelo],
   ['dicas', 'Dicas', 'star', COLORS.violeta],
-  ['contato', 'Contato', 'bean', COLORS.amarelo],
+  ['contato', 'Contato', 'bean', COLORS.azul],
 ]
 for (const [id, , forma, cor] of destaques) {
   P[`destaques/${id}`] = [1080, 1920, `
@@ -94,8 +94,8 @@ P['posts/carrossel-lancamento/01-capa'] = [1080, 1350, `
     ['flower', COLORS.verde, -70, 120, 210, -12, [1, .4]],
     ['clover', COLORS.rosa, 880, 70, 190, 14, [-1, .4]],
     ['star', COLORS.violeta, 40, 460, 120, 8, [1, 0], true],
-    ['square', COLORS.azul, 900, 430, 160, -10, [-1, .2]],
-    ['bean', COLORS.amarelo, -50, 820, 200, 12, [1, -.3]],
+    ['square', COLORS.amarelo, 900, 430, 160, -10, [-1, .2]],
+    ['bean', COLORS.azul, -50, 820, 200, 12, [1, -.3]],
     ['round', COLORS.laranja, 870, 820, 170, -8, [-1, -.3], true],
     ['clover', COLORS.turquesa, 760, 1090, 130, 20, [-1, -1], true],
     ['flower', COLORS.perola, 120, 1080, 110, -16, [1, -1], true],
@@ -172,7 +172,7 @@ P['posts/carrossel-lancamento/06-cta'] = [1080, 1350, `
     <div style="display:flex;justify-content:center;align-items:flex-end;gap:22px">
       ${bot('flower', COLORS.verde, { size: 130, look: [.6, -.4] })}${bot('clover', COLORS.rosa, { size: 110, look: [.4, -.6] })}
       ${ovo(140, true)}
-      ${bot('square', COLORS.azul, { size: 110, look: [-.4, -.6] })}${bot('star', COLORS.violeta, { size: 124, look: [-.6, -.4] })}
+      ${bot('square', COLORS.amarelo, { size: 110, look: [-.4, -.6] })}${bot('star', COLORS.violeta, { size: 124, look: [-.6, -.4] })}
     </div>
     <h2 class="display" style="margin:64px auto 0;max-width:860px;font-size:104px">Choque o seu primeiro agente.</h2>
     <p class="muted" style="margin-top:30px;font-size:34px">Crie sua conta em</p>
@@ -224,8 +224,8 @@ P['stories/01-novidade'] = [1080, 1920, `
   ${blobs([[COLORS.verde, -150, 300, 640], [COLORS.violeta, 600, 200, 620], [COLORS.rosa, 250, 1100, 520, .24]])}
   ${bando([
     ['flower', COLORS.verde, -60, 260, 220, -12, [1, .4]], ['clover', COLORS.rosa, 860, 180, 200, 14, [-1, .4]],
-    ['square', COLORS.azul, 880, 760, 170, -10, [-1, 0]], ['star', COLORS.violeta, -30, 820, 150, 10, [1, 0], true],
-    ['bean', COLORS.amarelo, 40, 1420, 200, 12, [1, -.4]], ['round', COLORS.laranja, 840, 1380, 180, -8, [-1, -.4], true],
+    ['square', COLORS.amarelo, 880, 760, 170, -10, [-1, 0]], ['star', COLORS.violeta, -30, 820, 150, 10, [1, 0], true],
+    ['bean', COLORS.azul, 40, 1420, 200, 12, [1, -.4]], ['round', COLORS.laranja, 840, 1380, 180, -8, [-1, -.4], true],
   ])}
   <div class="abs" style="left:0;right:0;top:560px;text-align:center">
     ${ovo(150, true)}

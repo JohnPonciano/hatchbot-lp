@@ -29,7 +29,7 @@ const random = (min, max) => min + Math.random() * (max - min)
 /* Explosão do topo: um bando de ZaiZaibots sai de dentro do ovo e voa para as bordas da tela */
 const burstLayer = document.querySelector('.burst')
 // Cada agente tem a sua cor, então a cor vem junto com o formato
-const BURST_COLORS = { lia: '#4ade80', bia: '#ec4899', teo: '#3b82f6', nina: '#8b5cf6', davi: '#facc15', rafa: '#f97316' }
+const BURST_COLORS = { lia: '#4ade80', bia: '#ec4899', teo: '#facc15', nina: '#8b5cf6', davi: '#3b82f6', rafa: '#f97316' }
 const BURST_SHAPES = ['lia', 'bia', 'nina', 'rafa', 'teo', 'davi']
 const burstBots = []
 if (burstLayer) {

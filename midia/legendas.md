@@ -14,7 +14,7 @@ Rascunhos para ajustar. As imagens de cada post estão nas pastas `posts/` e `st
 
 **Link:** https://zaizai.xunseen.com
 
-**Foto de perfil:** `perfil/foto-perfil.png` (o ZaiZai branco espiando do cestinho de dim sum, no fundo preto). Para fundos claros, use `perfil/foto-perfil-alternativa.png`.
+**Foto de perfil:** `perfil/foto-perfil.png` (o onigiri branco no fundo preto). Para fundos claros, use `perfil/foto-perfil-alternativa.png`.
 
 **Destaques:** Produto · Agentes · Planos · Dicas · Contato (capas em `destaques/`).
 
@@ -45,12 +45,12 @@ Arrasta para o lado e conhece. Para criar o seu primeiro agente, o link está na
 
 Um agente para cada trabalho:
 
-🟢 Lia, a garça de origami, cuida das mensagens
-🩷 Bia, a daruma, cuida da agenda
-🟡 Téo, o gatinho da sorte, cuida das vendas
-🟣 Nina, a kitsune, pesquisa
-🔵 Davi, o panda de óculos, analisa os números
-🟠 Rafa, a carpa koi, acompanha o que não pode ser esquecido
+🟢 Lia cuida das mensagens
+🩷 Bia cuida da agenda
+🔵 Téo cuida das vendas
+🟣 Nina pesquisa
+🟡 Davi analisa os números
+🟠 Rafa acompanha o que não pode ser esquecido
 
 Você escolhe o nome, o trabalho, o jeito de falar e a carinha de cada um. Qual deles faria mais falta na sua empresa hoje? 👇
 

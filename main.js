@@ -29,7 +29,7 @@ const random = (min, max) => min + Math.random() * (max - min)
 /* Explosão do topo: um bando de ZaiZaibots sai de dentro do ovo e voa para as bordas da tela */
 const burstLayer = document.querySelector('.burst')
 // Cada agente tem a sua cor, então a cor vem junto com o formato
-const BURST_COLORS = { lia: '#4ade80', bia: '#ec4899', teo: '#facc15', nina: '#8b5cf6', davi: '#3b82f6', rafa: '#f97316' }
+const BURST_COLORS = { lia: '#4ade80', bia: '#ec4899', teo: '#3b82f6', nina: '#8b5cf6', davi: '#facc15', rafa: '#f97316' }
 const BURST_SHAPES = ['lia', 'bia', 'nina', 'rafa', 'teo', 'davi']
 const burstBots = []
 if (burstLayer) {
@@ -64,9 +64,9 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
     <g class="bob">
       <g class="lean">
         ${p.corpo}
-        <g class="creature-eyes" style="transform-origin:50px ${p.olhoY}px">
+        <g class="creature-eyes" style="transform-origin:${p.olhoX}px ${p.olhoY}px">
           ${p.olhos}
-          <g class="look" style="transform-origin:50px ${p.olhoY}px">${p.pupilas}</g>
+          <g class="look" style="transform-origin:${p.olhoX}px ${p.olhoY}px">${p.pupilas}</g>
         </g>
         ${p.boca}${p.frente}${p.casca}
       </g>
@@ -76,6 +76,7 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
     lean: svg.querySelector('.lean'),
     look: svg.querySelector('.look'),
     eyes: svg.querySelector('.creature-eyes'),
+    mexe: p.mexe,
     eye: { x: 0, y: 0, vx: 0, vy: 0 },
     body: { r: 0, vr: 0, x: 0, vx: 0 },
     zoom: 1,
@@ -176,8 +177,7 @@ function tick(now) {
     spring(c.body, 'r', 'vr', lean, dt, 90, 9)
     spring(c.body, 'x', 'vx', shift, dt, 90, 11)
     c.zoom += (zoom - c.zoom) * Math.min(1, dt * 12)
-    // As pupilas andam dentro do branco do olho
-    c.look.style.transform = `translate(${(c.eye.x * .48).toFixed(2)}px, ${(c.eye.y * .5).toFixed(2)}px) scale(${c.zoom.toFixed(3)})`
+    c.look.style.transform = `translate(${(c.eye.x * c.mexe).toFixed(2)}px, ${(c.eye.y * c.mexe).toFixed(2)}px) scale(${c.zoom.toFixed(3)})`
     c.lean.style.transform = `translateX(${c.body.x.toFixed(2)}px) rotate(${c.body.r.toFixed(2)}deg)`
   }
   if (anyVisible && !document.hidden) frame = requestAnimationFrame(tick)

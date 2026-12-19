@@ -6,14 +6,14 @@ const COLORS = {
   laranja: '#f97316', amarelo: '#facc15', turquesa: '#4fb8a4', perola: '#e7e5e4',
 }
 
-// A turma que aparece nos materiais. Cada formato vem de um objeto da cultura asiática.
+// A turma que aparece nos materiais. Cada um é uma fruta.
 const TURMA = [
-  { nome: 'Lia', papel: 'Mensagens', forma: 'lia', cor: COLORS.verde, detalhe: 'cabaça' },
-  { nome: 'Bia', papel: 'Agenda', forma: 'bia', cor: COLORS.rosa, detalhe: 'flor de cerejeira' },
-  { nome: 'Téo', papel: 'Vendas', forma: 'teo', cor: COLORS.azul, detalhe: 'lanterna de papel' },
-  { nome: 'Nina', papel: 'Pesquisa', forma: 'nina', cor: COLORS.violeta, detalhe: 'guioza' },
-  { nome: 'Davi', papel: 'Análise', forma: 'davi', cor: COLORS.amarelo, detalhe: 'folha de ginkgo' },
-  { nome: 'Rafa', papel: 'Acompanhamento', forma: 'rafa', cor: COLORS.laranja, detalhe: 'taiyaki' },
+  { nome: 'Lia', papel: 'Mensagens', forma: 'lia', cor: COLORS.verde, detalhe: 'pera' },
+  { nome: 'Bia', papel: 'Agenda', forma: 'bia', cor: COLORS.rosa, detalhe: 'morango' },
+  { nome: 'Téo', papel: 'Vendas', forma: 'teo', cor: COLORS.azul, detalhe: 'mirtilo' },
+  { nome: 'Nina', papel: 'Pesquisa', forma: 'nina', cor: COLORS.violeta, detalhe: 'cacho de uva' },
+  { nome: 'Davi', papel: 'Análise', forma: 'davi', cor: COLORS.amarelo, detalhe: 'banana' },
+  { nome: 'Rafa', papel: 'Acompanhamento', forma: 'rafa', cor: COLORS.laranja, detalhe: 'abacaxi' },
 ]
 
 // look: para onde o bichinho olha (-1 a 1). forma 'zai' + mono é o símbolo da marca.

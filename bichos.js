@@ -1,5 +1,4 @@
-/* Os ZaiZaibots: formas chapadas numa cor só, com os dois olhinhos de pílula.
-   Cada formato vem de um objeto da cultura asiática.
+/* Os ZaiZaibots: frutas chapadas numa cor só, com os dois olhinhos de pílula.
    Um arquivo só, usado pela página (window.ZaiBichos) e pelo gerador do kit de mídia (require).
    Todos desenhados num quadro de 100 x 100. */
 ;(function (raiz) {
@@ -10,32 +9,41 @@
   const NOMES = ['zai', 'lia', 'bia', 'teo', 'nina', 'davi', 'rafa']
   const forma = nome => APELIDOS[nome] || (NOMES.includes(nome) ? nome : 'zai')
 
-  const petala = '<path d="M50 52C37 40 35 22 44 8l6 7 6-7c9 14 7 32-6 44Z"/>'
+  const sementes = pts => `<g fill="#000" opacity=".22">${pts.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.4" ry="2.2"/>`).join('')}</g>`
 
   const FORMAS = {
-    // onigiri, o bolinho de arroz: o símbolo da marca
-    zai: '<path d="M50 20 84 78H16Z" stroke="currentColor" stroke-width="24" stroke-linejoin="round"/>',
-    // cabaça (hyōtan), com o cabinho e a folha
-    lia: '<circle cx="50" cy="66" r="29"/><circle cx="50" cy="31" r="18"/><path d="M38 44h24v12H38Z"/>' +
-      '<rect x="47" y="5" width="6" height="12" rx="3"/><path d="M53 12c6-8 16-8 20-4-6 6-14 7-20 4Z"/>',
-    // flor de cerejeira (sakura), com o chanfro na ponta de cada pétala
-    bia: [0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a} 50 52)">${petala}</g>`).join('') + '<circle cx="50" cy="52" r="20"/>',
-    // lanterna de papel (chōchin), com as tampas e a alcinha
-    teo: '<path d="M27 22Q11 50 27 80H73Q89 50 73 22Z"/><rect x="31" y="14" width="38" height="10" rx="3"/><rect x="31" y="78" width="38" height="10" rx="3"/>' +
-      '<path d="M44 14c0-8 12-8 12 0" fill="none" stroke="currentColor" stroke-width="4"/>',
-    // guioza (pastelzinho chinês), com as dobrinhas em cima
-    nina: '<path d="M6 70C10 38 30 24 50 24s40 14 44 46c-14 10-30 14-44 14S20 80 6 70Z"/>' +
-      [[22, 34], [36, 25], [50, 22], [64, 25], [78, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8"/>`).join(''),
-    // folha de ginkgo, com o recorte no meio e o cabinho
-    davi: '<path d="M50 76C30 76 6 56 8 26c14-12 30-12 39-4l3 12 3-12c9-8 25-8 39 4 2 30-22 50-42 50Z"/>' +
-      '<path d="M50 72v20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
-    // taiyaki, o bolinho japonês em forma de peixe
-    rafa: '<path d="M10 56C10 36 30 24 54 25c14 1 24 8 30 17l11-12c4 15 4 29-1 40L84 60C78 72 64 82 44 81 24 80 10 72 10 56Z"/>' +
-      '<path d="M34 28c4-10 18-13 26-7l-6 6Z"/><path d="M40 80c4 6 12 8 18 5l-4-6Z"/>',
+    // par de cerejas, um Zai e outro Zai: o símbolo da marca
+    zai: '<path d="M30 50C34 34 44 20 58 10M68 50C66 34 62 22 58 10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M58 10c8-6 22-6 28 2-8 6-20 6-28-2Z"/><circle cx="30" cy="68" r="22"/><circle cx="69" cy="70" r="24"/>',
+    // pera
+    lia: '<path d="M50 20c10 0 14 9 16 20 2 11 20 17 20 36 0 14-15 20-36 20S14 90 14 76c0-19 18-25 20-36 2-11 6-20 16-20Z"/>' +
+      '<rect x="47" y="6" width="6" height="16" rx="3" transform="rotate(10 50 14)"/><path d="M53 15c6-9 18-10 23-5-6 7-16 8-23 5Z"/>',
+    // morango
+    bia: '<path d="M50 94C28 86 10 64 12 44c1-10 8-16 18-16h40c10 0 17 6 18 16 2 20-16 42-38 50Z"/>' +
+      '<path d="M26 32 34 16 44 26 50 10 56 26 66 16 74 32Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+    // mirtilo, com a coroinha em cima
+    teo: '<ellipse cx="50" cy="60" rx="40" ry="34"/><path d="M36 30 38 14 46 22 50 10 54 22 62 14 64 30Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M66 28c6-10 20-12 26-6-6 8-18 10-26 6Z"/>',
+    // cacho de uva
+    nina: '<path d="M50 20V8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M52 13c8-8 22-8 28-1-8 7-20 7-28 1Z"/>' +
+      [[28, 34], [50, 32], [72, 34], [38, 54], [62, 54], [50, 74], [24, 52], [76, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15"/>`).join('') +
+      '<path d="M30 40h40L50 76Z"/>',
+    // banana
+    davi: '<path d="M12 20C8 62 40 92 82 86c8-1 13-6 14-13C70 76 46 58 36 18Z"/>' +
+      '<path d="M14 22 12 8 24 6 34 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+    // abacaxi
+    rafa: '<path d="M50 40 32 22 44 27 38 5 50 20 62 5 56 27 68 22Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="67" rx="29" ry="29"/>',
+  }
+
+  // Detalhes por cima do corpo (sementinhas e o xadrez do abacaxi)
+  const DETALHES = {
+    bia: sementes([[30, 46], [70, 46], [26, 60], [74, 60], [38, 76], [62, 76], [50, 84]]),
+    rafa: '<g fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2"><path d="M28 54 58 92M40 42 76 86M60 40 76 58M24 72 40 92M72 54 42 92M60 42 24 82M40 41 24 58M76 74 62 92"/></g>',
   }
 
   // Centro do par de olhinhos de cada formato
-  const OLHOS = { zai: [50, 52], lia: [50, 64], bia: [50, 52], teo: [50, 50], nina: [50, 58], davi: [50, 48], rafa: [40, 52] }
+  const OLHOS = { zai: [69, 70], lia: [50, 70], bia: [50, 52], teo: [50, 62], nina: [50, 48], davi: [44, 62], rafa: [50, 68] }
 
   function olhinhos([x, y], cor) {
     const a = x - 7, b = x + 7 // dois olhos de pílula, um pouco inclinados
@@ -53,10 +61,10 @@
       olhoX: x,
       olhoY: y,
       mexe: 1,
-      corpo: `<g fill="currentColor">${FORMAS[f]}</g>` +
-        (f === 'zai' ? `<rect x="36" y="68" width="28" height="23" rx="3" fill="${mono ? fundo : TINTA}"/>` : ''),
+      corpo: `<g fill="currentColor">${FORMAS[f]}</g>` + (mono ? '' : DETALHES[f] || ''),
       olhos: '',
-      pupilas: olhinhos([x, y], mono ? fundo : TINTA),
+      // o símbolo tem duas cerejas, então ganha dois pares de olhinhos
+      pupilas: olhinhos([x, y], mono ? fundo : TINTA) + (f === 'zai' ? olhinhos([30, 68], mono ? fundo : TINTA) : ''),
       boca: '',
       frente: '',
       casca: '',

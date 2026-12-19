@@ -69,9 +69,11 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
     ${hops ? '<ellipse class="shadow" cx="50" cy="98" rx="30" ry="4"/>' : ''}
     <g class="bob">
       <g class="lean">
-        <svg class="quadro" width="100" height="100" viewBox="0 0 ${QUADRO} ${QUADRO}" overflow="hidden">
-          <image href="sprites/${nome}.png?v=2" width="${QUADRO * 6}" height="${QUADRO}"/>
-        </svg>
+        <g class="acao">
+          <svg class="quadro" width="100" height="100" viewBox="0 0 ${QUADRO} ${QUADRO}" overflow="hidden">
+            <image href="sprites/${nome}.png?v=2" width="${QUADRO * 6}" height="${QUADRO}"/>
+          </svg>
+        </g>
       </g>
     </g>`
   const creature = {
@@ -81,7 +83,7 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
     pose: 'parado',
     gesto: null,
     gestoAte: 0,
-    proximoGesto: performance.now() + random(1500, 7000),
+    proximoGesto: performance.now() + random(600, 5000),
     // os pequenininhos (logo, avisos) só ficam parados ou felizes
     quieto: svg.classList.contains('logo') || Number(svg.getAttribute('width')) < 44,
     dorminhoco: Math.random() < .35,
@@ -125,6 +127,7 @@ function mostrar(c, pose) {
   if (c.pose === pose) return
   c.pose = pose
   c.image.setAttribute('x', -POSES[pose] * QUADRO)
+  c.svg.dataset.pose = pose // o CSS anima cada tarefa: digitando, clicando, pensando...
 }
 
 const pointer = { x: 0, y: 0, active: false }
@@ -175,8 +178,8 @@ function tick(now) {
     if (c.gesto && now > c.gestoAte) c.gesto = null
     if (!c.quieto && !reduce.matches && !c.gesto && !perto && now >= c.proximoGesto) {
       c.gesto = GESTOS[Math.floor(Math.random() * GESTOS.length)]
-      c.gestoAte = now + random(1400, 2600)
-      c.proximoGesto = c.gestoAte + random(2500, 8000)
+      c.gestoAte = now + random(2600, 4800)
+      c.proximoGesto = c.gestoAte + random(2000, 6000)
     }
     let pose = 'parado'
     if (perto) pose = 'feliz'

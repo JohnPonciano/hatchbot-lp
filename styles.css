@@ -469,3 +469,17 @@ html, body { overflow-x: clip; }
 
 /* Sprites dos ZaiZaibots: mostra só um quadro da folha de poses */
 .creature svg.quadro { overflow: hidden !important; filter: none !important; }
+
+/* Cada tarefa tem o seu movimento */
+.creature .acao { transform-box: view-box; transform-origin: 50px 92px; }
+.creature[data-pose="computador"] .acao { animation: digitando .24s steps(2, jump-none) infinite; }
+.creature[data-pose="clicando"] .acao { animation: clique .9s ease-out infinite; }
+.creature[data-pose="pensando"] .acao { animation: pensando 1.8s ease-in-out infinite; }
+.creature[data-pose="feliz"] .acao { animation: comemora .55s cubic-bezier(.3, 0, .4, 1) infinite; }
+.creature[data-pose="dormindo"] .acao { animation: ronco 2.6s ease-in-out infinite; }
+@keyframes digitando { 0% { transform: translateY(0) rotate(-.6deg); } 100% { transform: translateY(1.6px) rotate(.6deg); } }
+@keyframes clique { 0%, 55%, 100% { transform: scale(1); } 65% { transform: scale(.94, .9); } 78% { transform: scale(1.03); } }
+@keyframes pensando { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-1px); } }
+@keyframes comemora { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 45% { transform: translateY(-9px) scale(.97, 1.04); } }
+@keyframes ronco { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 1.05) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .creature .acao { animation: none !important; } }

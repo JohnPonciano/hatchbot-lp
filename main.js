@@ -19,8 +19,8 @@ linkWhatsApp()
 
 document.getElementById('ano').textContent = new Date().getFullYear()
 
-/* Bonequinhos: cada um respira no seu ritmo, se inclina para o lado do mouse,
-   fica feliz quando ele chega perto e, de vez em quando, mexe no computador,
+/* Bonequinhos: cada um respira no seu ritmo, balança de leve,
+   acompanha o mouse com os olhos, fica feliz quando alguém clica e, de vez em quando, mexe no computador,
    clica ou fica pensando. Se ninguém mexe na página, alguns tiram um cochilo. */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 const creatures = []
@@ -42,7 +42,12 @@ const OLHO = '#132136'
 const OLHOS = {
   parado: [[52, 69, 4, 7], [81, 68, 4, 7]],
   computador: [[50.5, 71.5, 3.75, 6.5], [78, 72.5, 4, 6.5]],
+  clicando: [[51, 74.5, 4, 6.6], [79.5, 73.5, 4, 6.6]],
 }
+// Na pose clicando a setinha encosta no olho esquerdo: um recorte do próprio desenho
+// redesenha a setinha por cima da capa do olho.
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="recorte-seta" clipPathUnits="userSpaceOnUse"><path d="M0 79.6H46.8L48.6 82.4H62V124H0Z"/></clipPath></svg>`)
 
 /* O que cada um diz no balão do escritório, conforme a tarefa */
 const FALAS = {
@@ -74,6 +79,7 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
           <svg class="quadro" width="100" height="100" viewBox="0 0 ${QUADRO} ${QUADRO}" overflow="hidden">
             <image href="sprites/${nome}.png?v=2" width="${QUADRO * 6}" height="${QUADRO}"/>
             <g class="olhos"></g>
+            <image class="seta" href="sprites/${nome}.png?v=2" x="${-2 * QUADRO}" width="${QUADRO * 6}" height="${QUADRO}" clip-path="url(#recorte-seta)"/>
           </svg>
         </g>
       </g>
@@ -100,6 +106,7 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
     balao: mesa && mesa.querySelector('.balao'),
     lean: svg.querySelector('.lean'),
     image: svg.querySelector('image'),
+    seta: svg.querySelector('.seta'),
     pose: null,
     gesto: null,
     gestoAte: 0,
@@ -119,9 +126,6 @@ document.querySelectorAll('svg[data-creature]').forEach(svg => {
     creature.gesto = 'feliz'
     creature.gestoAte = performance.now() + 1400
   })
-  svg.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && svg.clientWidth >= 40) boing(svg)
-  })
 })
 
 function squish(svg) {
@@ -134,16 +138,6 @@ function squish(svg) {
     { transform: 'scale(1, 1)' },
   ], { duration: 520, easing: 'ease-out' })
 }
-function boing(svg) {
-  if (reduce.matches || svg.getAnimations().length) return
-  svg.animate([
-    { transform: 'translateY(0) scale(1, 1)' },
-    { transform: 'translateY(0) scale(1.06, .94)', offset: .2 },
-    { transform: 'translateY(-10%) scale(.96, 1.05)', offset: .5 },
-    { transform: 'translateY(0) scale(1.04, .96)', offset: .8 },
-    { transform: 'translateY(0) scale(1, 1)' },
-  ], { duration: 460, easing: 'ease-out' })
-}
 function mostrar(c, pose) {
   if (c.pose === pose) return
   c.pose = pose
@@ -152,6 +146,7 @@ function mostrar(c, pose) {
 
   const olhos = OLHOS[pose]
   c.olhos.style.display = olhos ? '' : 'none'
+  c.seta.style.display = pose === 'clicando' ? '' : 'none'
   if (olhos) c.pupilas.forEach(({ capa, pupila }, i) => {
     const [cx, cy, rx, ry] = olhos[i]
     capa.setAttribute('cx', cx); capa.setAttribute('cy', cy)
@@ -172,7 +167,6 @@ function mostrar(c, pose) {
 }
 
 const pointer = { x: 0, y: 0, active: false }
-let idle = 0
 let frame = 0
 let last = 0
 let ultimoMovimento = performance.now()
@@ -196,7 +190,7 @@ function tick(now) {
     if (!c.visible) continue
     anyVisible = true
 
-    let lean = 0, shift = 0, perto = false, olharX = 0, olharY = 0
+    let lean = 0, shift = 0, olharX = 0, olharY = 0
     const box = c.svg.getBoundingClientRect()
     if (pointer.active && box.width) {
       const dx = pointer.x - (box.left + box.width / 2)
@@ -206,13 +200,8 @@ function tick(now) {
       const forca = Math.min(1, alcance / 120)
       olharX = dx / alcance * 2.6 * forca
       olharY = (dy + box.height * .1) / alcance * 2 * forca
-      const distance = Math.hypot(dx, dy) || 1
-      const pull = .3 + .7 * Math.max(0, 1 - distance / (box.width * 4 + 260))
-      const side = Math.max(-1, Math.min(1, dx / 160))
-      lean = reduce.matches ? 0 : side * 7 * pull
-      shift = reduce.matches ? 0 : side * 3 * pull
-      perto = distance < Math.max(70, box.width * .9)
-    } else if (!reduce.matches) {
+    }
+    if (!reduce.matches) {
       if (now >= c.wander.next) {
         c.wander.x = Math.random() < .3 ? 0 : random(-5, 5)
         c.wander.next = now + random(900, 3200)
@@ -223,7 +212,7 @@ function tick(now) {
     // Qual pose mostrar agora
     if (c.gesto && now > c.gestoAte) c.gesto = null
     const lista = c.tarefas || GESTOS
-    if (!c.quieto && !reduce.matches && !c.gesto && !perto && now >= c.proximoGesto && lista.length > (c.tarefas ? 1 : 0)) {
+    if (!c.quieto && !reduce.matches && !c.gesto && now >= c.proximoGesto && lista.length > (c.tarefas ? 1 : 0)) {
       // quem tem tarefas próprias alterna entre elas; a primeira é a de sempre
       const opcoes = c.tarefas ? lista.slice(1) : lista
       c.gesto = opcoes[Math.floor(Math.random() * opcoes.length)]
@@ -231,8 +220,7 @@ function tick(now) {
       c.proximoGesto = c.gestoAte + random(2000, 6000)
     }
     let pose = c.base
-    if (perto) pose = 'feliz'
-    else if (c.gesto) pose = c.gesto
+    if (c.gesto) pose = c.gesto
     else if (sonolento && c.dorminhoco && !c.quieto) pose = 'dormindo'
     mostrar(c, pose)
 
@@ -270,8 +258,6 @@ addEventListener('pointermove', event => {
   pointer.y = event.clientY
   pointer.active = true
   ultimoMovimento = performance.now()
-  clearTimeout(idle)
-  idle = setTimeout(() => { pointer.active = false }, 4500)
 }, { passive: true })
 addEventListener('scroll', () => { ultimoMovimento = performance.now() }, { passive: true })
 document.documentElement.addEventListener('pointerleave', () => { pointer.active = false })

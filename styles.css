@@ -466,3 +466,6 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .hero-egg .egg-mini, .hero-egg:not(.hatch) .egg-mini { animation: none; }
 }
+
+/* Sprites dos ZaiZaibots: mostra só um quadro da folha de poses */
+.creature svg.quadro { overflow: hidden !important; filter: none !important; }

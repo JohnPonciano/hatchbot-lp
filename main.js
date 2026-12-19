@@ -19,9 +19,9 @@ linkWhatsApp()
 
 document.getElementById('ano').textContent = new Date().getFullYear()
 
-/* Bonequinhos: os mesmos formatos e olhinhos dos bots do app.
-   Cada um respira, pisca no seu ritmo, segue o mouse com os olhos e,
-   quando o mouse some, fica olhando em volta. */
+/* Bonequinhos: cada um respira no seu ritmo, se inclina para o lado do mouse,
+   fica feliz quando ele chega perto e, de vez em quando, mexe no computador,
+   clica ou fica pensando. Se ninguém mexe na página, alguns tiram um cochilo. */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 const creatures = []
 const random = (min, max) => min + Math.random() * (max - min)
@@ -47,46 +47,55 @@ if (burstLayer) {
   }
 }
 
+/* Os ZaiZaibots são sprites: cada personagem tem uma folha com as 6 poses lado a lado,
+   na ordem parado, computador, clicando, pensando, feliz e dormindo. */
+const POSES = { parado: 0, computador: 1, clicando: 2, pensando: 3, feliz: 4, dormindo: 5 }
+const QUADRO = 124
+const PERSONAGEM = { zai: 'rafa', lia: 'lia', bia: 'bia', teo: 'teo', nina: 'nina', davi: 'davi', rafa: 'rafa',
+  flower: 'lia', clover: 'bia', square: 'teo', star: 'nina', bean: 'davi', round: 'rafa' }
+const GESTOS = ['computador', 'clicando', 'pensando', 'computador']
+
 document.querySelectorAll('svg[data-creature]').forEach(svg => {
-  const mono = svg.hasAttribute('data-mono')
-  const p = ZaiBichos.partes(svg.dataset.creature, { mono, fundo: svg.dataset.fundo || '#000' })
+  const nome = PERSONAGEM[svg.dataset.creature] || 'rafa'
   const hops = svg.classList.contains('bounce')
   svg.setAttribute('viewBox', '0 0 100 100')
   svg.setAttribute('aria-hidden', 'true')
   svg.classList.add('creature')
-  svg.style.color = svg.dataset.color || '#4fb8a4'
   // Cada bonequinho tem o seu ritmo, para não balançarem todos juntos.
   const duration = hops ? random(2.2, 2.8) : random(2.8, 3.8)
   svg.style.setProperty('--dur', `${duration.toFixed(2)}s`)
   svg.style.setProperty('--delay', `${(-Math.random() * duration).toFixed(2)}s`)
   svg.innerHTML = `
-    ${hops ? '<ellipse class="shadow" cx="50" cy="99" rx="30" ry="4"/>' : ''}
+    ${hops ? '<ellipse class="shadow" cx="50" cy="98" rx="30" ry="4"/>' : ''}
     <g class="bob">
       <g class="lean">
-        ${p.corpo}
-        <g class="creature-eyes" style="transform-origin:${p.olhoX}px ${p.olhoY}px">
-          ${p.olhos}
-          <g class="look" style="transform-origin:${p.olhoX}px ${p.olhoY}px">${p.pupilas}</g>
-        </g>
-        ${p.boca}${p.frente}${p.casca}
+        <svg class="quadro" width="100" height="100" viewBox="0 0 ${QUADRO} ${QUADRO}" overflow="hidden">
+          <image href="sprites/${nome}.png?v=2" width="${QUADRO * 6}" height="${QUADRO}"/>
+        </svg>
       </g>
     </g>`
   const creature = {
     svg,
     lean: svg.querySelector('.lean'),
-    look: svg.querySelector('.look'),
-    eyes: svg.querySelector('.creature-eyes'),
-    mexe: p.mexe,
-    eye: { x: 0, y: 0, vx: 0, vy: 0 },
+    image: svg.querySelector('image'),
+    pose: 'parado',
+    gesto: null,
+    gestoAte: 0,
+    proximoGesto: performance.now() + random(1500, 7000),
+    // os pequenininhos (logo, avisos) só ficam parados ou felizes
+    quieto: svg.classList.contains('logo') || Number(svg.getAttribute('width')) < 44,
+    dorminhoco: Math.random() < .35,
     body: { r: 0, vr: 0, x: 0, vx: 0 },
-    zoom: 1,
-    wander: { x: 0, y: 0, next: 0 },
-    blinkAt: performance.now() + random(800, 4000),
+    wander: { x: 0, next: 0 },
     visible: false,
   }
   creatures.push(creature)
 
-  svg.addEventListener('pointerdown', () => squish(svg))
+  svg.addEventListener('pointerdown', () => {
+    squish(svg)
+    creature.gesto = 'feliz'
+    creature.gestoAte = performance.now() + 1400
+  })
   svg.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse' && svg.clientWidth >= 40) boing(svg)
   })
@@ -112,22 +121,19 @@ function boing(svg) {
     { transform: 'translateY(0) scale(1, 1)' },
   ], { duration: 460, easing: 'ease-out' })
 }
-function blink(creature, now) {
-  const double = Math.random() < .2
-  creature.eyes.animate(
-    double
-      ? [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .2 }, { transform: 'scaleY(1)', offset: .4 }, { transform: 'scaleY(.1)', offset: .6 }, { transform: 'scaleY(1)' }]
-      : [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .45 }, { transform: 'scaleY(1)' }],
-    { duration: double ? 340 : 170, easing: 'ease-in-out' })
-  creature.blinkAt = now + random(2200, 6500)
+function mostrar(c, pose) {
+  if (c.pose === pose) return
+  c.pose = pose
+  c.image.setAttribute('x', -POSES[pose] * QUADRO)
 }
 
 const pointer = { x: 0, y: 0, active: false }
 let idle = 0
 let frame = 0
 let last = 0
+let ultimoMovimento = performance.now()
 
-// Molinha: chega no alvo com uma leve passada, para o olhar parecer vivo.
+// Molinha: chega no alvo com uma leve passada, para o corpo parecer vivo.
 function spring(state, key, velocity, target, dt, stiffness = 170, damping = 15) {
   const force = (target - state[key]) * stiffness - state[velocity] * damping
   state[velocity] += force * dt
@@ -139,45 +145,47 @@ function tick(now) {
   const dt = Math.min(.05, (now - (last || now)) / 1000) || 1 / 60
   last = now
   let anyVisible = false
+  // Sem ninguém mexendo o mouse por um tempo, os dorminhocos tiram um cochilo
+  const sonolento = !reduce.matches && now - ultimoMovimento > 14000
 
   for (const c of creatures) {
     if (!c.visible) continue
     anyVisible = true
-    if (now >= c.blinkAt) blink(c, now)
 
-    let eyeX = 0, eyeY = 0, lean = 0, shift = 0, zoom = 1
+    let lean = 0, shift = 0, perto = false
     const box = c.svg.getBoundingClientRect()
     if (pointer.active && box.width) {
       const dx = pointer.x - (box.left + box.width / 2)
-      const dy = pointer.y - (box.top + box.height * .42)
+      const dy = pointer.y - (box.top + box.height * .45)
       const distance = Math.hypot(dx, dy) || 1
-      const reach = Math.min(1, distance / 90)
-      eyeX = dx / distance * 7.5 * reach
-      eyeY = dy / distance * 6 * reach
       const pull = .3 + .7 * Math.max(0, 1 - distance / (box.width * 4 + 260))
       const side = Math.max(-1, Math.min(1, dx / 160))
-      lean = reduce.matches ? 0 : side * 8 * pull
+      lean = reduce.matches ? 0 : side * 7 * pull
       shift = reduce.matches ? 0 : side * 3 * pull
-      if (distance < box.width * .7) zoom = 1.12
+      perto = distance < Math.max(70, box.width * .9)
     } else if (!reduce.matches) {
-      // Sem mouse: olha em volta de vez em quando.
       if (now >= c.wander.next) {
-        const center = Math.random() < .3
-        c.wander.x = center ? 0 : random(-6.5, 6.5)
-        c.wander.y = center ? 0 : random(-4, 5)
+        c.wander.x = Math.random() < .3 ? 0 : random(-5, 5)
         c.wander.next = now + random(900, 3200)
       }
-      eyeX = c.wander.x
-      eyeY = c.wander.y
-      lean = c.wander.x * .5
+      lean = c.wander.x * .6
     }
 
-    spring(c.eye, 'x', 'vx', eyeX, dt, 220, 16)
-    spring(c.eye, 'y', 'vy', eyeY, dt, 220, 16)
+    // Qual pose mostrar agora
+    if (c.gesto && now > c.gestoAte) c.gesto = null
+    if (!c.quieto && !reduce.matches && !c.gesto && !perto && now >= c.proximoGesto) {
+      c.gesto = GESTOS[Math.floor(Math.random() * GESTOS.length)]
+      c.gestoAte = now + random(1400, 2600)
+      c.proximoGesto = c.gestoAte + random(2500, 8000)
+    }
+    let pose = 'parado'
+    if (perto) pose = 'feliz'
+    else if (c.gesto) pose = c.gesto
+    else if (sonolento && c.dorminhoco && !c.quieto) pose = 'dormindo'
+    mostrar(c, pose)
+
     spring(c.body, 'r', 'vr', lean, dt, 90, 9)
     spring(c.body, 'x', 'vx', shift, dt, 90, 11)
-    c.zoom += (zoom - c.zoom) * Math.min(1, dt * 12)
-    c.look.style.transform = `translate(${(c.eye.x * c.mexe).toFixed(2)}px, ${(c.eye.y * c.mexe).toFixed(2)}px) scale(${c.zoom.toFixed(3)})`
     c.lean.style.transform = `translateX(${c.body.x.toFixed(2)}px) rotate(${c.body.r.toFixed(2)}deg)`
   }
   if (anyVisible && !document.hidden) frame = requestAnimationFrame(tick)
@@ -202,9 +210,11 @@ addEventListener('pointermove', event => {
   pointer.x = event.clientX
   pointer.y = event.clientY
   pointer.active = true
+  ultimoMovimento = performance.now()
   clearTimeout(idle)
   idle = setTimeout(() => { pointer.active = false }, 4500)
 }, { passive: true })
+addEventListener('scroll', () => { ultimoMovimento = performance.now() }, { passive: true })
 document.documentElement.addEventListener('pointerleave', () => { pointer.active = false })
 document.addEventListener('visibilitychange', start)
 reduce.addEventListener?.('change', start)

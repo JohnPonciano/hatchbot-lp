@@ -23,10 +23,10 @@ const PLANOS = {
         nc: { valor: 'R$ 89,90' },
       },
       itens: [
+        { ia: '1.000 créditos por mês · cerca de 550 respostas de atendimento', nc: 'Sem créditos inclusos · IA por sua conta' },
         '1 usuário',
         '3 bots',
         '1 computador para os bots (liga quando precisa, desliga quando ninguém usa)',
-        { ia: 'Créditos mensais conforme a contratação', nc: 'Sem créditos inclusos · IA por sua conta' },
         'Bots que conferem seu WhatsApp e outros apps sozinhos e preparam respostas para você aprovar',
         'Chat, memória e tarefas agendadas',
       ],
@@ -36,20 +36,36 @@ const PLANOS = {
       id: 'starter',
       nome: 'Starter',
       para: 'Para duplas e pequenos negócios',
-      destaque: 'Mais popular',
       preco: {
         ia: { valor: 'R$ 149' },
         nc: { valor: 'R$ 97,90' },
       },
       itens: [
+        { ia: '3.000 créditos por mês · cerca de 1.600 respostas de atendimento', nc: 'Sem créditos inclusos · IA por sua conta' },
         'Até 2 usuários',
         '3 bots',
         '1 computador compartilhado pelos bots',
-        { ia: '3.000 créditos por mês · cerca de 1.600 respostas de atendimento', nc: 'Sem créditos inclusos · IA por sua conta' },
         { ia: 'Modelos nos níveis Rápido e Equilibrado', nc: 'Escolha o modelo com seu provedor' },
         'Chat, memória e tarefas agendadas',
       ],
       botao: { texto: 'Começar', tipo: 'cadastro' },
+    },
+    {
+      id: 'equipe',
+      nome: 'Equipe',
+      para: 'Para lojas com 3 a 10 pessoas',
+      destaque: 'Para lojas',
+      preco: {
+        ia: { valor: 'R$ 399,90' },
+        nc: { consulta: true },
+      },
+      itens: [
+        'Atendimento com Lia, Téo e Bia',
+        'Respostas para você aprovar no WhatsApp e no Instagram',
+        'Acompanhamento de orçamentos, pedidos e entregas',
+        { ia: 'IA inclusa com acesso ao nível Avançado', nc: 'Sem créditos inclusos · IA por sua conta' },
+      ],
+      botao: { texto: 'Pedir pelo WhatsApp', tipo: 'vendas' },
     },
     {
       id: 'enterprise',
@@ -81,13 +97,14 @@ const PLANOS = {
   const grid = document.getElementById('plan-cards')
   if (!section || !grid) return
   const tabs = [...section.querySelectorAll('.billing-toggle [role="tab"]')]
-  const VERSOES = { ia: 'ia', nc: 'no-chains' }
+  const VERSOES = { ia: 'ia', nc: 'chave-propria' }
 
   const escape = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
   const withBadges = text => escape(text).replace(/\s*\[em breve\]/g, ' <span class="soon">em breve</span>')
 
   function buttonFor(plan, mode) {
-    const { texto, tipo } = plan.botao
+    const { tipo } = plan.botao
+    const texto = plan.preco[mode].consulta ? 'Consultar valor' : plan.botao.texto
     const style = plan.destaque ? 'primary' : 'secondary'
     let href = ''
     if (tipo === 'cadastro' && PLANOS.cadastro) {
@@ -99,7 +116,7 @@ const PLANOS = {
       href = PLANOS.vendas
     }
     // Sem link configurado, o botão vira chamada no WhatsApp (main.js preenche o endereço
-    // e acrescenta "no-chains" ao nome do plano quando essa versão está selecionada).
+    // e acrescenta "com chave própria" ao nome do plano quando essa versão está selecionada).
     return href
       ? `<a class="${style}" data-plan-id="${escape(plan.id)}" href="${escape(href)}">${escape(texto)}</a>`
       : `<a class="${style}" data-plan-id="${escape(plan.id)}" href="#piloto" data-cta data-plan="${escape(plan.nome)}">${escape(texto)}</a>`
@@ -116,9 +133,9 @@ const PLANOS = {
         <article class="card plan${plan.destaque ? ' featured' : ''}">
           ${plan.destaque ? `<span class="status badge">${escape(plan.destaque)}</span>` : ''}
           <h3>${escape(plan.nome)}</h3>
-          <p class="plan-for">${escape(plan.para)}</p>
+          <p class="plan-for muted">${escape(plan.para)}</p>
           <p class="price-from">${price.aPartirDe ? 'A partir de' : ''}</p>
-          <p class="price">${escape(price.valor)}<small>/mês</small></p>
+          <p class="price">${price.consulta ? 'Sob consulta' : escape(price.valor) + '<small>/mês</small>'}</p>
           <p class="price-extra">${price.extra ? escape(price.extra) : ''}</p>
           <ul>${items}</ul>
           ${buttonFor(plan, mode)}
@@ -156,5 +173,5 @@ const PLANOS = {
   })
 
   const fromUrl = new URLSearchParams(location.search).get('versao')
-  select(fromUrl === VERSOES.nc ? 'nc' : 'ia', { updateUrl: false })
+  select([VERSOES.nc, 'no-chains'].includes(fromUrl) ? 'nc' : 'ia', { updateUrl: false })
 })()

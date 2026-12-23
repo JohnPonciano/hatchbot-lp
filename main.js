@@ -1,18 +1,18 @@
 // Configure aqui o contato. Com o número preenchido, todos os botões de chamada
 // abrem uma conversa no WhatsApp; os botões dos planos já citam o plano escolhido.
 const WHATSAPP_NUMBER = '5511988661865' // DDI + DDD + número, só dígitos
-const WHATSAPP_TEXT = 'Oi! Quero pedir uma vaga no beta da ZaiZai para minha loja.'
+const WHATSAPP_TEXT = 'Oi! Quero pedir uma vaga no beta da ZaiZai para minha empresa.'
 function linkWhatsApp() {
   if (!WHATSAPP_NUMBER) return
   const mode = document.getElementById('precos')?.dataset.mode === 'nc' ? 'com chave própria' : 'com IA inclusa'
   document.querySelectorAll('[data-cta]').forEach(link => {
     let text = WHATSAPP_TEXT
     if (link.dataset.plan) {
-      text = `Oi! Quero pedir uma vaga no beta da ZaiZai para minha loja. Tenho interesse no plano ${link.dataset.plan} ${mode}.`
+      text = `Oi! Quero pedir uma vaga no beta da ZaiZai para minha empresa. Tenho interesse no plano ${link.dataset.plan} ${mode}.`
     } else if (link.hasAttribute('data-quote')) {
-      text = `Oi! Minha loja tem entre 11 e 49 pessoas. Quero uma proposta ${mode} e informações sobre o beta da ZaiZai.`
+      text = `Oi! Minha empresa tem entre 11 e 49 pessoas. Quero uma proposta ${mode} e informações sobre o beta da ZaiZai.`
     } else if (link.hasAttribute('data-demo')) {
-      text = 'Oi! Quero agendar uma demonstração do ZaiZai para minha loja.'
+      text = 'Oi! Quero agendar uma demonstração do ZaiZai para minha empresa.'
     }
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
     link.target = '_blank'

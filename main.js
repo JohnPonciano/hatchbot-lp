@@ -1,7 +1,7 @@
 // Configure aqui o contato. Com o número preenchido, todos os botões de chamada
 // abrem uma conversa no WhatsApp; os botões dos planos já citam o plano escolhido.
 const WHATSAPP_NUMBER = '5511988661865' // DDI + DDD + número, só dígitos
-const WHATSAPP_TEXT = 'Oi! Quero conhecer o ZaiZai para a minha empresa.'
+const WHATSAPP_TEXT = 'Oi! Quero testar o ZaiZai na minha loja.'
 const WHATSAPP_PLAN_TEXT = plan => `Oi! Tenho interesse no plano ${plan} do ZaiZai.`
 
 function linkWhatsApp() {
@@ -9,7 +9,9 @@ function linkWhatsApp() {
   const noChains = document.getElementById('precos')?.dataset.mode === 'nc'
   document.querySelectorAll('[data-cta]').forEach(link => {
     const plan = link.dataset.plan && (noChains ? `${link.dataset.plan} no-chains` : link.dataset.plan)
-    const text = plan ? WHATSAPP_PLAN_TEXT(plan) : WHATSAPP_TEXT
+    const text = link.hasAttribute('data-demo')
+      ? 'Oi! Quero ver o ZaiZai funcionando na minha loja.'
+      : plan ? WHATSAPP_PLAN_TEXT(plan) : WHATSAPP_TEXT
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
     link.target = '_blank'
     link.rel = 'noopener'
@@ -276,8 +278,8 @@ if (burstLayer) {
       egg.classList.remove('hatch'); void egg.offsetWidth; egg.classList.add('hatch')
     }
     const flights = burstBots.map((bot, i) => {
-      const tx = layer.width * bot.x / 100 + bot.size / 2
-      const ty = layer.height * bot.y / 100 + bot.size / 2
+      const tx = layer.width * bot.x / 100 + bot.item.offsetWidth / 2
+      const ty = layer.height * bot.y / 100 + bot.item.offsetHeight / 2
       const dx = ox - tx, dy = oy - ty
       const spin = Math.random() < .5 ? -360 : 360 // dá uma volta inteira no ar
       const lift = random(60, 160) // sobe um pouco antes de cair no lugar, como um arco
@@ -359,5 +361,6 @@ document.addEventListener('click', event => {
   }
   if (link.hasAttribute('data-start')) window.gtag?.('event', 'click_start', params)
   if (link.hasAttribute('data-demo')) window.gtag?.('event', 'click_demo', params)
+  if (link.hasAttribute('data-beta')) window.gtag?.('event', 'click_beta', params)
   if (link.hostname === 'wa.me') window.gtag?.('event', 'click_whatsapp', params)
 })

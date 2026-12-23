@@ -548,7 +548,7 @@ body { overflow-x: clip; }
 
 .plans.four .plan { padding: 22px; }
 .plans.four .plan li { display: flex; align-items: baseline; }
-.plans.four .plan .price { font-size: clamp(1.65rem, 2.3vw, 1.95rem) !important; }
+.plans.four .plan .price { font-size: clamp(1.5rem, 2.15vw, 1.85rem) !important; }
 .plans.four .plan .badge { top: 24px; right: 16px; }
 .plans.four .plan a { padding-inline: 12px; }
 @media (max-width: 620px) {
@@ -562,3 +562,18 @@ body { overflow-x: clip; }
 @media (max-width: 820px) {
   .team-quote { flex-direction: column; align-items: stretch; }
 }
+
+#demo { width: min(540px, 94vw); padding: clamp(18px, 4vw, 34px); border: 1px solid #444; border-radius: 24px; background: #101010; color: white; }
+#demo::backdrop { background: #000c; }
+#demo form { float: right; }
+#demo form button { background: transparent; border: none; color: white; font-size: 1.6rem; cursor: pointer; }
+#demo h2 { font-size: 2rem; margin: 12px 0 24px; }
+.demo-chat { padding: 16px; border-radius: 18px 18px 18px 0; background: #242424; margin: 12px 6% 12px 0; }
+.demo-chat b { display: block; margin-bottom: 6px; font-size: .88rem; }
+.demo-chat.reply { margin: 16px 0 16px 6%; border-radius: 18px 18px 0 18px; border: 1px solid #4ade8066; background: #12251b; }
+#demo-status { color: var(--green); }
+#demo.approved .reply { border-color: var(--green); }
+#demo small { color: #bbb; }
+#demo .actions { margin-top: 20px; gap: 10px; }
+#demo .actions > * { width: 100%; white-space: normal; text-align: center; }
+html:has(#demo[open]) { overflow: hidden; }

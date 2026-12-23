@@ -12,7 +12,7 @@ function linkWhatsApp() {
     } else if (link.hasAttribute('data-quote')) {
       text = `Oi! Minha loja tem entre 11 e 49 pessoas. Quero uma proposta ${mode} e informações sobre o beta da ZaiZai.`
     } else if (link.hasAttribute('data-demo')) {
-      text = 'Oi! Quero ver o ZaiZai funcionando na minha loja.'
+      text = 'Oi! Quero agendar uma demonstração do ZaiZai para minha loja.'
     }
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
     link.target = '_blank'
@@ -362,8 +362,27 @@ document.addEventListener('click', event => {
     window.gtag?.('event', 'select_plan', params)
   }
   if (link.hasAttribute('data-start')) window.gtag?.('event', 'click_start', params)
-  if (link.hasAttribute('data-demo')) window.gtag?.('event', 'click_demo', params)
+  if (link.hasAttribute('data-demo')) window.gtag?.('event', 'demo_contact_click', params)
   if (link.hasAttribute('data-quote')) window.gtag?.('event', 'request_quote_click', { ...params, plan_mode: pricing.dataset.mode })
   if (link.hasAttribute('data-beta')) window.gtag?.('event', 'click_beta', params)
   if (link.hostname === 'wa.me') window.gtag?.('event', 'click_whatsapp', params)
 })
+
+
+const demo = document.getElementById('demo')
+const approve = demo.querySelector('[data-approve]')
+function showReply(approved) {
+  demo.querySelector('#demo-status').textContent = approved
+    ? 'Você aprovou a resposta da Lia na simulação'
+    : 'Lia · Rascunho para você revisar'
+  approve.textContent = approved ? 'Repetir simulação' : 'Aprovar resposta'
+  demo.classList.toggle('approved', approved)
+}
+document.querySelector('[data-demo-open]').addEventListener('click', event => {
+  if (!demo.showModal) return
+  event.preventDefault()
+  showReply(false)
+  demo.showModal()
+  window.gtag?.('event', 'click_demo', { cta_location: 'hero' })
+})
+approve.addEventListener('click', () => showReply(!demo.classList.contains('approved')))

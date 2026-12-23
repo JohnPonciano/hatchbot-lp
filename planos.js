@@ -13,8 +13,8 @@ const PLANOS = {
       nome: 'Personal',
       para: 'Para quem trabalha sozinho',
       preco: {
-        ia: { creditos: 1000, valor: 'R$ 99' },
-        nc: { valor: 'R$ 89,90' },
+        ia: { creditos: 1000, valor: 99 },
+        nc: { valor: 89.90 },
       },
       itens: [
         '1 usuário',
@@ -29,8 +29,8 @@ const PLANOS = {
       nome: 'Starter',
       para: 'Para duplas e pequenos negócios',
       preco: {
-        ia: { creditos: 3000, valor: 'R$ 149' },
-        nc: { valor: 'R$ 97,90' },
+        ia: { creditos: 3000, valor: 149 },
+        nc: { valor: 97.90 },
       },
       itens: [
         'Até 2 usuários',
@@ -46,8 +46,8 @@ const PLANOS = {
       para: 'Para lojas com 3 a 10 pessoas',
       destaque: 'Para lojas',
       preco: {
-        ia: { creditos: 10000, valor: 'R$ 399,90' },
-        nc: { valor: 'R$ 299,90' },
+        ia: { creditos: 10000, valor: 399.90 },
+        nc: { valor: 299.90 },
       },
       itens: [
         'Até 10 usuários',
@@ -63,8 +63,8 @@ const PLANOS = {
       nome: 'Enterprise',
       para: 'Para empresas com várias áreas',
       preco: {
-        ia: { creditos: 60000, valor: 'R$ 3.749', aPartirDe: true, extra: '+ implantação' },
-        nc: { valor: 'R$ 2.999', aPartirDe: true, extra: '+ implantação' },
+        ia: { creditos: 60000, valor: 3749, aPartirDe: true, extra: '+ implantação' },
+        nc: { valor: 2999, aPartirDe: true, extra: '+ implantação' },
       },
       itens: [
         { nc: 'IA local ou chave própria' },
@@ -88,6 +88,7 @@ const PLANOS = {
   const grid = document.getElementById('plan-cards')
   if (!section || !grid) return
   const tabs = [...section.querySelectorAll('.billing-toggle [role="tab"]')]
+  const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
   const VERSOES = { ia: 'ia', nc: 'chave-propria' }
 
   const escape = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -115,7 +116,7 @@ const PLANOS = {
           <h3>${escape(plan.nome)}</h3>
           <p class="plan-for muted">${escape(plan.para)}</p>
           <p class="price-from">${price.aPartirDe ? 'A partir de' : ''}</p>
-          <p class="price">${escape(price.valor)}<small>/mês</small></p>
+          <p class="price">${reais.format(price.valor)}<small>/mês</small></p>
           <p class="price-extra">${price.extra ? escape(price.extra) : ''}</p>
           <ul>${items}</ul>
           <a class="${plan.destaque ? 'primary' : 'secondary'}" href="#fundadores" data-cta data-beta
@@ -138,7 +139,7 @@ const PLANOS = {
       const url = new URL(location.href)
       if (mode === 'nc') url.searchParams.set('versao', VERSOES.nc)
       else url.searchParams.delete('versao')
-      history.replaceState(null, '', url)
+      history.replaceState(history.state, '', url)
     }
   }
 
@@ -150,7 +151,7 @@ const PLANOS = {
       event.preventDefault()
       const next = tabs[(index + step + tabs.length) % tabs.length]
       select(next.dataset.mode)
-      next.focus()
+      next.focus({ preventScroll: true })
     })
   })
 

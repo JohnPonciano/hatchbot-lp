@@ -19,11 +19,10 @@ const PLANOS = {
       nome: 'Personal',
       para: 'Para quem trabalha sozinho',
       preco: {
-        ia: { valor: 'R$ 99' },
+        ia: { creditos: 1000, valor: 'R$ 99' },
         nc: { valor: 'R$ 89,90' },
       },
       itens: [
-        { ia: '1.000 créditos por mês · cerca de 550 respostas de atendimento', nc: 'Sem créditos inclusos · IA por sua conta' },
         '1 usuário',
         '3 bots',
         '1 computador para os bots (liga quando precisa, desliga quando ninguém usa)',
@@ -37,11 +36,10 @@ const PLANOS = {
       nome: 'Starter',
       para: 'Para duplas e pequenos negócios',
       preco: {
-        ia: { valor: 'R$ 149' },
+        ia: { creditos: 3000, valor: 'R$ 149' },
         nc: { valor: 'R$ 97,90' },
       },
       itens: [
-        { ia: '3.000 créditos por mês · cerca de 1.600 respostas de atendimento', nc: 'Sem créditos inclusos · IA por sua conta' },
         'Até 2 usuários',
         '3 bots',
         '1 computador compartilhado pelos bots',
@@ -56,14 +54,14 @@ const PLANOS = {
       para: 'Para lojas com 3 a 10 pessoas',
       destaque: 'Para lojas',
       preco: {
-        ia: { valor: 'R$ 399,90' },
-        nc: { consulta: true },
+        ia: { creditos: 10000, valor: 'R$ 399,90' },
+        nc: { valor: 'R$ 299,90' },
       },
       itens: [
         'Atendimento com Lia, Téo e Bia',
         'Respostas para você aprovar no WhatsApp e no Instagram',
         'Acompanhamento de orçamentos, pedidos e entregas',
-        { ia: 'IA inclusa com acesso ao nível Avançado', nc: 'Sem créditos inclusos · IA por sua conta' },
+        { ia: 'Acesso ao nível Avançado' },
       ],
       botao: { texto: 'Pedir pelo WhatsApp', tipo: 'vendas' },
     },
@@ -72,14 +70,15 @@ const PLANOS = {
       nome: 'Enterprise',
       para: 'Para empresas com várias áreas',
       preco: {
-        ia: { valor: 'R$ 3.749', aPartirDe: true, extra: '+ implantação' },
-        nc: { valor: 'R$ 3.749', aPartirDe: true, extra: '+ implantação' },
+        ia: { creditos: 60000, valor: 'R$ 3.749', aPartirDe: true, extra: '+ implantação' },
+        nc: { valor: 'R$ 2.999', aPartirDe: true, extra: '+ implantação' },
       },
       itens: [
+        { nc: 'IA local ou chave própria' },
+        { nc: 'Troca automática entre duas chaves de IA em caso de falha [em breve]' },
         'A partir de 50 usuários',
         'Bots ilimitados',
         '6 computadores sempre ligados',
-        { ia: '60.000 créditos por mês', nc: 'Sem créditos inclusos · 2 chaves de IA com troca automática se uma cair [em breve], ou IA local on-premise' },
         { ia: 'Nível Avançado, com os modelos de raciocínio mais fortes' },
         'Agentes que trabalham juntos com @menções e modo agente',
         'Permissões, auditoria e painel administrativo com limites por pessoa',
@@ -103,8 +102,7 @@ const PLANOS = {
   const withBadges = text => escape(text).replace(/\s*\[em breve\]/g, ' <span class="soon">em breve</span>')
 
   function buttonFor(plan, mode) {
-    const { tipo } = plan.botao
-    const texto = plan.preco[mode].consulta ? 'Consultar valor' : plan.botao.texto
+    const { tipo, texto } = plan.botao
     const style = plan.destaque ? 'primary' : 'secondary'
     let href = ''
     if (tipo === 'cadastro' && PLANOS.cadastro) {
@@ -122,10 +120,19 @@ const PLANOS = {
       : `<a class="${style}" data-plan-id="${escape(plan.id)}" href="#piloto" data-cta data-plan="${escape(plan.nome)}">${escape(texto)}</a>`
   }
 
+  // Nível Equilibrado. Arredonde para baixo para manter a estimativa conservadora.
+  function volume(credits) {
+    if (!credits) return 'Sem créditos inclusos · IA por sua conta'
+    const replies = credits / 1.8
+    const step = replies < 1000 ? 10 : 100
+    const estimate = Math.floor(replies / step) * step
+    return `${credits.toLocaleString('pt-BR')} créditos por mês · cerca de ${estimate.toLocaleString('pt-BR')} respostas de atendimento`
+  }
+
   function render(mode) {
     grid.innerHTML = PLANOS.planos.map(plan => {
       const price = plan.preco[mode]
-      const items = plan.itens
+      const items = [volume(price.creditos), ...plan.itens]
         .map(item => typeof item === 'string' ? item : item[mode])
         .filter(Boolean)
         .map(text => `<li><span>${withBadges(text)}</span></li>`).join('')
@@ -135,7 +142,7 @@ const PLANOS = {
           <h3>${escape(plan.nome)}</h3>
           <p class="plan-for muted">${escape(plan.para)}</p>
           <p class="price-from">${price.aPartirDe ? 'A partir de' : ''}</p>
-          <p class="price">${price.consulta ? 'Sob consulta' : escape(price.valor) + '<small>/mês</small>'}</p>
+          <p class="price">${escape(price.valor)}<small>/mês</small></p>
           <p class="price-extra">${price.extra ? escape(price.extra) : ''}</p>
           <ul>${items}</ul>
           ${buttonFor(plan, mode)}

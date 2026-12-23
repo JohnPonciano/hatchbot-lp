@@ -1,14 +1,14 @@
 // Configure aqui o contato. Com o número preenchido, todos os botões de chamada
 // abrem uma conversa no WhatsApp; os botões dos planos já citam o plano escolhido.
 const WHATSAPP_NUMBER = '5511988661865' // DDI + DDD + número, só dígitos
-const WHATSAPP_TEXT = 'Oi! Quero testar o ZaiZai na minha loja.'
+const WHATSAPP_TEXT = 'Oi! Quero pedir uma vaga no beta da ZaiZai para minha loja.'
 const WHATSAPP_PLAN_TEXT = plan => `Oi! Tenho interesse no plano ${plan} do ZaiZai.`
 
 function linkWhatsApp() {
   if (!WHATSAPP_NUMBER) return
   const noChains = document.getElementById('precos')?.dataset.mode === 'nc'
   document.querySelectorAll('[data-cta]').forEach(link => {
-    const plan = link.dataset.plan && (noChains ? `${link.dataset.plan} no-chains` : link.dataset.plan)
+    const plan = link.dataset.plan && (noChains ? `${link.dataset.plan} com chave própria` : link.dataset.plan)
     const text = link.hasAttribute('data-demo')
       ? 'Oi! Quero ver o ZaiZai funcionando na minha loja.'
       : plan ? WHATSAPP_PLAN_TEXT(plan) : WHATSAPP_TEXT

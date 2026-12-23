@@ -545,3 +545,12 @@ body { overflow-x: clip; }
   .burst .bi svg { max-width: 58px; max-height: 58px; }
   .hero-head h1 { text-wrap: balance; }
 }
+
+.plans.four .plan { padding: 22px; }
+.plans.four .plan li { display: flex; align-items: baseline; }
+.plans.four .plan .price { font-size: clamp(1.65rem, 2.3vw, 1.95rem) !important; }
+.plans.four .plan .badge { top: 24px; right: 16px; }
+.plans.four .plan a { padding-inline: 12px; }
+@media (max-width: 620px) {
+  .plans.four .plan-for { min-height: 0; }
+}

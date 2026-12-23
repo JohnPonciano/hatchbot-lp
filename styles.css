@@ -509,7 +509,7 @@ body { overflow-x: clip; }
 .legal main a { color: #82dfbb; text-decoration: underline; text-underline-offset: 3px; }
 .legal footer { border-top: 1px solid var(--line); padding: 28px 0; }
 
-/* Atendimento da loja */
+/* Atendimento da empresa */
 .hero-head h1 { max-width: 20ch; text-wrap: balance; font-size: clamp(2rem, 5.7vw, 4.35rem); }
 .hero-head .lead { max-width: 55ch; }
 .hero-head .prompts { display: flex; }

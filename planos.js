@@ -43,8 +43,8 @@ const PLANOS = {
     {
       id: 'equipe',
       nome: 'Equipe',
-      para: 'Para lojas com 3 a 10 pessoas',
-      destaque: 'Para lojas',
+      para: 'Para empresas com 3 a 10 pessoas',
+      destaque: 'Para empresas',
       preco: {
         ia: { creditos: 10000, valor: 399.90 },
         nc: { valor: 299.90 },

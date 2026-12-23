@@ -7,12 +7,6 @@
    - { ia: '...', nc: '...' }, com um texto para cada versão (deixe um lado de fora para esconder).
    Escreva [em breve] em qualquer texto para mostrar o selo "em breve". */
 const PLANOS = {
-  // Endereço do cadastro no app. Os botões "Começar" levam a
-  // <cadastro>?plano=personal&versao=ia. Vazio: abrem o WhatsApp citando o plano.
-  cadastro: 'https://zaizai.xunseen.com/',
-  // Link de "Falar com vendas" (formulário, agenda etc.). Vazio: abre o WhatsApp.
-  vendas: '',
-
   planos: [
     {
       id: 'personal',
@@ -29,7 +23,6 @@ const PLANOS = {
         'Bots que conferem seu WhatsApp e outros apps sozinhos e preparam respostas para você aprovar',
         'Chat, memória e tarefas agendadas',
       ],
-      botao: { texto: 'Começar', tipo: 'cadastro' },
     },
     {
       id: 'starter',
@@ -46,7 +39,6 @@ const PLANOS = {
         { ia: 'Modelos nos níveis Rápido e Equilibrado', nc: 'Escolha o modelo com seu provedor' },
         'Chat, memória e tarefas agendadas',
       ],
-      botao: { texto: 'Começar', tipo: 'cadastro' },
     },
     {
       id: 'equipe',
@@ -58,12 +50,13 @@ const PLANOS = {
         nc: { valor: 'R$ 299,90' },
       },
       itens: [
-        'Atendimento com Lia, Téo e Bia',
+        'Até 10 usuários',
+        '3 bots de IA (Lia, Téo e Bia)',
+        '1 computador compartilhado pelos bots',
         'Respostas para você aprovar no WhatsApp e no Instagram',
         'Acompanhamento de orçamentos, pedidos e entregas',
-        { ia: 'Acesso ao nível Avançado' },
+        { ia: 'Nível Avançado para identificar entregas em risco · cerca de 950 respostas se usar toda a franquia nesse nível' },
       ],
-      botao: { texto: 'Pedir pelo WhatsApp', tipo: 'vendas' },
     },
     {
       id: 'enterprise',
@@ -79,13 +72,12 @@ const PLANOS = {
         'A partir de 50 usuários',
         'Bots ilimitados',
         '6 computadores sempre ligados',
-        { ia: 'Nível Avançado, com os modelos de raciocínio mais fortes' },
+        { ia: 'IA avançada para análises complexas' },
         'Agentes que trabalham juntos com @menções e modo agente',
         'Permissões, auditoria e painel administrativo com limites por pessoa',
-        'Infraestrutura dedicada ou instalação on-premise',
-        'Integrações personalizadas e SLA em contrato',
+        'Infraestrutura dedicada ou instalação no seu servidor',
+        'Integrações personalizadas e prazos de atendimento definidos em contrato',
       ],
-      botao: { texto: 'Falar com vendas', tipo: 'vendas' },
     },
   ],
 }
@@ -100,25 +92,6 @@ const PLANOS = {
 
   const escape = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
   const withBadges = text => escape(text).replace(/\s*\[em breve\]/g, ' <span class="soon">em breve</span>')
-
-  function buttonFor(plan, mode) {
-    const { tipo, texto } = plan.botao
-    const style = plan.destaque ? 'primary' : 'secondary'
-    let href = ''
-    if (tipo === 'cadastro' && PLANOS.cadastro) {
-      const url = new URL(PLANOS.cadastro, location.href)
-      url.searchParams.set('plano', plan.id)
-      url.searchParams.set('versao', mode)
-      href = url.href
-    } else if (tipo === 'vendas' && PLANOS.vendas) {
-      href = PLANOS.vendas
-    }
-    // Sem link configurado, o botão vira chamada no WhatsApp (main.js preenche o endereço
-    // e acrescenta "com chave própria" ao nome do plano quando essa versão está selecionada).
-    return href
-      ? `<a class="${style}" data-plan-id="${escape(plan.id)}" href="${escape(href)}">${escape(texto)}</a>`
-      : `<a class="${style}" data-plan-id="${escape(plan.id)}" href="#piloto" data-cta data-plan="${escape(plan.nome)}">${escape(texto)}</a>`
-  }
 
   // Nível Equilibrado. Arredonde para baixo para manter a estimativa conservadora.
   function volume(credits) {
@@ -145,7 +118,9 @@ const PLANOS = {
           <p class="price">${escape(price.valor)}<small>/mês</small></p>
           <p class="price-extra">${price.extra ? escape(price.extra) : ''}</p>
           <ul>${items}</ul>
-          ${buttonFor(plan, mode)}
+          <a class="${plan.destaque ? 'primary' : 'secondary'}" href="#fundadores" data-cta data-beta
+             data-plan-id="${escape(plan.id)}" data-plan="${escape(plan.nome)}"
+             aria-label="Pedir vaga no beta pelo WhatsApp para o plano ${escape(plan.nome)}">Pedir vaga no beta</a>
         </article>`
     }).join('')
   }

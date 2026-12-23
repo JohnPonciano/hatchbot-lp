@@ -2,16 +2,18 @@
 // abrem uma conversa no WhatsApp; os botões dos planos já citam o plano escolhido.
 const WHATSAPP_NUMBER = '5511988661865' // DDI + DDD + número, só dígitos
 const WHATSAPP_TEXT = 'Oi! Quero pedir uma vaga no beta da ZaiZai para minha loja.'
-const WHATSAPP_PLAN_TEXT = plan => `Oi! Tenho interesse no plano ${plan} do ZaiZai.`
-
 function linkWhatsApp() {
   if (!WHATSAPP_NUMBER) return
-  const noChains = document.getElementById('precos')?.dataset.mode === 'nc'
+  const mode = document.getElementById('precos')?.dataset.mode === 'nc' ? 'com chave própria' : 'com IA inclusa'
   document.querySelectorAll('[data-cta]').forEach(link => {
-    const plan = link.dataset.plan && (noChains ? `${link.dataset.plan} com chave própria` : link.dataset.plan)
-    const text = link.hasAttribute('data-demo')
-      ? 'Oi! Quero ver o ZaiZai funcionando na minha loja.'
-      : plan ? WHATSAPP_PLAN_TEXT(plan) : WHATSAPP_TEXT
+    let text = WHATSAPP_TEXT
+    if (link.dataset.plan) {
+      text = `Oi! Quero pedir uma vaga no beta da ZaiZai para minha loja. Tenho interesse no plano ${link.dataset.plan} ${mode}.`
+    } else if (link.hasAttribute('data-quote')) {
+      text = `Oi! Minha loja tem entre 11 e 49 pessoas. Quero uma proposta ${mode} e informações sobre o beta da ZaiZai.`
+    } else if (link.hasAttribute('data-demo')) {
+      text = 'Oi! Quero ver o ZaiZai funcionando na minha loja.'
+    }
     link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
     link.target = '_blank'
     link.rel = 'noopener'
@@ -361,6 +363,7 @@ document.addEventListener('click', event => {
   }
   if (link.hasAttribute('data-start')) window.gtag?.('event', 'click_start', params)
   if (link.hasAttribute('data-demo')) window.gtag?.('event', 'click_demo', params)
+  if (link.hasAttribute('data-quote')) window.gtag?.('event', 'request_quote_click', { ...params, plan_mode: pricing.dataset.mode })
   if (link.hasAttribute('data-beta')) window.gtag?.('event', 'click_beta', params)
   if (link.hostname === 'wa.me') window.gtag?.('event', 'click_whatsapp', params)
 })

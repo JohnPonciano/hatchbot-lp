@@ -4,12 +4,11 @@ Site estático (HTML + CSS, sem build). Abra `index.html` no navegador para ver.
 
 ## Configurar o contato
 
-No fim do `index.html`, preencha `WHATSAPP_NUMBER` (DDI + DDD + número, só dígitos).
-Todos os botões "Quero testar" passam a abrir uma conversa no WhatsApp com a mensagem de `WHATSAPP_TEXT`.
+Configure `WHATSAPP_NUMBER` em `main.js` com DDI e DDD. Atualize também o link alternativo em `#fundadores` no HTML.
 
 ## Planos e preços
 
-Preços, itens e botões dos planos ficam em `planos.js`, numa configuração no topo do arquivo; o layout é montado a partir dela. Preencha `cadastro` com o endereço do cadastro do app para os botões "Começar" levarem a `<cadastro>?plano=personal&versao=ia`, e `vendas` com o link de contato comercial. Vazios, os botões abrem o WhatsApp. O link `?versao=chave-propria` abre a página já na versão com chave própria.
+Durante o beta fechado, os cartões em `planos.js` levam ao WhatsApp com o nome do plano e a modalidade. Para 11 a 49 pessoas, a página oferece uma proposta personalizada. O link `?versao=chave-propria` abre a segunda aba.
 
 ## Publicar
 
